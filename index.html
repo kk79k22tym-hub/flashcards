@@ -90,7 +90,7 @@
         <!-- ================= 1. PROGRESS TAB ================= -->
         <section id="tab-today" class="tab-content active fade-in">
             <div class="mb-5 bg-gradient-to-r from-[#eef2f7] to-[#e8edf4] rounded-2xl p-5 text-[#2b2927] shadow-sm border border-[#e5dfd7]">
-                <div class="text-xs font-bold text-[#6b625b] uppercase tracking-wider mb-1">【単語マスターへの進捗】</div>
+                <div class="text-xs font-bold text-[#6b625b] uppercase tracking-wider mb-1">【英語カードの学習進捗】</div>
                 <div class="flex justify-between items-baseline mb-3">
                     <div class="text-3xl font-extrabold text-[#2b2927]" id="overall-mastered-fraction">0 / 0</div>
                     <div class="text-lg font-bold text-[#5c534c]" id="overall-mastered-percent">0.0%</div>
@@ -101,8 +101,12 @@
 
                 <div class="rounded-xl border border-[#e5dfd7] bg-[#faf8f5] px-3 py-3 space-y-1">
                     <div class="text-xs font-bold text-[#5c534c]">暗記カードの出題対象</div>
-                    <div id="study-mode-caption" class="text-sm font-bold text-[#2b2927]">選択済み 191枚（それ以外は参照用）</div>
-                    <p class="text-xs text-[#6b625b]">登録カードはすべてWords・Expressionsから閲覧できます。</p>
+                    <div id="study-mode-caption" class="text-sm font-bold text-[#2b2927]">表現だけを学習中（単語カードは保管）</div>
+                    <p class="text-xs text-[#6b625b]">単語・表現を別々に復習できます。切り替えてもカードと学習履歴は消えません。</p>
+                    <div class="grid grid-cols-2 gap-2 pt-2" role="group" aria-label="暗記カードの種類">
+                        <button id="study-mode-words" type="button" onclick="changeStudyMode('words')" aria-pressed="false" class="rounded-lg px-3 py-2.5 text-sm font-bold border border-[#dcd6ce] bg-[#f4efe8] text-[#665e57]">単語のみ</button>
+                        <button id="study-mode-expressions" type="button" onclick="changeStudyMode('expressions')" aria-pressed="true" class="rounded-lg px-3 py-2.5 text-sm font-bold border border-[#78829c] bg-[#78829c] text-white">表現のみ</button>
+                    </div>
                 </div>
 
                 <div class="rounded-xl border border-[#e5dfd7] bg-[#faf8f5] px-3 py-3">
@@ -116,7 +120,7 @@
                 </div>
 
                 <button onclick="startFlashcards()" class="w-full bg-[#78829c] text-white font-bold py-3.5 rounded-xl text-sm shadow hover:bg-[#68728c] transition active:scale-95 flex items-center justify-center space-x-2 border border-[#68728c]">
-                    <span>学習を続ける</span>
+                    <span id="start-flashcards-label">表現の学習を続ける</span>
                 </button>
             </div>
 
@@ -372,11 +376,40 @@
             try { localStorage.setItem(FLASHCARD_AUTO_SPEECH_KEY, flashcardAutoSpeechEnabled ? 'on' : 'off'); } catch (_) {}
             if (!flashcardAutoSpeechEnabled) stopFlashcardSpeech();
         }
-        let studyMode = 'selected';
-        function restoreStudyMode() { studyMode='selected'; }
-        function changeStudyMode(_) { studyMode='selected'; }
-        function updateStudyModeCaption() {}
-        function activeStudyCards() { return rawDatabase.filter(item => SELECTED_STUDY_IDS.has(item.id)); }
+        // Separate flashcard queues without changing or deleting any existing card/history.
+        // Start in expressions mode at this user's request; subsequent selections persist.
+        let studyMode = 'expressions';
+        function restoreStudyMode() {
+            try { studyMode = localStorage.getItem(STUDY_MODE_STORAGE_KEY + '_type_v2') === 'words' ? 'words' : 'expressions'; }
+            catch (_) { studyMode = 'expressions'; }
+            updateStudyModeCaption();
+        }
+        function changeStudyMode(mode) {
+            if (mode !== 'words' && mode !== 'expressions') return;
+            studyMode = mode;
+            try { localStorage.setItem(STUDY_MODE_STORAGE_KEY + '_type_v2', mode); } catch (_) {}
+            updateStudyModeCaption();
+        }
+        function updateStudyModeCaption() {
+            const words = studyMode === 'words';
+            const cards = activeStudyCards();
+            const caption = document.getElementById('study-mode-caption');
+            if (caption) caption.textContent = `${words ? '単語' : '表現'}のみ：${cards.length}枚（${words ? '表現' : '単語'}は保管・学習停止中）`;
+            for (const mode of ['words', 'expressions']) {
+                const btn = document.getElementById('study-mode-' + mode);
+                if (!btn) continue;
+                const active = studyMode === mode;
+                btn.setAttribute('aria-pressed', String(active));
+                btn.className = 'rounded-lg px-3 py-2.5 text-sm font-bold border ' + (active ? 'border-[#78829c] bg-[#78829c] text-white' : 'border-[#dcd6ce] bg-[#f4efe8] text-[#665e57]');
+            }
+            const label = document.getElementById('start-flashcards-label');
+            if (label) label.textContent = `${words ? '単語' : '表現'}の学習を続ける`;
+        }
+        function activeStudyCards() {
+            return rawDatabase.filter(item => studyMode === 'expressions'
+                ? item.type === 'expression'
+                : item.type === 'word' && SELECTED_STUDY_IDS.has(item.id));
+        }
 
         let currentTab = 'today';
         let selectedWordPos = 'all';
@@ -929,7 +962,7 @@
                 if (flashcardQueue.length === 0) {
                     if (!document.getElementById('flashcard-modal').classList.contains('hidden')) closeFlashcards();
                     // The daily batch is complete; no hours-long waiting message.
-                    alert('今日出題できるカードはすべて完了しました。次の復習予定日になったら学習を続けられます。');
+                    alert('この種類のカードは今日の学習を完了しました。次の復習予定日に再開できます。');
                     return;
                 }
             }
