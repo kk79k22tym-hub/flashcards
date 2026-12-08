@@ -101,11 +101,12 @@
 
                 <div class="rounded-xl border border-[#e5dfd7] bg-[#faf8f5] px-3 py-3 space-y-1">
                     <div class="text-xs font-bold text-[#5c534c]">暗記カードの出題対象</div>
-                    <div id="study-mode-caption" class="text-sm font-bold text-[#2b2927]">表現だけを学習中（単語カードは保管）</div>
-                    <p class="text-xs text-[#6b625b]">単語・表現を別々に復習できます。切り替えてもカードと学習履歴は消えません。</p>
-                    <div class="grid grid-cols-2 gap-2 pt-2" role="group" aria-label="暗記カードの種類">
+                    <div id="study-mode-caption" class="text-sm font-bold text-[#2b2927]">新しい表現だけを学習中（既存カードは保管）</div>
+                    <p class="text-xs text-[#6b625b]">今回追加したカードを「単語のみ・表現のみ・両方」から選べます。以前のカードは保管し、学習履歴は消えません。</p>
+                    <div class="grid grid-cols-3 gap-2 pt-2" role="group" aria-label="暗記カードの種類">
                         <button id="study-mode-words" type="button" onclick="changeStudyMode('words')" aria-pressed="false" class="rounded-lg px-3 py-2.5 text-sm font-bold border border-[#dcd6ce] bg-[#f4efe8] text-[#665e57]">単語のみ</button>
                         <button id="study-mode-expressions" type="button" onclick="changeStudyMode('expressions')" aria-pressed="true" class="rounded-lg px-3 py-2.5 text-sm font-bold border border-[#78829c] bg-[#78829c] text-white">表現のみ</button>
+                        <button id="study-mode-both" type="button" onclick="changeStudyMode('both')" aria-pressed="false" class="rounded-lg px-3 py-2.5 text-sm font-bold border border-[#dcd6ce] bg-[#f4efe8] text-[#665e57]">両方</button>
                     </div>
                 </div>
 
@@ -120,7 +121,7 @@
                 </div>
 
                 <button onclick="startFlashcards()" class="w-full bg-[#78829c] text-white font-bold py-3.5 rounded-xl text-sm shadow hover:bg-[#68728c] transition active:scale-95 flex items-center justify-center space-x-2 border border-[#68728c]">
-                    <span id="start-flashcards-label">表現の学習を続ける</span>
+                    <span id="start-flashcards-label">新しい表現の学習を続ける</span>
                 </button>
             </div>
 
@@ -353,7 +354,7 @@
         </div>
     </nav>
 
-    <script src="./data.js?v=20261120-reviews-and-cards"></script>
+    <script src="./data.js?v=20261208-new-daily-expressions"></script>
     <script>
         // Stable storage key: keep this unchanged across UI/data updates so learning history survives.
         const STORAGE_KEY = 'english_app_user_data_v9';
@@ -376,39 +377,50 @@
             try { localStorage.setItem(FLASHCARD_AUTO_SPEECH_KEY, flashcardAutoSpeechEnabled ? 'on' : 'off'); } catch (_) {}
             if (!flashcardAutoSpeechEnabled) stopFlashcardSpeech();
         }
-        // Separate flashcard queues without changing or deleting any existing card/history.
-        // Start in expressions mode at this user's request; subsequent selections persist.
+        // Both types share one review-history store. Only the December study batch is active.
+        // Existing cards remain searchable but are excluded from all three practice modes.
         let studyMode = 'expressions';
         function restoreStudyMode() {
-            try { studyMode = localStorage.getItem(STUDY_MODE_STORAGE_KEY + '_type_v2') === 'words' ? 'words' : 'expressions'; }
-            catch (_) { studyMode = 'expressions'; }
+            try {
+                const saved = localStorage.getItem(STUDY_MODE_STORAGE_KEY + '_type_v3');
+                studyMode = ['words','expressions','both'].includes(saved) ? saved : 'expressions';
+            } catch (_) { studyMode = 'expressions'; }
             updateStudyModeCaption();
         }
         function changeStudyMode(mode) {
-            if (mode !== 'words' && mode !== 'expressions') return;
+            if (!['words','expressions','both'].includes(mode)) return;
             studyMode = mode;
-            try { localStorage.setItem(STUDY_MODE_STORAGE_KEY + '_type_v2', mode); } catch (_) {}
+            try { localStorage.setItem(STUDY_MODE_STORAGE_KEY + '_type_v3', mode); } catch (_) {}
             updateStudyModeCaption();
         }
         function updateStudyModeCaption() {
-            const words = studyMode === 'words';
             const cards = activeStudyCards();
+            const captions = {
+                words: `単語のみ：${cards.length}枚（今回追加分・日常動作）`,
+                expressions: `表現のみ：${cards.length}枚（今回追加分・文の型とひと言）`,
+                both: `両方：${cards.length}枚（今回追加分・単語＋表現）`
+            };
             const caption = document.getElementById('study-mode-caption');
-            if (caption) caption.textContent = `${words ? '単語' : '表現'}のみ：${cards.length}枚（${words ? '表現' : '単語'}は保管・学習停止中）`;
-            for (const mode of ['words', 'expressions']) {
+            if (caption) caption.textContent = captions[studyMode];
+            for (const mode of ['words', 'expressions', 'both']) {
                 const btn = document.getElementById('study-mode-' + mode);
                 if (!btn) continue;
                 const active = studyMode === mode;
                 btn.setAttribute('aria-pressed', String(active));
-                btn.className = 'rounded-lg px-3 py-2.5 text-sm font-bold border ' + (active ? 'border-[#78829c] bg-[#78829c] text-white' : 'border-[#dcd6ce] bg-[#f4efe8] text-[#665e57]');
+                btn.className = 'rounded-lg px-2 py-2.5 text-xs sm:text-sm font-bold border ' + (active ? 'border-[#78829c] bg-[#78829c] text-white' : 'border-[#dcd6ce] bg-[#f4efe8] text-[#665e57]');
             }
             const label = document.getElementById('start-flashcards-label');
-            if (label) label.textContent = `${words ? '単語' : '表現'}の学習を続ける`;
+            if (label) label.textContent = (studyMode === 'words' ? '単語' : studyMode === 'both' ? '単語と表現' : '表現') + 'の学習を続ける';
         }
         function activeStudyCards() {
-            return rawDatabase.filter(item => studyMode === 'expressions'
-                ? item.type === 'expression'
-                : item.type === 'word' && SELECTED_STUDY_IDS.has(item.id));
+            return rawDatabase.filter(item => item.newDailyExpressions === true && (
+                studyMode === 'both' ||
+                (studyMode === 'words' && item.type === 'word') ||
+                (studyMode === 'expressions' && item.type === 'expression')
+            ));
+        }
+        function allNewStudyCards() {
+            return rawDatabase.filter(item => item.newDailyExpressions === true);
         }
 
         let currentTab = 'today';
@@ -620,7 +632,7 @@
 
         function introducedTodayCount() {
             const today = localDateKey();
-            return activeStudyCards().reduce((count, item) => {
+            return allNewStudyCards().reduce((count, item) => {
                 const st = appData.itemsState[item.id];
                 if (!st || !st.introducedAt) return count;
                 return count + (localDateKey(new Date(st.introducedAt)) === today ? 1 : 0);
@@ -717,7 +729,24 @@
             }
         }
 
+        function retainMergedCardHistory() {
+            const groups = {
+                'exp_daily_20261208_062': ['exp_daily_20261208_063','exp_daily_20261208_064'],
+                'exp_daily_20261208_058': ['exp_daily_20261208_059'],
+                'exp_daily_20261208_060': ['exp_daily_20261208_061']
+            };
+            if (!appData || !appData.itemsState) return;
+            for (const [targetId, otherIds] of Object.entries(groups)) {
+                const target = appData.itemsState[targetId];
+                if (target && target.lastStudied) continue;
+                const old = otherIds.map(id => appData.itemsState[id]).filter(st => st && st.lastStudied)
+                    .sort((a,b) => new Date(b.lastStudied) - new Date(a.lastStudied));
+                if (old.length) appData.itemsState[targetId] = JSON.parse(JSON.stringify(old[0]));
+                // Old per-card history stays in storage for a possible rollback.
+            }
+        }
         function initItemsState() {
+            retainMergedCardHistory();
             // Preserve prior interested reviews under their original ID while bringing
             // the most advanced progress into the merged interested/interesting card.
             if (appData.itemsState && appData.itemsState.w_interested && appData.itemsState.adj_interesting) {
@@ -956,7 +985,18 @@
                 });
 
                 const remainingNew = Math.max(0, newCardsPerDay(now) - introducedTodayCount());
-                const selectedNew = shuffleItems(newItems).slice(0, remainingNew);
+                let orderedNew = newItems;
+                if (studyMode === 'both') {
+                    // In the combined mode, alternate across types rather than exhausting all patterns first.
+                    const wordNew = newItems.filter(item => item.type === 'word');
+                    const expressionNew = newItems.filter(item => item.type === 'expression');
+                    orderedNew = [];
+                    while (wordNew.length || expressionNew.length) {
+                        if (expressionNew.length) orderedNew.push(expressionNew.shift());
+                        if (wordNew.length) orderedNew.push(wordNew.shift());
+                    }
+                }
+                const selectedNew = orderedNew.slice(0, remainingNew);
                 flashcardQueue = [...shuffleItems(dueItems), ...selectedNew];
 
                 if (flashcardQueue.length === 0) {
@@ -967,7 +1007,7 @@
                 }
             }
 
-            flashcardQueue = avoidPreviousStartOrder(flashcardQueue);
+            flashcardQueue = (!isWeakOnly && flashcardQueue.every(item => !appData.itemsState[item.id]?.lastStudied)) ? flashcardQueue : avoidPreviousStartOrder(flashcardQueue);
             currentCardIndex = 0;
             isCardFlipped = false;
             document.getElementById('flashcard-modal').classList.remove('hidden');
@@ -1367,7 +1407,7 @@
                 else if (st.status === 'learning') { tagClass = 'tag-status-learning'; tagText = '学習中'; }
                 const spoken = String(w.english).replace(/'/g, "\\'");
                 return `<div onclick="openDetailModal('${w.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition">
-                    <div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-2 min-w-0"><div class="font-bold text-[#2b2927] text-base truncate">${w.english}</div><span class="text-[10px] px-2 py-0.5 rounded-full font-medium shrink-0 ${tagClass}">${tagText}</span><span class="text-[10px] px-2 py-0.5 rounded shrink-0 ${SELECTED_STUDY_IDS.has(w.id) ? 'bg-[#e0ebdf] text-[#34533b]' : 'bg-[#ece7df] text-[#615b53]'}">${SELECTED_STUDY_IDS.has(w.id) ? '暗記対象' : '暗記対象外'}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音"><svg class="w-4 h-4 text-[#78829c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div>
+                    <div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-2 min-w-0"><div class="font-bold text-[#2b2927] text-base truncate">${w.english}</div><span class="text-[10px] px-2 py-0.5 rounded-full font-medium shrink-0 ${tagClass}">${tagText}</span><span class="text-[10px] px-2 py-0.5 rounded shrink-0 ${w.newDailyExpressions === true ? 'bg-[#e0ebdf] text-[#34533b]' : 'bg-[#ece7df] text-[#615b53]'}">${w.newDailyExpressions === true ? '今回の学習対象' : '参照用'}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音"><svg class="w-4 h-4 text-[#78829c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div>
                     ${renderSensesHtml(w, true)}
                     ${renderOtherMeaningsSection(w, false, false)}
                 </div>`;
@@ -1437,7 +1477,7 @@
                     tagClass = 'tag-status-learning';
                     tagText = '学習中';
                 }
-                return `<div onclick="openDetailModal('${item.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition"><div class="flex justify-between items-start mb-1"><div class="flex items-center space-x-2 flex-wrap gap-1"><span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${tagClass}">${tagText}</span>${renderTagsHtml(item)}${SELECTED_STUDY_IDS.has(item.id) ? `<span class="text-[10px] text-[#34533b] bg-[#e0ebdf] px-2 py-0.5 rounded">暗記対象</span>` : `<span class="text-[10px] text-[#615b53] bg-[#ece7df] px-2 py-0.5 rounded">暗記対象外</span>`}</div><span class="text-xs text-[#78829c] bg-[#f4efe8] px-2.5 py-1 rounded-lg border border-[#e5dfd7]">詳細 →</span></div><div class="font-bold text-[#2b2927] text-base mb-1">${item.english}</div><div class="text-xs font-semibold text-[#78829c] mb-2">${item.japanese}</div>${typeof item.example === 'string' && item.example.trim() ? `<div class="bg-[#f4efe8] p-2.5 rounded-xl text-xs text-[#4a4540] border border-[#e5dfd7]">例文: "${item.example.replace(/<\/?[^>]+(>|$)/g, "")}" <span class="text-[#7c736c]">(${item.exampleJa || ''})</span></div>` : ''}</div>`;
+                return `<div onclick="openDetailModal('${item.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition"><div class="flex justify-between items-start mb-1"><div class="flex items-center space-x-2 flex-wrap gap-1"><span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${tagClass}">${tagText}</span>${renderTagsHtml(item)}${item.newDailyExpressions === true ? `<span class="text-[10px] text-[#34533b] bg-[#e0ebdf] px-2 py-0.5 rounded">今回の学習対象</span>` : `<span class="text-[10px] text-[#615b53] bg-[#ece7df] px-2 py-0.5 rounded">保管中</span>`}</div><span class="text-xs text-[#78829c] bg-[#f4efe8] px-2.5 py-1 rounded-lg border border-[#e5dfd7]">詳細 →</span></div><div class="font-bold text-[#2b2927] text-base mb-1">${item.english}</div><div class="text-xs font-semibold text-[#78829c] mb-2">${item.japanese}</div>${typeof item.example === 'string' && item.example.trim() ? `<div class="bg-[#f4efe8] p-2.5 rounded-xl text-xs text-[#4a4540] border border-[#e5dfd7]">例文: "${item.example.replace(/<\/?[^>]+(>|$)/g, "")}" <span class="text-[#7c736c]">(${item.exampleJa || ''})</span></div>` : ''}</div>`;
             }).join('');
         }
 
@@ -1476,7 +1516,7 @@
             if (!item) return;
             document.getElementById('modal-tags-container').innerHTML = '';
             const st = appData.itemsState[id];
-            const isStudyTarget = SELECTED_STUDY_IDS.has(id);
+            const isStudyTarget = item.newDailyExpressions === true;
             const studyBadge = item.type === 'word' || item.type === 'expression' ? (isStudyTarget ? '<span class="text-[10px] px-2 py-1 rounded-md bg-[#e0ebdf] text-[#34533b]">暗記対象</span>' : '<span class="text-[10px] px-2 py-1 rounded-md bg-[#ece7df] text-[#615b53]">暗記対象外・参照用</span>') : '';
             const spoken = String(item.english).replace(/'/g, "\'");
 
