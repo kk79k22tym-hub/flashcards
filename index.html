@@ -354,14 +354,14 @@
         </div>
     </nav>
 
-    <script src="./data.js?v=20261208-new-daily-expressions"></script>
+    <script src="./data.js?v=20261209-clean-only-latest"></script>
     <script>
         // Stable storage key: keep this unchanged across UI/data updates so learning history survives.
         const STORAGE_KEY = 'english_app_user_data_v9';
         let appData = { itemsState: {} };
         // Fixed study subset: 61 familiar review words plus 30 new-to-user words.
         // All cards (including Expressions) remain in rawDatabase and are still browseable.
-        const SELECTED_STUDY_IDS = new Set(["v_think","v_know","v_want","v_need","v_like","v_guess","v_say","v_tell","v_talk","v_speak","v_try","v_see","v_look","v_live","v_remember","v_love","v_read","v_work","n_job","adv_here","v_drink","adj_fast","v_get","v_make","v_take","v_give","v_ask","v_feel","v_find","v_mean","v_keep","v_bring","v_stay","v_meet","v_hope","v_choose","v_understand","v_believe","v_sound","v_forget","v_enjoy","v_agree","v_share","v_change","v_borrow","v_join","v_send","v_check","adv_actually","adv_already","adv_yet","v_follow","v_hold","adv_enough","adv_ever","v_wait","v_plan","v_wish","v_move","w_nervous","adv_still","v_happen","v_leave","v_decide","v_seem","v_miss","v_spend","v_matter","v_worry","v_care","v_explain","v_expect","v_invite","adv_probably","conj_though","adv_quite","adv_instead","v_mind","v_receive","adv_almost","adv_even","adv_especially","adj_afraid","w_confused","w_relieved","w_awkward","w_curious","w_upset","w_overwhelmed","w_disappointed","v_do","v_go","v_come","v_watch","v_hear","v_listen","v_use","v_eat","v_buy","v_pay","v_help","v_put","v_call","v_become","v_start","v_stop","v_let","v_show","v_turn","v_lose","v_win","v_answer","v_catch","v_repeat","v_finish","v_learn","v_study","v_practice","v_visit","adj_good","adj_bad","adj_happy","adj_sad","adj_tired","adj_busy","adj_free","adj_easy","adj_difficult","adj_important","adj_interesting","adj_different","adj_sure","adj_ready","adj_surprised","adj_excited","adj_worried","adj_glad","w_lonely","w_grateful","adv_really","adv_definitely","adv_absolutely","adv_usually","adv_exactly","adv_maybe","adv_always","adv_sometimes","adv_never","adv_just","adv_too","adv_also","adv_only","adv_finally","adv_recently","adv_soon","adv_together","adv_again","adv_later","adv_lately","q_what","q_when","q_where","q_who","q_why","q_how","conj_because","conj_so","conj_if","conj_or","conj_while","conj_until","prep_before","prep_after","adv_then","travel_word_001","travel_word_002","travel_word_006","travel_word_007","travel_word_008","travel_word_009","travel_word_010","travel_word_011","travel_word_012","travel_word_014","travel_word_015","travel_word_016","travel_word_018","travel_word_019","travel_word_024","exp_cant_reach_object","exp_cant_reach_person"]);
+        const SELECTED_STUDY_IDS = new Set();
         const STUDY_MODE_STORAGE_KEY = 'flashcards_study_mode_20261111';
         // Speech preference is independent of review history and card content.
         const FLASHCARD_AUTO_SPEECH_KEY = 'flashcards_auto_speech_enabled_v1';
@@ -396,9 +396,9 @@
         function updateStudyModeCaption() {
             const cards = activeStudyCards();
             const captions = {
-                words: `単語のみ：${cards.length}枚（今回追加分・日常動作）`,
-                expressions: `表現のみ：${cards.length}枚（今回追加分・文の型とひと言）`,
-                both: `両方：${cards.length}枚（今回追加分・単語＋表現）`
+                words: `単語のみ：${cards.length}枚（日常動作）`,
+                expressions: `表現のみ：${cards.length}枚（文の型とひと言）`,
+                both: `両方：${cards.length}枚（単語＋表現）`
             };
             const caption = document.getElementById('study-mode-caption');
             if (caption) caption.textContent = captions[studyMode];
@@ -1126,11 +1126,14 @@
                     backHtml += `<div class="space-y-2.5 bg-[#edf1f7] p-3.5 rounded-2xl border border-[#e2e8f0] mb-3 text-left"><div class="text-xs font-bold text-[#64748b] uppercase tracking-wider">${item.id === "exp_sounds_good" ? "使い方" : (item.emotionPair ? "比較変化" : "活用・変化")}</div><div class="text-xs space-y-2.5">`;
                     regularForms.forEach(f => {
                         const hideBasicHeading = item.changeType === '変化なし' && (f.label === '基本形' || f.label === '原級') && regularForms.length === 1;
-                        const spoken = String(f.speechText || f.formName).replace(/'/g, "\'");
+                        const expressionForm = item.type === 'expression';
+                        const displayFormHeading = !expressionForm && !hideBasicHeading;
+                        const displayExpressionLabel = expressionForm && f.label && f.label !== '例文';
+                        const spoken = String(expressionForm ? (f.speechText || f.example || f.formName) : (f.speechText || f.formName)).replace(/'/g, "\'");
                         const lowFreq = f.lowFrequency ? `<span class="text-[10px] bg-[#fff7ed] text-[#9a5b13] border border-[#fed7aa] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">低頻度</span>` : '';
                         const examples = Array.isArray(f.examples) && f.examples.length ? f.examples : (f.example ? [{example:f.example,exampleJa:f.exampleJa}] : []);
                         const exampleHtml = examples.map(e => `<div class="text-[#2b2927] text-xs font-normal py-2 border-b border-[#e2e8f0] last:border-b-0">"${item.id === "exp_sounds_good" ? e.example.replace(" B: ", "<br>B: ") : e.example}" ${e.exampleJa ? `<span class="text-[#64748b] font-normal">(${item.id === "exp_sounds_good" ? e.exampleJa.replace(" B: ", "<br>B: ") : e.exampleJa})</span>` : ''}</div>`).join('') + (f.usageNote ? `<div class="mt-2 bg-[#f7f9fc] rounded-lg border border-[#d9e1ec] p-2 text-[#64748b]">${f.usageNote}</div>` : '');
-                        backHtml += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0 relative"><div class="${hideBasicHeading ? 'hidden' : 'flex'} items-center justify-between mb-1"><div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap"><span class="text-sm font-bold text-[#2b2927] min-w-0 break-words">${f.formName}</span><span class="text-[10px] bg-[#d5dce8] text-[#334155] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">${f.label}</span>${lowFreq}</div><button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></button></div>${exampleHtml}</div>`;
+                        backHtml += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0 relative"><div class="${(expressionForm && !displayExpressionLabel) || (!expressionForm && hideBasicHeading) ? 'hidden' : 'flex'} items-center justify-between mb-1"><div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap"><span class="text-sm font-bold text-[#2b2927] min-w-0 break-words">${expressionForm ? (displayExpressionLabel ? f.label : '') : f.formName}</span>${expressionForm ? '' : `<span class="text-[10px] bg-[#d5dce8] text-[#334155] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">${f.label}</span>`}${lowFreq}</div><button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></button></div>${exampleHtml}</div>`;
                     });
                     if (item.changeType) {
                         backHtml += `<div class="pt-1 text-[#64748b]">変化タイプ: <b class="text-[#2b2927]">${item.changeType}</b></div>`;
@@ -1477,7 +1480,7 @@
                     tagClass = 'tag-status-learning';
                     tagText = '学習中';
                 }
-                return `<div onclick="openDetailModal('${item.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition"><div class="flex justify-between items-start mb-1"><div class="flex items-center space-x-2 flex-wrap gap-1"><span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${tagClass}">${tagText}</span>${renderTagsHtml(item)}${item.newDailyExpressions === true ? `<span class="text-[10px] text-[#34533b] bg-[#e0ebdf] px-2 py-0.5 rounded">今回の学習対象</span>` : `<span class="text-[10px] text-[#615b53] bg-[#ece7df] px-2 py-0.5 rounded">保管中</span>`}</div><span class="text-xs text-[#78829c] bg-[#f4efe8] px-2.5 py-1 rounded-lg border border-[#e5dfd7]">詳細 →</span></div><div class="font-bold text-[#2b2927] text-base mb-1">${item.english}</div><div class="text-xs font-semibold text-[#78829c] mb-2">${item.japanese}</div>${typeof item.example === 'string' && item.example.trim() ? `<div class="bg-[#f4efe8] p-2.5 rounded-xl text-xs text-[#4a4540] border border-[#e5dfd7]">例文: "${item.example.replace(/<\/?[^>]+(>|$)/g, "")}" <span class="text-[#7c736c]">(${item.exampleJa || ''})</span></div>` : ''}</div>`;
+                return `<div onclick="openDetailModal('${item.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition"><div class="flex justify-between items-start mb-1"><div class="flex items-center space-x-2 flex-wrap gap-1"><span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${tagClass}">${tagText}</span>${renderTagsHtml(item)}${item.newDailyExpressions === true ? `<span class="text-[10px] text-[#34533b] bg-[#e0ebdf] px-2 py-0.5 rounded">今回の学習対象</span>` : `<span class="text-[10px] text-[#615b53] bg-[#ece7df] px-2 py-0.5 rounded">暗記対象</span>`}</div><span class="text-xs text-[#78829c] bg-[#f4efe8] px-2.5 py-1 rounded-lg border border-[#e5dfd7]">詳細 →</span></div><div class="font-bold text-[#2b2927] text-base mb-1">${item.english}</div><div class="text-xs font-semibold text-[#78829c] mb-2">${item.japanese}</div>${typeof item.example === 'string' && item.example.trim() ? `<div class="bg-[#f4efe8] p-2.5 rounded-xl text-xs text-[#4a4540] border border-[#e5dfd7]">例文: "${item.example.replace(/<\/?[^>]+(>|$)/g, "")}" <span class="text-[#7c736c]">(${item.exampleJa || ''})</span></div>` : ''}</div>`;
             }).join('');
         }
 
@@ -1516,8 +1519,8 @@
             if (!item) return;
             document.getElementById('modal-tags-container').innerHTML = '';
             const st = appData.itemsState[id];
-            const isStudyTarget = item.newDailyExpressions === true;
-            const studyBadge = item.type === 'word' || item.type === 'expression' ? (isStudyTarget ? '<span class="text-[10px] px-2 py-1 rounded-md bg-[#e0ebdf] text-[#34533b]">暗記対象</span>' : '<span class="text-[10px] px-2 py-1 rounded-md bg-[#ece7df] text-[#615b53]">暗記対象外・参照用</span>') : '';
+            const isStudyTarget = true;
+            const studyBadge = item.type === 'word' || item.type === 'expression' ? (isStudyTarget ? '<span class="text-[10px] px-2 py-1 rounded-md bg-[#e0ebdf] text-[#34533b]">暗記対象</span>' : '<span class="text-[10px] px-2 py-1 rounded-md bg-[#ece7df] text-[#615b53]">暗記対象</span>') : '';
             const spoken = String(item.english).replace(/'/g, "\'");
 
             let html = `
