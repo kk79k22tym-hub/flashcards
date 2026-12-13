@@ -1,4 +1,4 @@
-// Flashcards database: only the newly requested December 2026 study cards.
+// Flashcards database
 const rawDatabase = [
   {
     "id": "exp_daily_20261208_001",
@@ -25,7 +25,6 @@ const rawDatabase = [
         "speechText": "I think I'll stay home."
       }
     ],
-    "changeType": "変化なし",
     "example": "I think I'll stay home.",
     "exampleJa": "家にいることにしようかな。",
     "newDailyExpressions": true
@@ -55,7 +54,6 @@ const rawDatabase = [
         "speechText": "I think I'll just stay home."
       }
     ],
-    "changeType": "変化なし",
     "example": "I think I'll just stay home.",
     "exampleJa": "家にいるだけにしようかな。",
     "newDailyExpressions": true,
@@ -100,7 +98,6 @@ const rawDatabase = [
         "speechText": "I just saw her."
       }
     ],
-    "changeType": "変化なし",
     "example": "I just got home.",
     "exampleJa": "たった今、家に着いたよ。",
     "newDailyExpressions": true,
@@ -159,7 +156,6 @@ const rawDatabase = [
         "speechText": "I've been wanting a new bag."
       }
     ],
-    "changeType": "規則変化（want → wanted → wanted）",
     "example": "I want some coffee.",
     "exampleJa": "コーヒーが欲しいな。",
     "newDailyExpressions": true
@@ -227,7 +223,6 @@ const rawDatabase = [
         "speechText": "I've been wanting to try this."
       }
     ],
-    "changeType": "規則変化（want → wanted → wanted）",
     "example": "I wanna go outside.",
     "exampleJa": "外に出たいな。",
     "newDailyExpressions": true,
@@ -279,49 +274,10 @@ const rawDatabase = [
         "speechText": "I don't wanna wait anymore."
       }
     ],
-    "changeType": "規則変化（want → wanted → wanted）",
     "example": "I don't wanna go out.",
     "exampleJa": "外に出たくないな。",
     "newDailyExpressions": true,
     "beginnerTip": "文末に anymore を付けると「もう〜したくない」という意味になる。"
-  },
-  {
-    "id": "exp_daily_20261208_008",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "I haven't + 過去分詞 + yet",
-    "japanese": "まだ〜していない",
-    "senses": [
-      {
-        "pos": "表現",
-        "meaning": "まだ〜していない",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "現在完了",
-        "formName": "現在完了",
-        "example": "I haven't eaten yet.",
-        "exampleJa": "まだ食べてないよ。",
-        "speechText": "I haven't eaten yet."
-      },
-      {
-        "label": "三人称単数",
-        "formName": "三人称単数",
-        "example": "She hasn't finished yet.",
-        "exampleJa": "彼女はまだ終わってないよ。",
-        "speechText": "She hasn't finished yet."
-      }
-    ],
-    "changeType": "have / has + 過去分詞",
-    "example": "I haven't eaten yet.",
-    "exampleJa": "まだ食べてないよ。",
-    "newDailyExpressions": true,
-    "beginnerTip": "今に至るまでまだ終わっていないことを表す。"
   },
   {
     "id": "exp_daily_20261209_078",
@@ -348,7 +304,6 @@ const rawDatabase = [
         "speechText": "I have to work tomorrow."
       }
     ],
-    "changeType": "変化なし",
     "example": "I have to work tomorrow.",
     "exampleJa": "明日は仕事しなきゃ。",
     "newDailyExpressions": true
@@ -385,7 +340,6 @@ const rawDatabase = [
         "speechText": "I gotta go!"
       }
     ],
-    "changeType": "変化なし",
     "example": "I've got to get ready.",
     "exampleJa": "準備しなきゃ。",
     "newDailyExpressions": true,
@@ -409,47 +363,32 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "I can't + 動詞の原形",
+        "label": "現在",
+        "formName": "現在",
         "example": "I can't sleep.",
         "exampleJa": "眠れない。",
-        "speechText": "I can't sleep."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "I can't sleep.",
-    "exampleJa": "眠れない。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_011",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "I couldn't + 動詞の原形",
-    "japanese": "〜できなかった",
-    "senses": [
+        "speechText": "I can't sleep.",
+        "tense": "現在",
+        "reviewKey": "now",
+        "reviewPattern": "I can't + 動詞の原形",
+        "reviewMeaning": "〜できない"
+      },
       {
-        "pos": "表現",
-        "meaning": "〜できなかった",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "I couldn't + 動詞の原形",
+        "label": "過去",
+        "formName": "過去",
         "example": "I couldn't sleep last night.",
         "exampleJa": "昨夜は眠れなかった。",
-        "speechText": "I couldn't sleep last night."
+        "speechText": "I couldn't sleep last night.",
+        "tense": "過去",
+        "reviewKey": "past",
+        "reviewPattern": "I couldn't + 動詞の原形",
+        "reviewMeaning": "〜できなかった"
       }
     ],
-    "changeType": "変化なし",
-    "example": "I couldn't sleep last night.",
-    "exampleJa": "昨夜は眠れなかった。",
-    "newDailyExpressions": true
+    "example": "I can't sleep.",
+    "exampleJa": "眠れない。",
+    "newDailyExpressions": true,
+    "splitReview": true
   },
   {
     "id": "exp_daily_20261208_012",
@@ -459,26 +398,68 @@ const rawDatabase = [
     ],
     "category": "文の型",
     "english": "What should I + 動詞の原形?",
-    "japanese": "何を〜しようかな？",
+    "japanese": "何を〜しようかな？／何を〜すればいい？",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "何を〜しようかな？",
+        "meaning": "何を〜しようかな？／何を〜すればいい？",
         "category": "文の型"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "What should I + 動詞の原形?",
+        "formName": "例文",
         "example": "What should I eat?",
         "exampleJa": "何を食べようかな？",
         "speechText": "What should I eat?"
+      },
+      {
+        "label": "例文",
+        "formName": "例文",
+        "example": "What should I do?",
+        "exampleJa": "どうすればいい？",
+        "speechText": "What should I do?"
       }
     ],
-    "changeType": "変化なし",
     "example": "What should I eat?",
     "exampleJa": "何を食べようかな？",
+    "newDailyExpressions": true
+  },
+  {
+    "id": "exp_daily_20261213_what_should_we",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "What should we + 動詞の原形?",
+    "japanese": "何を〜しようか？／何を〜すればいい？",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "何を〜しようか？／何を〜すればいい？",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "例文",
+        "formName": "例文",
+        "example": "What should we eat?",
+        "exampleJa": "何食べようか？",
+        "speechText": "What should we eat?"
+      },
+      {
+        "label": "例文",
+        "formName": "例文",
+        "example": "What should we do?",
+        "exampleJa": "どうしようか？",
+        "speechText": "What should we do?"
+      }
+    ],
+    "example": "What should we eat?",
+    "exampleJa": "何食べようか？",
     "newDailyExpressions": true
   },
   {
@@ -499,14 +480,29 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "I think + 文",
+        "label": "現在",
+        "formName": "現在",
         "example": "I think it's going to rain.",
         "exampleJa": "雨が降ると思う。",
-        "speechText": "I think it's going to rain."
+        "speechText": "I think it's going to rain.",
+        "tense": "現在"
+      },
+      {
+        "label": "三人称単数現在",
+        "formName": "三人称単数現在",
+        "example": "She thinks it's a good idea.",
+        "exampleJa": "彼女はいい考えだと思っている。",
+        "speechText": "She thinks it's a good idea."
+      },
+      {
+        "label": "過去",
+        "formName": "過去",
+        "example": "I thought you were busy.",
+        "exampleJa": "忙しいと思ってたよ。",
+        "speechText": "I thought you were busy.",
+        "tense": "過去"
       }
     ],
-    "changeType": "変化なし",
     "example": "I think it's going to rain.",
     "exampleJa": "雨が降ると思う。",
     "newDailyExpressions": true
@@ -519,87 +515,60 @@ const rawDatabase = [
     ],
     "category": "文の型",
     "english": "I wonder if + 文",
-    "japanese": "〜なのかなぁ",
+    "japanese": "〜なのかなぁ／〜するのかなぁ",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜なのかなぁ",
+        "meaning": "〜なのかなぁ／〜するのかなぁ",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "I wonder if + 文",
+        "label": "基本形",
+        "formName": "基本形",
         "example": "I wonder if she's home.",
         "exampleJa": "彼女は家にいるのかなぁ。",
-        "speechText": "I wonder if she's home."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "I wonder if she's home.",
-    "exampleJa": "彼女は家にいるのかなぁ。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_015",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "I wonder if I can + 動詞の原形",
-    "japanese": "〜できるかなぁ",
-    "senses": [
+        "speechText": "I wonder if she's home.",
+        "reviewKey": "basic",
+        "reviewPattern": "I wonder if + 文",
+        "reviewMeaning": "〜なのかなぁ"
+      },
       {
-        "pos": "表現",
-        "meaning": "〜できるかなぁ",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "I wonder if I can + 動詞の原形",
+        "label": "can（〜できるかなぁ）",
+        "formName": "can（〜できるかなぁ）",
         "example": "I wonder if I can finish this today.",
         "exampleJa": "今日中にこれを終わらせられるかなぁ。",
-        "speechText": "I wonder if I can finish this today."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "I wonder if I can finish this today.",
-    "exampleJa": "今日中にこれを終わらせられるかなぁ。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_016",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "I wonder if I'll + 動詞の原形",
-    "japanese": "〜するのかなぁ",
-    "senses": [
+        "speechText": "I wonder if I can finish this today.",
+        "reviewKey": "can",
+        "reviewPattern": "I wonder if I can + 動詞の原形",
+        "reviewMeaning": "〜できるかなぁ"
+      },
       {
-        "pos": "表現",
-        "meaning": "〜するのかなぁ",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "I wonder if I'll + 動詞の原形",
+        "label": "I will（〜するのかなぁ）",
+        "formName": "I will（〜するのかなぁ）",
         "example": "I wonder if I'll like it.",
         "exampleJa": "気に入るのかなぁ。",
-        "speechText": "I wonder if I'll like it."
+        "speechText": "I wonder if I'll like it.",
+        "reviewKey": "i_will",
+        "reviewPattern": "I wonder if I'll + 動詞の原形",
+        "reviewMeaning": "〜するのかなぁ"
+      },
+      {
+        "label": "it will（〜になるのかなぁ／〜するのかなぁ）",
+        "formName": "it will（〜になるのかなぁ／〜するのかなぁ）",
+        "example": "I wonder if it'll rain tomorrow.",
+        "exampleJa": "明日は雨が降るのかなぁ。",
+        "speechText": "I wonder if it'll rain tomorrow.",
+        "reviewKey": "it_will",
+        "reviewPattern": "I wonder if it'll + 動詞の原形",
+        "reviewMeaning": "〜になるのかなぁ／〜するのかなぁ"
       }
     ],
-    "changeType": "変化なし",
-    "example": "I wonder if I'll like it.",
-    "exampleJa": "気に入るのかなぁ。",
-    "newDailyExpressions": true
+    "example": "I wonder if she's home.",
+    "exampleJa": "彼女は家にいるのかなぁ。",
+    "newDailyExpressions": true,
+    "splitReview": true
   },
   {
     "id": "exp_daily_20261208_017",
@@ -608,28 +577,61 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "Let's + 動詞の原形",
-    "japanese": "〜しよう",
+    "english": "Let's / Let's not + 動詞の原形",
+    "japanese": "〜しよう／〜するのはやめよう",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜しよう",
+        "meaning": "〜しよう／〜するのはやめよう",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "Let's + 動詞の原形",
-        "example": "Let's take a break.",
-        "exampleJa": "休憩しよう。",
-        "speechText": "Let's take a break."
+        "label": "肯定形",
+        "formName": "肯定形",
+        "example": "Let's go out today.",
+        "exampleJa": "今日は出かけよう。",
+        "speechText": "Let's go out today.",
+        "reviewPattern": "Let's + 動詞の原形",
+        "reviewKey": "positive",
+        "examples": [
+          {
+            "example": "Let's go out today.",
+            "exampleJa": "今日は出かけよう。"
+          },
+          {
+            "example": "Let's take a break.",
+            "exampleJa": "休憩しよう。"
+          }
+        ],
+        "reviewMeaning": "〜しよう"
+      },
+      {
+        "label": "否定形",
+        "formName": "否定形",
+        "example": "Let's not go out today.",
+        "exampleJa": "今日は出かけるのはやめよう。",
+        "speechText": "Let's not go out today.",
+        "reviewPattern": "Let's not + 動詞の原形",
+        "reviewKey": "negative",
+        "examples": [
+          {
+            "example": "Let's not go out today.",
+            "exampleJa": "今日は出かけるのはやめよう。"
+          },
+          {
+            "example": "Let's not take a break.",
+            "exampleJa": "休憩するのはやめよう。"
+          }
+        ],
+        "reviewMeaning": "〜するのはやめよう"
       }
     ],
-    "changeType": "変化なし",
-    "example": "Let's take a break.",
-    "exampleJa": "休憩しよう。",
-    "newDailyExpressions": true
+    "example": "Let's go out today.",
+    "exampleJa": "今日は出かけよう。",
+    "newDailyExpressions": true,
+    "splitReview": true
   },
   {
     "id": "exp_daily_20261208_018",
@@ -639,27 +641,41 @@ const rawDatabase = [
     ],
     "category": "文の型",
     "english": "Time to + 動詞の原形",
-    "japanese": "さあ〜するか／〜する時間だ",
+    "japanese": "さあ〜するか／〜する時間だ／そろそろ〜しよう",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "さあ〜するか／〜する時間だ",
+        "meaning": "さあ〜するか／〜する時間だ／そろそろ〜しよう",
         "category": "文の型"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "Time to + 動詞の原形",
+        "formName": "例文",
         "example": "Time to get up!",
         "exampleJa": "さあ、起きるか！",
         "speechText": "Time to get up!"
+      },
+      {
+        "label": "例文",
+        "formName": "例文",
+        "example": "Time to go to bed.",
+        "exampleJa": "そろそろ寝よう。",
+        "speechText": "Time to go to bed."
+      },
+      {
+        "label": "例文",
+        "formName": "例文",
+        "example": "It's time to go.",
+        "exampleJa": "もう行く時間だよ。",
+        "speechText": "It's time to go."
       }
     ],
-    "changeType": "変化なし",
     "example": "Time to get up!",
     "exampleJa": "さあ、起きるか！",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "beginnerTip": "It's time to ... の It's を省略した形。独り言や相手に行動を促すときに使える。"
   },
   {
     "id": "exp_daily_20261208_019",
@@ -686,7 +702,6 @@ const rawDatabase = [
         "speechText": "I'm tired."
       }
     ],
-    "changeType": "変化なし",
     "example": "I'm tired.",
     "exampleJa": "疲れた。",
     "newDailyExpressions": true
@@ -698,58 +713,90 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I'm still + 形容詞",
-    "japanese": "まだ〜だ",
+    "english": "still / already",
+    "japanese": "まだ〜／もう〜",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "まだ〜だ",
+        "meaning": "まだ〜／もう〜",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "I'm still + 形容詞",
-        "example": "I'm still sleepy.",
-        "exampleJa": "まだ眠い。",
-        "speechText": "I'm still sleepy."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "I'm still sleepy.",
-    "exampleJa": "まだ眠い。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_021",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "I'm already + 形容詞",
-    "japanese": "もう〜だ",
-    "senses": [
+        "label": "be + still / already + 形容詞",
+        "formName": "be + still / already + 形容詞",
+        "example": "I'm still hungry.",
+        "exampleJa": "まだお腹が空いている。",
+        "speechText": "I'm still hungry.",
+        "group": "be + still / already + 形容詞",
+        "reviewPattern": "be + still + 形容詞",
+        "reviewKey": "1",
+        "reviewMeaning": "まだ〜だ"
+      },
       {
-        "pos": "表現",
-        "meaning": "もう〜だ",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "I'm already + 形容詞",
+        "label": "be + still / already + 形容詞",
+        "formName": "be + still / already + 形容詞",
         "example": "I'm already hungry.",
         "exampleJa": "もうお腹が空いた。",
-        "speechText": "I'm already hungry."
+        "speechText": "I'm already hungry.",
+        "group": "be + still / already + 形容詞",
+        "reviewPattern": "be + already + 形容詞",
+        "reviewKey": "2",
+        "reviewMeaning": "もう〜だ"
+      },
+      {
+        "label": "still / already + 動詞",
+        "formName": "still / already + 動詞",
+        "example": "You still have time.",
+        "exampleJa": "まだ時間があるよ。",
+        "speechText": "You still have time.",
+        "group": "still / already + 動詞",
+        "reviewPattern": "still + 動詞",
+        "reviewKey": "3",
+        "reviewMeaning": "まだ〜する／今も〜する"
+      },
+      {
+        "label": "still / already + 動詞",
+        "formName": "still / already + 動詞",
+        "example": "You already have time.",
+        "exampleJa": "もう時間はあるよ。",
+        "speechText": "You already have time.",
+        "group": "still / already + 動詞",
+        "reviewPattern": "already + 動詞",
+        "reviewKey": "4",
+        "reviewMeaning": "もう〜する／すでに〜する"
+      },
+      {
+        "label": "be + still / already + 動詞ing",
+        "formName": "be + still / already + 動詞ing",
+        "example": "He's still working.",
+        "exampleJa": "彼はまだ仕事をしている。",
+        "speechText": "He's still working.",
+        "group": "be + still / already + 動詞ing",
+        "reviewPattern": "be + still + 動詞ing",
+        "reviewKey": "5",
+        "reviewMeaning": "まだ〜している"
+      },
+      {
+        "label": "be + still / already + 動詞ing",
+        "formName": "be + still / already + 動詞ing",
+        "example": "He's already working.",
+        "exampleJa": "彼はもう仕事をしている。",
+        "speechText": "He's already working.",
+        "group": "be + still / already + 動詞ing",
+        "reviewPattern": "be + already + 動詞ing",
+        "reviewKey": "6",
+        "reviewMeaning": "もう〜している"
       }
     ],
-    "changeType": "変化なし",
-    "example": "I'm already hungry.",
-    "exampleJa": "もうお腹が空いた。",
-    "newDailyExpressions": true
+    "example": "I'm still hungry.",
+    "exampleJa": "まだお腹が空いている。",
+    "newDailyExpressions": true,
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_022"
+    ]
   },
   {
     "id": "exp_daily_20261208_022",
@@ -758,28 +805,49 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I'm not + 形容詞 + yet",
-    "japanese": "まだ〜ではない",
+    "english": "not ... yet",
+    "japanese": "まだ〜ではない／まだ〜していない",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "まだ〜ではない",
+        "meaning": "まだ〜ではない／まだ〜していない",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "I'm not + 形容詞 + yet",
+        "label": "be + not + 形容詞 + yet",
+        "formName": "be + not + 形容詞 + yet",
         "example": "I'm not ready yet.",
         "exampleJa": "まだ準備できてない。",
-        "speechText": "I'm not ready yet."
+        "speechText": "I'm not ready yet.",
+        "reviewPattern": "be + not + 形容詞 + yet",
+        "reviewKey": "state",
+        "reviewMeaning": "まだ〜ではない"
+      },
+      {
+        "label": "haven't / hasn't + 過去分詞 + yet",
+        "formName": "haven't / hasn't + 過去分詞 + yet",
+        "example": "I haven't eaten yet.",
+        "exampleJa": "まだ食べてない。",
+        "speechText": "I haven't eaten yet.",
+        "reviewPattern": "haven't / hasn't + 過去分詞 + yet",
+        "reviewKey": "action",
+        "reviewMeaning": "まだ〜していない"
       }
     ],
-    "changeType": "変化なし",
     "example": "I'm not ready yet.",
     "exampleJa": "まだ準備できてない。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "beginnerTip": "まだその状態になっていない場合は be動詞、まだ行動を済ませていない場合は haveを使う。",
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_020"
+    ],
+    "tipEmphasis": [
+      "状態",
+      "行動"
+    ]
   },
   {
     "id": "exp_daily_20261208_023",
@@ -788,118 +856,84 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I'm a little + 形容詞",
-    "japanese": "少し〜だ",
+    "english": "程度を表す副詞 + 形容詞",
+    "japanese": "下記参照",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "少し〜だ",
+        "meaning": "下記参照",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "I'm a little + 形容詞",
-        "example": "I'm a little nervous.",
-        "exampleJa": "少し緊張してる。",
-        "speechText": "I'm a little nervous."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "I'm a little nervous.",
-    "exampleJa": "少し緊張してる。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_024",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "I'm so + 形容詞",
-    "japanese": "すごく〜だ",
-    "senses": [
+        "label": "a little（少し）",
+        "formName": "a little（少し）",
+        "example": "I'm a little tired.",
+        "exampleJa": "少し疲れた。",
+        "speechText": "I'm a little tired.",
+        "degree": 20,
+        "reviewPattern": "a little + 形容詞",
+        "reviewKey": "a_little",
+        "reviewMeaning": "少し〜"
+      },
       {
-        "pos": "表現",
-        "meaning": "すごく〜だ",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
+        "label": "kind of（ちょっと）",
+        "formName": "kind of（ちょっと）",
+        "example": "I'm kind of tired.",
+        "exampleJa": "ちょっと疲れた。",
+        "speechText": "I'm kind of tired.",
+        "degree": 30,
+        "reviewPattern": "kind of + 形容詞",
+        "reviewKey": "kind_of",
+        "reviewMeaning": "ちょっと〜"
+      },
       {
-        "label": "例文",
-        "formName": "I'm so + 形容詞",
-        "example": "I'm so happy!",
-        "exampleJa": "すごく嬉しい！",
-        "speechText": "I'm so happy!"
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "I'm so happy!",
-    "exampleJa": "すごく嬉しい！",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_025",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "I'm really + 形容詞",
-    "japanese": "本当に〜だ／すごく〜だ",
-    "senses": [
+        "label": "very（とても）",
+        "formName": "very（とても）",
+        "example": "I'm very tired.",
+        "exampleJa": "とても疲れた。",
+        "speechText": "I'm very tired.",
+        "degree": 70,
+        "reviewPattern": "very + 形容詞",
+        "reviewKey": "very",
+        "reviewMeaning": "とても〜"
+      },
       {
-        "pos": "表現",
-        "meaning": "本当に〜だ／すごく〜だ",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "I'm really + 形容詞",
+        "label": "really（本当に）",
+        "formName": "really（本当に）",
         "example": "I'm really tired.",
         "exampleJa": "本当に疲れた。",
-        "speechText": "I'm really tired."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "I'm really tired.",
-    "exampleJa": "本当に疲れた。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_026",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "I'm very + 形容詞",
-    "japanese": "とても〜だ",
-    "senses": [
+        "speechText": "I'm really tired.",
+        "degree": 80,
+        "reviewPattern": "really + 形容詞",
+        "reviewKey": "really",
+        "reviewMeaning": "本当に〜"
+      },
       {
-        "pos": "表現",
-        "meaning": "とても〜だ",
-        "category": "文の型"
+        "label": "so（すごく）",
+        "formName": "so（すごく）",
+        "example": "I'm so tired.",
+        "exampleJa": "すごく疲れた。",
+        "speechText": "I'm so tired.",
+        "degree": 90,
+        "reviewPattern": "so + 形容詞",
+        "reviewKey": "so",
+        "reviewMeaning": "すごく〜"
       }
     ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "I'm very + 形容詞",
-        "example": "I'm very busy today.",
-        "exampleJa": "今日はとても忙しい。",
-        "speechText": "I'm very busy today."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "I'm very busy today.",
-    "exampleJa": "今日はとても忙しい。",
-    "newDailyExpressions": true
+    "example": "I'm a little tired.",
+    "exampleJa": "少し疲れた。",
+    "newDailyExpressions": true,
+    "beginnerTip": "強さはあくまで目安であり、話し方や状況によって変わる。",
+    "splitReview": true,
+    "linkTerms": [
+      "a little",
+      "kind of",
+      "very",
+      "really",
+      "so"
+    ]
   },
   {
     "id": "exp_daily_20261208_027",
@@ -908,28 +942,61 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I'll be + 形容詞",
-    "japanese": "〜な状態になるだろう",
+    "english": "will / won't + be + 形容詞",
+    "japanese": "〜になる／〜だろう／〜にはならない",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜な状態になるだろう",
+        "meaning": "〜になる／〜だろう／〜にはならない",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "I'll be + 形容詞",
-        "example": "I'll be ready soon.",
-        "exampleJa": "もうすぐ準備できるよ。",
-        "speechText": "I'll be ready soon."
+        "label": "肯定形",
+        "formName": "肯定形",
+        "example": "I'll be busy tomorrow.",
+        "exampleJa": "明日は忙しいよ。",
+        "speechText": "I'll be busy tomorrow.",
+        "reviewPattern": "will + be + 形容詞",
+        "reviewKey": "positive",
+        "examples": [
+          {
+            "example": "I'll be busy tomorrow.",
+            "exampleJa": "明日は忙しいよ。"
+          },
+          {
+            "example": "It'll be cold tomorrow.",
+            "exampleJa": "明日は寒くなるだろう。"
+          }
+        ],
+        "reviewMeaning": "〜になる／〜だろう"
+      },
+      {
+        "label": "否定形",
+        "formName": "否定形",
+        "example": "I won't be busy tomorrow.",
+        "exampleJa": "明日は忙しくないよ。",
+        "speechText": "I won't be busy tomorrow.",
+        "reviewPattern": "won't + be + 形容詞",
+        "reviewKey": "negative",
+        "examples": [
+          {
+            "example": "I won't be busy tomorrow.",
+            "exampleJa": "明日は忙しくないよ。"
+          },
+          {
+            "example": "It won't be cold tomorrow.",
+            "exampleJa": "明日は寒くならないだろう。"
+          }
+        ],
+        "reviewMeaning": "〜にはならない／〜ではないだろう"
       }
     ],
-    "changeType": "変化なし",
-    "example": "I'll be ready soon.",
-    "exampleJa": "もうすぐ準備できるよ。",
-    "newDailyExpressions": true
+    "example": "I'll be busy tomorrow.",
+    "exampleJa": "明日は忙しいよ。",
+    "newDailyExpressions": true,
+    "splitReview": true
   },
   {
     "id": "exp_daily_20261208_028",
@@ -938,88 +1005,99 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "It's + 形容詞",
-    "japanese": "それは〜だ",
+    "english": "主語(物・状況) + be + 形容詞",
+    "japanese": "〜だ／これは〜だ／それは〜だ",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "それは〜だ",
+        "meaning": "〜だ／これは〜だ／それは〜だ",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "It's + 形容詞",
+        "label": "it",
+        "formName": "it",
         "example": "It's cold today.",
         "exampleJa": "今日は寒い。",
-        "speechText": "It's cold today."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "It's cold today.",
-    "exampleJa": "今日は寒い。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_029",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "This is + 形容詞",
-    "japanese": "これは〜だ",
-    "senses": [
+        "speechText": "It's cold today.",
+        "group": "it",
+        "groupNote": "天気・状況・すでに話題になっているもの",
+        "tense": "現在",
+        "reviewPattern": "It's + 形容詞",
+        "reviewKey": "it_now",
+        "reviewMeaning": "〜だ"
+      },
       {
-        "pos": "表現",
-        "meaning": "これは〜だ",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
+        "label": "it",
+        "formName": "it",
+        "example": "It was cold yesterday.",
+        "exampleJa": "昨日は寒かった。",
+        "speechText": "It was cold yesterday.",
+        "group": "it",
+        "groupNote": "天気・状況・すでに話題になっているもの",
+        "tense": "過去",
+        "reviewPattern": "It was + 形容詞",
+        "reviewKey": "it_past",
+        "reviewMeaning": "〜だった"
+      },
       {
-        "label": "例文",
-        "formName": "This is + 形容詞",
-        "example": "This is difficult.",
-        "exampleJa": "これは難しい。",
-        "speechText": "This is difficult."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "This is difficult.",
-    "exampleJa": "これは難しい。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_030",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "That's + 形容詞",
-    "japanese": "それは〜だ",
-    "senses": [
+        "label": "this",
+        "formName": "this",
+        "example": "This is delicious.",
+        "exampleJa": "これ、おいしい。",
+        "speechText": "This is delicious.",
+        "group": "this",
+        "groupNote": "手元や目の前にあるものなど",
+        "tense": "現在",
+        "reviewPattern": "This is + 形容詞",
+        "reviewKey": "this_now",
+        "reviewMeaning": "これは〜だ"
+      },
       {
-        "pos": "表現",
-        "meaning": "それは〜だ",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
+        "label": "this",
+        "formName": "this",
+        "example": "This was delicious.",
+        "exampleJa": "これ、おいしかった。",
+        "speechText": "This was delicious.",
+        "group": "this",
+        "groupNote": "手元や目の前にあるものなど",
+        "tense": "過去",
+        "reviewPattern": "This was + 形容詞",
+        "reviewKey": "this_past",
+        "reviewMeaning": "これは〜だった"
+      },
       {
-        "label": "例文",
-        "formName": "That's + 形容詞",
+        "label": "that",
+        "formName": "that",
         "example": "That's amazing!",
         "exampleJa": "それはすごいね！",
-        "speechText": "That's amazing!"
+        "speechText": "That's amazing!",
+        "group": "that",
+        "groupNote": "離れたものや相手の話に対する反応など",
+        "tense": "現在",
+        "reviewPattern": "That's + 形容詞",
+        "reviewKey": "that_now",
+        "reviewMeaning": "それは〜だ"
+      },
+      {
+        "label": "that",
+        "formName": "that",
+        "example": "That was amazing!",
+        "exampleJa": "あれはすごかったね！",
+        "speechText": "That was amazing!",
+        "group": "that",
+        "groupNote": "離れたものや相手の話に対する反応など",
+        "tense": "過去",
+        "reviewPattern": "That was + 形容詞",
+        "reviewKey": "that_past",
+        "reviewMeaning": "それは〜だった"
       }
     ],
-    "changeType": "変化なし",
-    "example": "That's amazing!",
-    "exampleJa": "それはすごいね！",
-    "newDailyExpressions": true
+    "example": "It's cold today.",
+    "exampleJa": "今日は寒い。",
+    "newDailyExpressions": true,
+    "splitReview": true
   },
   {
     "id": "exp_daily_20261208_031",
@@ -1046,7 +1124,6 @@ const rawDatabase = [
         "speechText": "Let's start the lesson."
       }
     ],
-    "changeType": "変化なし",
     "example": "Let's start the lesson.",
     "exampleJa": "レッスンを始めよう。",
     "newDailyExpressions": true
@@ -1058,7 +1135,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "start + 動詞のing形",
+    "english": "start + 動詞ing",
     "japanese": "〜し始める",
     "senses": [
       {
@@ -1070,13 +1147,12 @@ const rawDatabase = [
     "forms": [
       {
         "label": "例文",
-        "formName": "start + 動詞のing形",
+        "formName": "start + 動詞ing",
         "example": "I started learning English.",
         "exampleJa": "英語を学び始めた。",
         "speechText": "I started learning English."
       }
     ],
-    "changeType": "変化なし",
     "example": "I started learning English.",
     "exampleJa": "英語を学び始めた。",
     "newDailyExpressions": true
@@ -1106,7 +1182,6 @@ const rawDatabase = [
         "speechText": "I finished my homework."
       }
     ],
-    "changeType": "変化なし",
     "example": "I finished my homework.",
     "exampleJa": "宿題が終わった。",
     "newDailyExpressions": true
@@ -1118,7 +1193,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "finish + 動詞のing形",
+    "english": "finish + 動詞ing",
     "japanese": "〜し終える",
     "senses": [
       {
@@ -1130,13 +1205,12 @@ const rawDatabase = [
     "forms": [
       {
         "label": "例文",
-        "formName": "finish + 動詞のing形",
+        "formName": "finish + 動詞ing",
         "example": "I finished cleaning my room.",
         "exampleJa": "部屋の掃除が終わった。",
         "speechText": "I finished cleaning my room."
       }
     ],
-    "changeType": "変化なし",
     "example": "I finished cleaning my room.",
     "exampleJa": "部屋の掃除が終わった。",
     "newDailyExpressions": true
@@ -1148,7 +1222,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "keep + 動詞のing形",
+    "english": "keep + 動詞ing",
     "japanese": "〜し続ける",
     "senses": [
       {
@@ -1160,13 +1234,12 @@ const rawDatabase = [
     "forms": [
       {
         "label": "例文",
-        "formName": "keep + 動詞のing形",
+        "formName": "keep + 動詞ing",
         "example": "I'll keep practicing.",
         "exampleJa": "練習を続けるよ。",
         "speechText": "I'll keep practicing."
       }
     ],
-    "changeType": "変化なし",
     "example": "I'll keep practicing.",
     "exampleJa": "練習を続けるよ。",
     "newDailyExpressions": true
@@ -1178,7 +1251,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "stop + 動詞のing形",
+    "english": "stop + 動詞ing",
     "japanese": "〜するのをやめる",
     "senses": [
       {
@@ -1190,13 +1263,12 @@ const rawDatabase = [
     "forms": [
       {
         "label": "例文",
-        "formName": "stop + 動詞のing形",
+        "formName": "stop + 動詞ing",
         "example": "I stopped watching videos.",
         "exampleJa": "動画を見るのをやめた。",
         "speechText": "I stopped watching videos."
       }
     ],
-    "changeType": "変化なし",
     "example": "I stopped watching videos.",
     "exampleJa": "動画を見るのをやめた。",
     "newDailyExpressions": true
@@ -1208,7 +1280,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "enjoy + 動詞のing形",
+    "english": "enjoy + 動詞ing",
     "japanese": "〜することを楽しむ",
     "senses": [
       {
@@ -1220,13 +1292,12 @@ const rawDatabase = [
     "forms": [
       {
         "label": "例文",
-        "formName": "enjoy + 動詞のing形",
+        "formName": "enjoy + 動詞ing",
         "example": "I enjoy cooking.",
         "exampleJa": "料理するのが楽しい。",
         "speechText": "I enjoy cooking."
       }
     ],
-    "changeType": "変化なし",
     "example": "I enjoy cooking.",
     "exampleJa": "料理するのが楽しい。",
     "newDailyExpressions": true
@@ -1256,7 +1327,6 @@ const rawDatabase = [
         "speechText": "I'll try to wake up early."
       }
     ],
-    "changeType": "変化なし",
     "example": "I'll try to wake up early.",
     "exampleJa": "早起きしようと頑張るよ。",
     "newDailyExpressions": true
@@ -1286,7 +1356,6 @@ const rawDatabase = [
         "speechText": "I'm getting sleepy."
       }
     ],
-    "changeType": "変化なし",
     "example": "I'm getting sleepy.",
     "exampleJa": "眠くなってきた。",
     "newDailyExpressions": true
@@ -1316,7 +1385,6 @@ const rawDatabase = [
         "speechText": "I walked a lot today."
       }
     ],
-    "changeType": "変化なし",
     "example": "I walked a lot today.",
     "exampleJa": "今日はたくさん歩いた。",
     "newDailyExpressions": true
@@ -1346,7 +1414,6 @@ const rawDatabase = [
         "speechText": "I slept a little."
       }
     ],
-    "changeType": "変化なし",
     "example": "I slept a little.",
     "exampleJa": "少し眠った。",
     "newDailyExpressions": true
@@ -1376,7 +1443,6 @@ const rawDatabase = [
         "speechText": "I want something sweet."
       }
     ],
-    "changeType": "変化なし",
     "example": "I want something sweet.",
     "exampleJa": "何か甘いものが欲しい。",
     "newDailyExpressions": true
@@ -1406,7 +1472,6 @@ const rawDatabase = [
         "speechText": "Do you have anything cold?"
       }
     ],
-    "changeType": "変化なし",
     "example": "Do you have anything cold?",
     "exampleJa": "何か冷たいものある？",
     "newDailyExpressions": true
@@ -1436,7 +1501,6 @@ const rawDatabase = [
         "speechText": "I need some water."
       }
     ],
-    "changeType": "変化なし",
     "example": "I need some water.",
     "exampleJa": "水が少し必要だ。",
     "newDailyExpressions": true
@@ -1466,7 +1530,6 @@ const rawDatabase = [
         "speechText": "I have a little time."
       }
     ],
-    "changeType": "変化なし",
     "example": "I have a little time.",
     "exampleJa": "少し時間がある。",
     "newDailyExpressions": true
@@ -1496,7 +1559,6 @@ const rawDatabase = [
         "speechText": "I have a lot of things to do."
       }
     ],
-    "changeType": "変化なし",
     "example": "I have a lot of things to do.",
     "exampleJa": "やることがたくさんある。",
     "newDailyExpressions": true
@@ -1526,7 +1588,6 @@ const rawDatabase = [
         "speechText": "I'll take the two-hour one."
       }
     ],
-    "changeType": "変化なし",
     "example": "I'll take the two-hour one.",
     "exampleJa": "2時間のやつにするよ。",
     "newDailyExpressions": true
@@ -1556,7 +1617,6 @@ const rawDatabase = [
         "speechText": "There's a cat outside."
       }
     ],
-    "changeType": "変化なし",
     "example": "There's a cat outside.",
     "exampleJa": "外に猫がいるよ。",
     "newDailyExpressions": true
@@ -1586,7 +1646,6 @@ const rawDatabase = [
         "speechText": "Is there anything?"
       }
     ],
-    "changeType": "変化なし",
     "example": "Is there anything?",
     "exampleJa": "何かある？",
     "newDailyExpressions": true
@@ -2240,7 +2299,6 @@ const rawDatabase = [
         "speechText": "Alright! Let's go."
       }
     ],
-    "changeType": "変化なし",
     "example": "Alright! Let's go.",
     "exampleJa": "よし！行こう。",
     "newDailyExpressions": true
@@ -2270,7 +2328,6 @@ const rawDatabase = [
         "speechText": "Here we go!"
       }
     ],
-    "changeType": "変化なし",
     "example": "Here we go!",
     "exampleJa": "さあ、始めるぞ！",
     "newDailyExpressions": true
@@ -2300,7 +2357,6 @@ const rawDatabase = [
         "speechText": "Let's do this!"
       }
     ],
-    "changeType": "変化なし",
     "example": "Let's do this!",
     "exampleJa": "よし、やるぞ！",
     "newDailyExpressions": true
@@ -2330,7 +2386,6 @@ const rawDatabase = [
         "speechText": "Let's get started!"
       }
     ],
-    "changeType": "変化なし",
     "example": "Let's get started!",
     "exampleJa": "さあ、始めよう！",
     "newDailyExpressions": true
@@ -2360,7 +2415,6 @@ const rawDatabase = [
         "speechText": "I'm back!"
       }
     ],
-    "changeType": "変化なし",
     "example": "I'm back!",
     "exampleJa": "戻ったよ！",
     "newDailyExpressions": true
@@ -2390,7 +2444,6 @@ const rawDatabase = [
         "speechText": "Oh no! I forgot my keys."
       }
     ],
-    "changeType": "変化なし",
     "example": "Oh no! I forgot my keys.",
     "exampleJa": "しまった！鍵を忘れた。",
     "newDailyExpressions": true
