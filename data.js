@@ -20,14 +20,14 @@ const rawDatabase = [
       {
         "label": "例文",
         "formName": "I think I'll + 動詞の原形",
-        "example": "I think I'll go for a walk.",
-        "exampleJa": "散歩に行こうっと。",
-        "speechText": "I think I'll go for a walk."
+        "example": "I think I'll stay home.",
+        "exampleJa": "家にいることにしようかな。",
+        "speechText": "I think I'll stay home."
       }
     ],
     "changeType": "変化なし",
-    "example": "I think I'll go for a walk.",
-    "exampleJa": "散歩に行こうっと。",
+    "example": "I think I'll stay home.",
+    "exampleJa": "家にいることにしようかな。",
     "newDailyExpressions": true
   },
   {
@@ -186,7 +186,17 @@ const rawDatabase = [
         "formName": "原形・現在形",
         "example": "I wanna go outside.",
         "exampleJa": "外に出たいな。",
-        "speechText": "I wanna go outside."
+        "speechText": "I wanna go outside.",
+        "examples": [
+          {
+            "example": "I wanna go outside.",
+            "exampleJa": "外に出たいな。"
+          },
+          {
+            "example": "I want to go outside.",
+            "exampleJa": "外に出たいな。"
+          }
+        ]
       },
       {
         "label": "三人称単数現在",

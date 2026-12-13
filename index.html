@@ -101,8 +101,8 @@
 
                 <div class="rounded-xl border border-[#e5dfd7] bg-[#faf8f5] px-3 py-3 space-y-1">
                     <div class="text-xs font-bold text-[#5c534c]">暗記カードの出題対象</div>
-                    <div id="study-mode-caption" class="text-sm font-bold text-[#2b2927]">新しい表現だけを学習中（既存カードは保管）</div>
-                    <p class="text-xs text-[#6b625b]">今回追加したカードを「単語のみ・表現のみ・両方」から選べます。以前のカードは保管し、学習履歴は消えません。</p>
+                    <div id="study-mode-caption" class="text-sm font-bold text-[#2b2927]">表現のみ</div>
+                    <p class="text-xs text-[#6b625b]">登録済みカードを「単語のみ・表現のみ・両方」から選べます。切り替えても学習履歴は消えません。</p>
                     <div class="grid grid-cols-3 gap-2 pt-2" role="group" aria-label="暗記カードの種類">
                         <button id="study-mode-words" type="button" onclick="changeStudyMode('words')" aria-pressed="false" class="rounded-lg px-3 py-2.5 text-sm font-bold border border-[#dcd6ce] bg-[#f4efe8] text-[#665e57]">単語のみ</button>
                         <button id="study-mode-expressions" type="button" onclick="changeStudyMode('expressions')" aria-pressed="true" class="rounded-lg px-3 py-2.5 text-sm font-bold border border-[#78829c] bg-[#78829c] text-white">表現のみ</button>
@@ -114,7 +114,7 @@
                     <label for="flashcard-auto-speech-toggle" class="flex items-center justify-between gap-3 cursor-pointer">
                         <span class="flex-1">
                             <span class="block text-sm font-bold text-[#2b2927]">カードの自動読み上げ</span>
-                            <span class="block mt-1 text-xs text-[#6b625b]">表面が表示されたときだけ英語を1回読み上げます</span>
+                            <span class="block mt-1 text-xs text-[#6b625b]">表面の英語と、裏面の英語例文を読み上げます。音が出ない場合は音声ボタンを押してください。</span>
                         </span>
                         <input id="flashcard-auto-speech-toggle" type="checkbox" checked onchange="changeFlashcardAutoSpeech(this.checked)" class="w-5 h-5 shrink-0 accent-[#78829c]" aria-label="カードの自動読み上げをオン・オフ" />
                     </label>
@@ -270,7 +270,7 @@
                 <h2 class="font-bold text-lg text-[#2b2927]">苦手リスト・復習</h2>
                 <span class="text-xs text-rose-600 font-semibold" id="hard-count-label">要復習 0件</span>
             </div>
-            <p class="text-[#6b625b] text-xs mb-4">Againを押した項目や苦手カウントが残っている項目がここに記録されます。Unsureを押すと苦手カウントが減り、0になると自動で解除されます。</p>
+            <p class="text-[#6b625b] text-xs mb-4">Againを2回連続で押した項目や苦手カウントが残っている項目がここに記録されます。Unsureを押すと苦手カウントが減り、0になると自動で解除されます。</p>
 
             <div id="hard-practice-btn-container" class="mb-4"></div>
             <div id="hard-list-container" class="space-y-2.5"></div>
@@ -613,10 +613,7 @@
         }
 
         function localDateKey(date = new Date()) {
-            const y = date.getFullYear();
-            const m = String(date.getMonth() + 1).padStart(2, '0');
-            const d = String(date.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
+            return new Date(date.getTime() + 9 * 3600000).toISOString().slice(0, 10);
         }
 
         function isReviewReady(st, now = new Date()) {
@@ -627,7 +624,7 @@
         }
 
         function nextLocalStudyDay(now = new Date(), days = 1) {
-            return new Date(now.getFullYear(), now.getMonth(), now.getDate() + days, 0, 0, 0, 0);
+            return new Date(Date.parse(localDateKey(now) + 'T00:00:00+09:00') + days * 86400000);
         }
 
         function introducedTodayCount() {
@@ -682,7 +679,6 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             loadUserData();
-            resetReviewScoresOnce();
             initItemsState();
             restoreStudyMode();
             restoreFlashcardAutoSpeech();
@@ -1072,7 +1068,7 @@
                     <div class="text-xs font-bold text-[#78829c] uppercase tracking-wider mb-2">${posText}</div>
                     <div class="text-3xl sm:text-4xl font-extrabold text-[#2b2927] mb-2">${item.english}</div>
                 </div>
-                <button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(item.english)}'))" style="position: absolute; top: 72%; right: 8%; transform: translateY(-50%);" class="w-11 h-11 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm z-20" aria-label="発音">
+                <button onclick="playSpeech(event, getFlashcardFrontSpeechText(flashcardQueue[currentCardIndex]))" style="position: absolute; top: 72%; right: 8%; transform: translateY(-50%);" class="w-11 h-11 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm z-20" aria-label="発音">
                     <svg class="w-5 h-5 text-[#78829c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
                         <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
@@ -1087,7 +1083,7 @@
             requestAnimationFrame(() => { if (!isCardFlipped) flashcardBody.scrollTop = 0; });
             // Speak once when a NEW front is rendered, only when enabled.
             // Never auto-play the answer side; manual speech remains available.
-            if (flashcardAutoSpeechEnabled) playFlashcardFrontSpeech(item.english);
+            if (flashcardAutoSpeechEnabled) playFlashcardFrontSpeech(getFlashcardFrontSpeechText(item));
             document.getElementById('flashcard-action-bar').innerHTML = `
                 <button onclick="closeFlashcards()" class="bg-[#f4efe8] hover:bg-[#eae4dc] text-[#5c534c] font-bold py-3 rounded-2xl text-sm transition border border-[#e5dfd7] col-span-2 shadow-sm">終了する</button>
             `;
@@ -1103,11 +1099,12 @@
                 <div class="relative w-full pb-6">
                     <div class="relative flex items-center justify-center mb-4 min-h-[2.5rem]">
                         <div class="text-2xl font-bold text-[#2b2927] text-center px-12">${item.english}</div>
-                        <button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(item.english)}'))" class="absolute right-0 w-9 h-9 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音">
+                        <button onclick="playSpeech(event, getFlashcardFrontSpeechText(flashcardQueue[currentCardIndex]))" class="absolute right-0 w-9 h-9 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音">
                             <svg class="w-4 h-4 text-[#78829c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
                         </button>
                     </div>
                     <div class="mb-4">${renderSensesHtml(item)}${renderUsageTagsHtml(item)}</div>
+                    <button type="button" onclick="playFlashcardBackExamples(event)" class="w-full mb-3 rounded-xl border border-[#cbd5e1] bg-[#f1f5f9] text-[#334155] font-bold text-sm py-2.5" aria-label="裏面の英語例文をまとめて読み上げる">▶ 英語例文を読む・もう一度聞く</button>
             `;
 
             if (item.beginnerTip) {
@@ -1132,8 +1129,8 @@
                         const spoken = String(expressionForm ? (f.speechText || f.example || f.formName) : (f.speechText || f.formName)).replace(/'/g, "\'");
                         const lowFreq = f.lowFrequency ? `<span class="text-[10px] bg-[#fff7ed] text-[#9a5b13] border border-[#fed7aa] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">低頻度</span>` : '';
                         const examples = Array.isArray(f.examples) && f.examples.length ? f.examples : (f.example ? [{example:f.example,exampleJa:f.exampleJa}] : []);
-                        const exampleHtml = examples.map(e => `<div class="text-[#2b2927] text-xs font-normal py-2 border-b border-[#e2e8f0] last:border-b-0">"${item.id === "exp_sounds_good" ? e.example.replace(" B: ", "<br>B: ") : e.example}" ${e.exampleJa ? `<span class="text-[#64748b] font-normal">(${item.id === "exp_sounds_good" ? e.exampleJa.replace(" B: ", "<br>B: ") : e.exampleJa})</span>` : ''}</div>`).join('') + (f.usageNote ? `<div class="mt-2 bg-[#f7f9fc] rounded-lg border border-[#d9e1ec] p-2 text-[#64748b]">${f.usageNote}</div>` : '');
-                        backHtml += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0 relative"><div class="${(expressionForm && !displayExpressionLabel) || (!expressionForm && hideBasicHeading) ? 'hidden' : 'flex'} items-center justify-between mb-1"><div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap"><span class="text-sm font-bold text-[#2b2927] min-w-0 break-words">${expressionForm ? (displayExpressionLabel ? f.label : '') : f.formName}</span>${expressionForm ? '' : `<span class="text-[10px] bg-[#d5dce8] text-[#334155] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">${f.label}</span>`}${lowFreq}</div><button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></button></div>${exampleHtml}</div>`;
+                        const exampleHtml = examples.map(e => `<div class="text-[#2b2927] text-xs font-normal py-2 border-b border-[#e2e8f0] last:border-b-0 flex gap-2 items-start"><div class="flex-1">"${item.id === "exp_sounds_good" ? e.example.replace(" B: ", "<br>B: ") : e.example}" ${e.exampleJa ? `<span class="text-[#64748b] font-normal">(${item.id === "exp_sounds_good" ? e.exampleJa.replace(" B: ", "<br>B: ") : e.exampleJa})</span>` : ''}</div><button type="button" onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(e.example)}'))" class="shrink-0 px-2 py-1.5 rounded-lg bg-[#faf8f5] border border-[#cbd5e1] text-[#334155]" aria-label="この英語例文を読み上げる">▶ 再生</button></div>`).join('') + (f.usageNote ? `<div class="mt-2 bg-[#f7f9fc] rounded-lg border border-[#d9e1ec] p-2 text-[#64748b]">${f.usageNote}</div>` : '');
+                        backHtml += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0 relative"><div class="${(expressionForm && !displayExpressionLabel) || (!expressionForm && hideBasicHeading) ? 'hidden' : 'flex'} items-center justify-between mb-1"><div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap"><span class="text-sm font-bold text-[#2b2927] min-w-0 break-words">${expressionForm ? (displayExpressionLabel ? f.label : '') : f.formName}</span>${expressionForm ? '' : `<span class="text-[10px] bg-[#d5dce8] text-[#334155] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">${f.label}</span>`}${lowFreq}</div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></button></div>${exampleHtml}</div>`;
                     });
                     if (item.changeType) {
                         backHtml += `<div class="pt-1 text-[#64748b]">変化タイプ: <b class="text-[#2b2927]">${item.changeType}</b></div>`;
@@ -1149,7 +1146,7 @@
                     backHtml += `<div class="space-y-2.5 bg-[#edf1f7] p-3.5 rounded-2xl border border-[#e2e8f0] mb-3 text-left"><div class="text-xs font-bold text-[#64748b] uppercase tracking-wider">口語</div><div class="text-xs space-y-2.5">`;
                     spokenForms.forEach(f => {
                         const spoken = String(f.speechText || f.formName).replace(/'/g, "\'");
-                        backHtml += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0 relative"><div class="flex items-center justify-between mb-1"><div class="flex items-center space-x-2"><span class="text-sm font-bold text-[#2b2927]">${f.formName}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></button></div><div class="text-[#2b2927] text-xs font-normal">"${f.example}" <span class="text-[#64748b] font-normal">(${f.exampleJa})</span></div></div>`;
+                        backHtml += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0 relative"><div class="flex items-center justify-between mb-1"><div class="flex items-center space-x-2"><span class="text-sm font-bold text-[#2b2927]">${f.formName}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></button></div><div class="text-[#2b2927] text-xs font-normal">"${f.example}" <span class="text-[#64748b] font-normal">(${f.exampleJa})</span></div></div>`;
                     });
                     backHtml += `</div></div>`;
                 }
@@ -1162,6 +1159,8 @@
             backHtml += `</div>`;
             const flashcardBody = document.getElementById('flashcard-card-body');
             flashcardBody.innerHTML = backHtml;
+            // Flip happens on a direct tap, which can unlock iOS speech playback.
+            if (flashcardAutoSpeechEnabled) playFlashcardBackExamples(null);
             flashcardBody.scrollTop = 0;
             requestAnimationFrame(() => { if (isCardFlipped) flashcardBody.scrollTop = 0; });
 
@@ -1205,7 +1204,7 @@
                     nextReviewDate.setMinutes(nextReviewDate.getMinutes() + NEW_AGAIN_DELAY_MINUTES);
                 } else {
                     st.fsrsState = 'review';
-                    nextReviewDate.setDate(nextReviewDate.getDate() + fsrsIntervalDays(st.fsrsStability));
+                    nextReviewDate = nextLocalStudyDay(now, fsrsIntervalDays(st.fsrsStability));
                 }
             } else {
                 const elapsedDays = elapsedDaysBetween(previousReview, now.toISOString());
@@ -1236,7 +1235,7 @@
                     nextReviewDate.setMinutes(nextReviewDate.getMinutes() + NEW_AGAIN_DELAY_MINUTES);
                 } else {
                     st.fsrsState = 'review';
-                    nextReviewDate.setDate(nextReviewDate.getDate() + fsrsIntervalDays(newStability));
+                    nextReviewDate = nextLocalStudyDay(now, fsrsIntervalDays(newStability));
                 }
             }
 
@@ -1287,7 +1286,6 @@
                 st.errorCount++;
                 st.actualErrorCount = (st.actualErrorCount || 0) + 1;
                 st.fsrsLapses = (st.fsrsLapses || 0) + 1;
-                st.weakRemaining = 3;
                 if (st.status === 'mastered') {
                     st.status = 'learning';
                     st.srsStage = Math.min(st.srsStage || 1, 1);
@@ -1298,7 +1296,7 @@
 
             if (st.fsrsState !== 'learning') {
                 // Review becomes available from local midnight on its scheduled date.
-                nextReviewDate = new Date(nextReviewDate.getFullYear(), nextReviewDate.getMonth(), nextReviewDate.getDate());
+                nextReviewDate = nextLocalStudyDay(nextReviewDate, 0);
             }
             st.lastStudied = now.toISOString();
             st.nextReview = nextReviewDate.toISOString();
@@ -1408,9 +1406,9 @@
                 let tagText = '未学習';
                 if (isMastered) { tagClass = 'tag-status-mastered'; tagText = '完全習得'; }
                 else if (st.status === 'learning') { tagClass = 'tag-status-learning'; tagText = '学習中'; }
-                const spoken = String(w.english).replace(/'/g, "\\'");
+                const spoken = getFlashcardFrontSpeechText(w);
                 return `<div onclick="openDetailModal('${w.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition">
-                    <div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-2 min-w-0"><div class="font-bold text-[#2b2927] text-base truncate">${w.english}</div><span class="text-[10px] px-2 py-0.5 rounded-full font-medium shrink-0 ${tagClass}">${tagText}</span><span class="text-[10px] px-2 py-0.5 rounded shrink-0 ${w.newDailyExpressions === true ? 'bg-[#e0ebdf] text-[#34533b]' : 'bg-[#ece7df] text-[#615b53]'}">${w.newDailyExpressions === true ? '今回の学習対象' : '参照用'}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音"><svg class="w-4 h-4 text-[#78829c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div>
+                    <div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-2 min-w-0"><div class="font-bold text-[#2b2927] text-base truncate">${w.english}</div><span class="text-[10px] px-2 py-0.5 rounded-full font-medium shrink-0 ${tagClass}">${tagText}</span><span class="text-[10px] px-2 py-0.5 rounded shrink-0 ${w.newDailyExpressions === true ? 'bg-[#e0ebdf] text-[#34533b]' : 'bg-[#ece7df] text-[#615b53]'}">${w.newDailyExpressions === true ? '今回の学習対象' : '参照用'}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音"><svg class="w-4 h-4 text-[#78829c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div>
                     ${renderSensesHtml(w, true)}
                     ${renderOtherMeaningsSection(w, false, false)}
                 </div>`;
@@ -1521,13 +1519,13 @@
             const st = appData.itemsState[id];
             const isStudyTarget = true;
             const studyBadge = item.type === 'word' || item.type === 'expression' ? (isStudyTarget ? '<span class="text-[10px] px-2 py-1 rounded-md bg-[#e0ebdf] text-[#34533b]">暗記対象</span>' : '<span class="text-[10px] px-2 py-1 rounded-md bg-[#ece7df] text-[#615b53]">暗記対象</span>') : '';
-            const spoken = String(item.english).replace(/'/g, "\'");
+            const spoken = getFlashcardFrontSpeechText(item);
 
             let html = `
                 <div class="mb-3">
                     <div class="flex items-center justify-between gap-3 mb-3">
                         <div class="flex flex-col gap-1"><div class="text-2xl font-bold text-[#2b2927]">${item.english}</div>${studyBadge}</div>
-                        <button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(spoken)}'))" class="w-10 h-10 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音">
+                        <button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(spoken)}'))" class="w-10 h-10 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音">
                             <svg class="w-4 h-4 text-[#78829c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
                         </button>
                     </div>
@@ -1550,12 +1548,13 @@
                 if (regularForms.length) {
                     html += `<div class="bg-[#edf1f7] rounded-2xl p-4 border border-[#e2e8f0] space-y-3 text-xs text-left mb-4"><div class="font-bold text-[#64748b] uppercase tracking-wider">${item.id === "exp_sounds_good" ? "使い方" : (item.emotionPair ? "比較変化" : "活用・変化")}</div>`;
                     regularForms.forEach(f => {
-                        const hideBasicHeading = item.changeType === '変化なし' && (f.label === '基本形' || f.label === '原級') && regularForms.length === 1;
+                        const expressionForm = item.type === 'expression';
+                        const hideBasicHeading = expressionForm ? f.label === '例文' : item.changeType === '変化なし' && (f.label === '基本形' || f.label === '原級') && regularForms.length === 1;
                         const formSpoken = String(f.speechText || f.formName).replace(/'/g, "\'");
                         const lowFreq = f.lowFrequency ? `<span class="text-[10px] bg-[#fff7ed] text-[#9a5b13] border border-[#fed7aa] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">低頻度</span>` : '';
                         const examples = Array.isArray(f.examples) && f.examples.length ? f.examples : (f.example ? [{example:f.example,exampleJa:f.exampleJa}] : []);
                         const exampleHtml = examples.map(e => `<div class="text-[#2b2927] py-2 border-b border-[#e2e8f0] last:border-b-0">"${item.id === "exp_sounds_good" ? e.example.replace(" B: ", "<br>B: ") : e.example}" ${e.exampleJa ? `<span class="text-[#64748b]">(${item.id === "exp_sounds_good" ? e.exampleJa.replace(" B: ", "<br>B: ") : e.exampleJa})</span>` : ''}</div>`).join('') + (f.usageNote ? `<div class="mt-2 bg-[#f7f9fc] rounded-lg border border-[#d9e1ec] p-2 text-[#64748b]">${f.usageNote}</div>` : '');
-                        html += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0"><div class="${hideBasicHeading ? 'hidden' : 'flex'} items-center justify-between mb-1"><div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap"><span class="text-sm font-bold text-[#2b2927] min-w-0 break-words">${f.formName}</span><span class="text-[10px] bg-[#d5dce8] text-[#334155] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">${f.label}</span>${lowFreq}</div><button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(formSpoken)}'))" class="w-7 h-7 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-3.5 h-3.5 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div>${exampleHtml}</div>`;
+                        html += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0"><div class="${hideBasicHeading ? 'hidden' : 'flex'} items-center justify-between mb-1"><div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap"><span class="text-sm font-bold text-[#2b2927] min-w-0 break-words">${expressionForm ? f.label : f.formName}</span>${expressionForm ? '' : `<span class="text-[10px] bg-[#d5dce8] text-[#334155] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">${f.label}</span>`}${lowFreq}</div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(formSpoken)}'))" class="w-7 h-7 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-3.5 h-3.5 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div>${exampleHtml}</div>`;
                     });
                     if (item.changeType) {
                         html += `<div class="pt-2 border-t border-[#e2e8f0] text-[#64748b]">変化タイプ: <b class="text-[#2b2927]">${item.changeType}</b></div>`;
@@ -1571,7 +1570,7 @@
                     html += `<div class="bg-[#edf1f7] rounded-2xl p-4 border border-[#e2e8f0] space-y-3 text-xs text-left mb-4"><div class="font-bold text-[#64748b] uppercase tracking-wider">口語</div>`;
                     spokenForms.forEach(f => {
                         const formSpoken = String(f.formName).replace(/'/g, "\'");
-                        html += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0"><div class="flex items-center justify-between mb-1"><div class="flex items-center space-x-2"><span class="text-sm font-bold text-[#2b2927]">${f.formName}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeURIComponent(formSpoken)}'))" class="w-7 h-7 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-3.5 h-3.5 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div><div class="text-[#2b2927]">"${f.example}" <span class="text-[#64748b]">(${f.exampleJa})</span></div></div>`;
+                        html += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0"><div class="flex items-center justify-between mb-1"><div class="flex items-center space-x-2"><span class="text-sm font-bold text-[#2b2927]">${f.formName}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(formSpoken)}'))" class="w-7 h-7 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-3.5 h-3.5 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div><div class="text-[#2b2927]">"${f.example}" <span class="text-[#64748b]">(${f.exampleJa})</span></div></div>`;
                     });
                     html += `</div>`;
                 }
@@ -1884,26 +1883,87 @@
             }).join('');
         }
 
-        // Reuse a single browser speech engine for automatic and manual pronunciation.
-        // iOS may restrict playback depending on how the page was opened; the existing
-        // speech button remains available as a manual fallback.
+        // English-only flashcard playback. Keep the speaking utterance referenced until finished.
+        let activeSpeechUtterance = null;
+        let speechSequence = [];
+        let speechGeneration = 0;
+        let preferredEnglishVoice = null;
+        function chooseEnglishVoice() {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices();
+            return voices.find(v => /^en-US$/i.test(v.lang) && v.localService) ||
+                voices.find(v => /^en-US$/i.test(v.lang)) ||
+                voices.find(v => /^en/i.test(v.lang)) || null;
+        }
+        if ('speechSynthesis' in window) {
+            preferredEnglishVoice = chooseEnglishVoice();
+            window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+                preferredEnglishVoice = chooseEnglishVoice();
+            });
+        }
+        function getFlashcardFrontSpeechText(item) {
+            if (!item) return '';
+            const title = String(item.english || '');
+            if (title === 'the 数字-hour one') return 'the two-hour one';
+            return title.replace(/[一-龯ぁ-んァ-ン]+/g, '').replace(/[+・]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+        function encodeSpeechArgument(value) {
+            return encodeURIComponent(String(value)).replace(/'/g, '%27');
+        }
+        function getFlashcardBackExamples(item) {
+            const examples = [];
+            if (!item) return examples;
+            for (const f of (item.forms || [])) {
+                const entries = Array.isArray(f.examples) && f.examples.length ? f.examples : (f.example ? [{example: f.example}] : []);
+                for (const e of entries) {
+                    if (e && typeof e.example === 'string' && e.example.trim()) examples.push(e.example.trim());
+                }
+            }
+            if (!examples.length && item.example) examples.push(item.example);
+            return [...new Set(examples)];
+        }
         function stopFlashcardSpeech() {
+            speechGeneration++;
+            speechSequence = [];
+            activeSpeechUtterance = null;
             if ('speechSynthesis' in window) {
                 try { window.speechSynthesis.cancel(); } catch (_) {}
             }
         }
-        function playFlashcardFrontSpeech(text) {
-            if (!text || !String(text).trim()) return;
-            playSpeech(null, String(text));
+        function speakNextInSequence(generation) {
+            if (generation !== speechGeneration || !speechSequence.length || !('speechSynthesis' in window)) return;
+            const phrase = speechSequence.shift();
+            const u = new SpeechSynthesisUtterance(phrase);
+            u.lang = 'en-US';
+            u.rate = 0.92;
+            u.voice = preferredEnglishVoice || chooseEnglishVoice();
+            activeSpeechUtterance = u;
+            u.onend = () => { if (generation === speechGeneration) speakNextInSequence(generation); };
+            u.onerror = () => { if (generation === speechGeneration) speakNextInSequence(generation); };
+            try {
+                window.speechSynthesis.speak(u);
+                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+            } catch (_) { activeSpeechUtterance = null; }
+        }
+        function playSpeechSequence(texts) {
+            if (!('speechSynthesis' in window)) {
+                alert('このブラウザは音声読み上げに対応していません。Safariで開いてください。');
+                return;
+            }
+            const list = texts.filter(t => typeof t === 'string' && t.trim()).map(t => t.trim());
+            if (!list.length) return;
+            stopFlashcardSpeech();
+            speechSequence = list;
+            speakNextInSequence(speechGeneration);
+        }
+        function playFlashcardFrontSpeech(text) { playSpeechSequence([text]); }
+        function playFlashcardBackExamples(e) {
+            if (e) e.stopPropagation();
+            playSpeechSequence(getFlashcardBackExamples(flashcardQueue[currentCardIndex]));
         }
         function playSpeech(e, text) {
             if (e) e.stopPropagation();
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const u = new SpeechSynthesisUtterance(text);
-                u.lang = 'en-US';
-                window.speechSynthesis.speak(u);
-            }
+            playSpeechSequence([text]);
         }
     </script>
 </body>
