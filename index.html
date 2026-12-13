@@ -426,6 +426,9 @@
         function normalizeSearch(value) { return String(value||'').normalize('NFKC').replace(/[’‘ʼ`]/g,"'").toLowerCase().replace(/\s+/g,' ').trim(); }
         function searchText(item) { return normalizeSearch([item.english,item.japanese,item.example,item.exampleJa,item.beginnerTip,item.searchKeywords,JSON.stringify(item.forms||[]),JSON.stringify(item.senses||[]),JSON.stringify(item.contractionPairs||[])].join(' ')); }
         function escapeHtml(v) { return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+        function exampleSpeechButton(text) {
+            return `<button type="button" onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(text)}'))" class="w-8 h-8 shrink-0 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="英語例文を再生"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></button>`;
+        }
         function renderExpressionContent(item, selected=-1) {
             let lastGroup=null;
             const forms=(item.forms||[]).map((f,i)=>{
@@ -437,7 +440,7 @@
                 const separator=lastGroup!==null && group!==lastGroup ? 'border-t border-[#d9e1ec] pt-3' : '';
                 lastGroup=group;
                 const entries=f.examples?.length?f.examples:[f];
-                const rows=entries.filter(e=>e.example).map(e=>`<div class="flex items-start gap-2 py-1">${f.tense?`<span class="shrink-0 rounded px-1.5 py-1 text-[11px] font-bold" style="background:${f.tense==='現在'?'#8095b3':'#d4deeb'};color:${f.tense==='現在'?'#fff':'#627895'}">${escapeHtml(f.tense)}</span>`:''}<div class="flex-1 min-w-0"><div class="${i===selected?'font-bold':''}">${escapeHtml(e.example)}</div>${e.exampleJa?`<div class="text-[#64748b] font-normal">（${escapeHtml(e.exampleJa)}）</div>`:''}</div><button type="button" onclick="playSpeech(event,decodeURIComponent('${encodeSpeechArgument(e.example)}'))" class="shrink-0 px-2 py-1 rounded-lg border border-[#cbd5e1] bg-[#faf8f5] text-[#334155]" aria-label="英語例文を再生">▶</button></div>`).join('');
+                const rows=entries.filter(e=>e.example).map(e=>`<div class="flex items-start gap-2 py-1">${f.tense?`<span class="shrink-0 rounded px-1.5 font-medium leading-relaxed" style="font-size:inherit;background:${f.tense==='現在'?'#8095b3':'#d4deeb'};color:${f.tense==='現在'?'#fff':'#627895'}">${escapeHtml(f.tense)}</span>`:''}<div class="flex-1 min-w-0"><div class="leading-relaxed ${i===selected?'font-bold':''}">${escapeHtml(e.example)}</div>${e.exampleJa?`<div class="text-[#64748b] font-normal">（${escapeHtml(e.exampleJa)}）</div>`:''}</div>${exampleSpeechButton(e.example)}</div>`).join('');
                 return `<div class="${separator}">${heading}<div class="rounded-lg p-1.5 ${i===selected?'bg-[#e3ebdf] border border-[#799b80]':'border border-transparent'}">${rows}${f.usageNote?`<div class="text-[#64748b]">${escapeHtml(f.usageNote)}</div>`:''}</div></div>`;
             }).join('');
             let tip=escapeHtml(item.beginnerTip||''); for(const term of item.tipEmphasis||[]) tip=tip.replaceAll(escapeHtml(term),`<strong style="color:#a65d55">${escapeHtml(term)}</strong>`);
@@ -517,7 +520,7 @@
 
         // Main area shows only the representative (first) meaning.
         function renderSensesHtml(item, compact = false) {
-            if(item.type==='expression') return `<div class="text-left text-sm"><b>和訳：</b>${escapeHtml(item.japanese)}</div>`;
+            if(item.type==='expression') return `<div class="text-left text-sm font-normal">和訳：${escapeHtml(item.japanese)}</div>`;
             const senses = getItemSenses(item);
             return `<div class="text-left">${renderSenseRow(senses[0], compact, false, 0)}</div>`;
         }
@@ -576,7 +579,7 @@
                 }
                 return `<div class="pb-3 border-b border-[#e2e8f0] last:border-b-0 last:pb-0">
                     ${renderSenseRow(sense, false, true, i + 1)}
-                    ${ex ? `<div class="mt-2 flex items-start justify-between gap-2"><div class="text-xs text-[#2b2927] leading-relaxed">"${ex.example}" ${ex.exampleJa ? `<span class="text-[#64748b]">(${ex.exampleJa})</span>` : ''}</div><button onclick="playSpeech(event, '${spokenExample}')" class="w-8 h-8 shrink-0 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div>` : ''}
+                    ${ex ? `<div class="mt-2 flex items-start justify-between gap-2"><div class="text-xs text-[#2b2927] leading-relaxed">"${ex.example}" ${ex.exampleJa ? `<span class="text-[#64748b]">(${ex.exampleJa})</span>` : ''}</div>${exampleSpeechButton(ex.example)}</div>` : ''}
                 </div>`;
             }).join('');
         }
@@ -1164,8 +1167,8 @@
                         const spoken = String(expressionForm ? (f.speechText || f.example || f.formName) : (f.speechText || f.formName)).replace(/'/g, "\'");
                         const lowFreq = f.lowFrequency ? `<span class="text-[10px] bg-[#fff7ed] text-[#9a5b13] border border-[#fed7aa] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">低頻度</span>` : '';
                         const examples = Array.isArray(f.examples) && f.examples.length ? f.examples : (f.example ? [{example:f.example,exampleJa:f.exampleJa}] : []);
-                        const exampleHtml = examples.map(e => `<div class="text-[#2b2927] text-xs font-normal py-2 border-b border-[#e2e8f0] last:border-b-0 flex gap-2 items-start"><div class="flex-1">"${item.id === "exp_sounds_good" ? e.example.replace(" B: ", "<br>B: ") : e.example}" ${e.exampleJa ? `<span class="text-[#64748b] font-normal">(${item.id === "exp_sounds_good" ? e.exampleJa.replace(" B: ", "<br>B: ") : e.exampleJa})</span>` : ''}</div><button type="button" onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(e.example)}'))" class="shrink-0 px-2 py-1.5 rounded-lg bg-[#faf8f5] border border-[#cbd5e1] text-[#334155]" aria-label="この英語例文を読み上げる">▶ 再生</button></div>`).join('') + (f.usageNote ? `<div class="mt-2 bg-[#f7f9fc] rounded-lg border border-[#d9e1ec] p-2 text-[#64748b]">${f.usageNote}</div>` : '');
-                        backHtml += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0 relative"><div class="${(expressionForm && !displayExpressionLabel) || (!expressionForm && hideBasicHeading) ? 'hidden' : 'flex'} items-center justify-between mb-1"><div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap"><span class="text-sm font-bold text-[#2b2927] min-w-0 break-words">${expressionForm ? (displayExpressionLabel ? f.label : '') : f.formName}</span>${expressionForm ? '' : `<span class="text-[10px] bg-[#d5dce8] text-[#334155] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">${f.label}</span>`}${lowFreq}</div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></button></div>${exampleHtml}</div>`;
+                        const exampleHtml = examples.map(e => `<div class="text-[#2b2927] text-xs font-normal py-2 border-b border-[#e2e8f0] last:border-b-0 flex gap-2 items-start"><div class="flex-1">"${item.id === "exp_sounds_good" ? e.example.replace(" B: ", "<br>B: ") : e.example}" ${e.exampleJa ? `<span class="text-[#64748b] font-normal">(${item.id === "exp_sounds_good" ? e.exampleJa.replace(" B: ", "<br>B: ") : e.exampleJa})</span>` : ''}</div>${exampleSpeechButton(e.example)}</div>`).join('') + (f.usageNote ? `<div class="mt-2 bg-[#f7f9fc] rounded-lg border border-[#d9e1ec] p-2 text-[#64748b]">${f.usageNote}</div>` : '');
+                        backHtml += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0 relative"><div class="${(expressionForm && !displayExpressionLabel) || (!expressionForm && hideBasicHeading) ? 'hidden' : 'flex'} items-center justify-between mb-1"><div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap"><span class="text-sm font-bold text-[#2b2927] min-w-0 break-words">${expressionForm ? (displayExpressionLabel ? f.label : '') : f.formName}</span>${expressionForm ? '' : `<span class="text-[10px] bg-[#d5dce8] text-[#334155] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">${f.label}</span>`}${lowFreq}</div></div>${exampleHtml}</div>`;
                     });
                     if (item.changeType) {
                         backHtml += `<div class="pt-1 text-[#64748b]">変化タイプ: <b class="text-[#2b2927]">${item.changeType}</b></div>`;
@@ -1181,7 +1184,7 @@
                     backHtml += `<div class="space-y-2.5 bg-[#edf1f7] p-3.5 rounded-2xl border border-[#e2e8f0] mb-3 text-left"><div class="text-xs font-bold text-[#64748b] uppercase tracking-wider">口語</div><div class="text-xs space-y-2.5">`;
                     spokenForms.forEach(f => {
                         const spoken = String(f.speechText || f.formName).replace(/'/g, "\'");
-                        backHtml += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0 relative"><div class="flex items-center justify-between mb-1"><div class="flex items-center space-x-2"><span class="text-sm font-bold text-[#2b2927]">${f.formName}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></button></div><div class="text-[#2b2927] text-xs font-normal">"${f.example}" <span class="text-[#64748b] font-normal">(${f.exampleJa})</span></div></div>`;
+                        backHtml += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0 relative"><div class="flex items-center justify-between mb-1"><div class="flex items-center space-x-2"><span class="text-sm font-bold text-[#2b2927]">${f.formName}</span></div></div><div class="flex gap-2 items-start text-[#2b2927] text-xs font-normal"><div class="flex-1">"${f.example}" <span class="text-[#64748b] font-normal">(${f.exampleJa})</span></div>${f.example?exampleSpeechButton(f.example):''}</div></div>`;
                     });
                     backHtml += `</div></div>`;
                 }
@@ -1595,8 +1598,8 @@
                         const formSpoken = String(f.speechText || f.formName).replace(/'/g, "\'");
                         const lowFreq = f.lowFrequency ? `<span class="text-[10px] bg-[#fff7ed] text-[#9a5b13] border border-[#fed7aa] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">低頻度</span>` : '';
                         const examples = Array.isArray(f.examples) && f.examples.length ? f.examples : (f.example ? [{example:f.example,exampleJa:f.exampleJa}] : []);
-                        const exampleHtml = examples.map(e => `<div class="text-[#2b2927] py-2 border-b border-[#e2e8f0] last:border-b-0">"${item.id === "exp_sounds_good" ? e.example.replace(" B: ", "<br>B: ") : e.example}" ${e.exampleJa ? `<span class="text-[#64748b]">(${item.id === "exp_sounds_good" ? e.exampleJa.replace(" B: ", "<br>B: ") : e.exampleJa})</span>` : ''}</div>`).join('') + (f.usageNote ? `<div class="mt-2 bg-[#f7f9fc] rounded-lg border border-[#d9e1ec] p-2 text-[#64748b]">${f.usageNote}</div>` : '');
-                        html += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0"><div class="${hideBasicHeading ? 'hidden' : 'flex'} items-center justify-between mb-1"><div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap"><span class="text-sm font-bold text-[#2b2927] min-w-0 break-words">${expressionForm ? f.label : f.formName}</span>${expressionForm ? '' : `<span class="text-[10px] bg-[#d5dce8] text-[#334155] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">${f.label}</span>`}${lowFreq}</div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(formSpoken)}'))" class="w-7 h-7 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-3.5 h-3.5 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div>${exampleHtml}</div>`;
+                        const exampleHtml = examples.map(e => `<div class="text-[#2b2927] py-2 border-b border-[#e2e8f0] last:border-b-0 flex gap-2 items-start"><div class="flex-1">"${item.id === "exp_sounds_good" ? e.example.replace(" B: ", "<br>B: ") : e.example}" ${e.exampleJa ? `<span class="text-[#64748b]">(${item.id === "exp_sounds_good" ? e.exampleJa.replace(" B: ", "<br>B: ") : e.exampleJa})</span>` : ''}</div>${exampleSpeechButton(e.example)}</div>`).join('') + (f.usageNote ? `<div class="mt-2 bg-[#f7f9fc] rounded-lg border border-[#d9e1ec] p-2 text-[#64748b]">${f.usageNote}</div>` : '');
+                        html += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0"><div class="${hideBasicHeading ? 'hidden' : 'flex'} items-center justify-between mb-1"><div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap"><span class="text-sm font-bold text-[#2b2927] min-w-0 break-words">${expressionForm ? f.label : f.formName}</span>${expressionForm ? '' : `<span class="text-[10px] bg-[#d5dce8] text-[#334155] px-2 py-0.5 rounded font-semibold whitespace-nowrap shrink-0">${f.label}</span>`}${lowFreq}</div></div>${exampleHtml}</div>`;
                     });
                     if (item.changeType) {
                         html += `<div class="pt-2 border-t border-[#e2e8f0] text-[#64748b]">変化タイプ: <b class="text-[#2b2927]">${item.changeType}</b></div>`;
@@ -1612,7 +1615,7 @@
                     html += `<div class="bg-[#edf1f7] rounded-2xl p-4 border border-[#e2e8f0] space-y-3 text-xs text-left mb-4"><div class="font-bold text-[#64748b] uppercase tracking-wider">口語</div>`;
                     spokenForms.forEach(f => {
                         const formSpoken = String(f.formName).replace(/'/g, "\'");
-                        html += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0"><div class="flex items-center justify-between mb-1"><div class="flex items-center space-x-2"><span class="text-sm font-bold text-[#2b2927]">${f.formName}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(formSpoken)}'))" class="w-7 h-7 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="音声"><svg class="w-3.5 h-3.5 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div><div class="text-[#2b2927]">"${f.example}" <span class="text-[#64748b]">(${f.exampleJa})</span></div></div>`;
+                        html += `<div class="pb-2.5 border-b border-[#e2e8f0] last:border-b-0"><div class="flex items-center justify-between mb-1"><div class="flex items-center space-x-2"><span class="text-sm font-bold text-[#2b2927]">${f.formName}</span></div></div><div class="flex gap-2 items-start text-[#2b2927]"><div class="flex-1">"${f.example}" <span class="text-[#64748b]">(${f.exampleJa})</span></div>${f.example?exampleSpeechButton(f.example):''}</div></div>`;
                     });
                     html += `</div>`;
                 }
@@ -1971,48 +1974,73 @@
             if (!examples.length && item.example) examples.push(item.example);
             return [...new Set(examples)];
         }
+        let speechManual = false;
         function stopFlashcardSpeech() {
             speechGeneration++;
             speechSequence = [];
             activeSpeechUtterance = null;
             if ('speechSynthesis' in window) {
-                try { window.speechSynthesis.cancel(); } catch (_) {}
+                const synth = window.speechSynthesis;
+                try { if (synth.speaking || synth.pending || synth.paused) synth.cancel(); } catch (_) {}
             }
+        }
+        function speechFailure(reason) {
+            console.warn('Speech playback:', reason);
+            if (speechManual) alert('音声を再生できませんでした。Safariで開き、端末の音量・英語の読み上げ音声設定を確認してください。 (' + reason + ')');
         }
         function speakNextInSequence(generation) {
             if (generation !== speechGeneration || !speechSequence.length || !('speechSynthesis' in window)) return;
             const phrase = speechSequence.shift();
-            const u = new SpeechSynthesisUtterance(phrase);
-            u.lang = 'en-US';
-            u.rate = 0.92;
-            u.voice = preferredEnglishVoice || chooseEnglishVoice();
-            activeSpeechUtterance = u;
-            u.onend = () => { if (generation === speechGeneration) speakNextInSequence(generation); };
-            u.onerror = () => { if (generation === speechGeneration) speakNextInSequence(generation); };
-            try {
-                window.speechSynthesis.speak(u);
-                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-            } catch (_) { activeSpeechUtterance = null; }
+            const synth = window.speechSynthesis;
+            function attempt(usePreferred) {
+                if (generation !== speechGeneration) return;
+                const u = new SpeechSynthesisUtterance(phrase);
+                u.lang = 'en-US'; u.rate = 0.92; u.volume = 1;
+                const voice = usePreferred ? (chooseEnglishVoice() || preferredEnglishVoice) : null;
+                if (voice) u.voice = voice;
+                activeSpeechUtterance = u;
+                u.onend = () => {
+                    if (generation !== speechGeneration) return;
+                    activeSpeechUtterance = null;
+                    speakNextInSequence(generation);
+                };
+                u.onerror = (event) => {
+                    if (generation !== speechGeneration) return;
+                    activeSpeechUtterance = null;
+                    if (voice && event.error !== 'not-allowed') { attempt(false); return; }
+                    speechSequence = [];
+                    speechFailure(event.error || 'unknown');
+                };
+                try {
+                    if (synth.paused) synth.resume();
+                    synth.speak(u);
+                } catch (error) {
+                    activeSpeechUtterance = null;
+                    if (voice) attempt(false); else speechFailure(error.message || 'unknown');
+                }
+            }
+            attempt(true);
         }
-        function playSpeechSequence(texts) {
-            if (!('speechSynthesis' in window)) {
-                alert('このブラウザは音声読み上げに対応していません。Safariで開いてください。');
+        function playSpeechSequence(texts, manual = false) {
+            if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+                if (manual) alert('このブラウザは音声読み上げに対応していません。Safariで開いてください。');
                 return;
             }
             const list = texts.filter(t => typeof t === 'string' && t.trim()).map(t => t.trim());
             if (!list.length) return;
             stopFlashcardSpeech();
+            speechManual = manual;
             speechSequence = list;
             speakNextInSequence(speechGeneration);
         }
         function playFlashcardFrontSpeech(text) { playSpeechSequence([text]); }
         function playFlashcardBackExamples(e) {
             if (e) e.stopPropagation();
-            playSpeechSequence(getFlashcardBackExamples(flashcardQueue[currentCardIndex]));
+            playSpeechSequence(getFlashcardBackExamples(flashcardQueue[currentCardIndex]), Boolean(e));
         }
         function playSpeech(e, text) {
             if (e) e.stopPropagation();
-            playSpeechSequence([text]);
+            playSpeechSequence([text], Boolean(e));
         }
     </script>
 </body>
