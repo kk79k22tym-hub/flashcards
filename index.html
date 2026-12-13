@@ -120,6 +120,17 @@
                     </label>
                 </div>
 
+                <div class="rounded-xl border border-[#e5dfd7] bg-[#faf8f5] px-3 py-3 space-y-2">
+                    <label for="speech-voice-select" class="block text-sm font-bold text-[#2b2927]">音声設定</label>
+                    <select id="speech-voice-select" onchange="changeSpeechVoice(this.value)" class="w-full rounded-lg border border-[#dcd6ce] bg-white px-2 py-2 text-sm text-[#2b2927]"><option value="">自動（Zoe優先）</option></select>
+                    <p id="speech-voice-status" class="text-xs text-[#6b625b]" aria-live="polite"></p>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="previewSpeechVoice()" class="flex-1 rounded-lg bg-[#78829c] text-white py-2 text-sm font-bold">試聴</button>
+                        <button type="button" onclick="refreshSpeechVoices()" class="rounded-lg border border-[#dcd6ce] px-3 py-2 text-sm">音声一覧を更新</button>
+                    </div>
+                    <p class="text-xs text-[#6b625b]">I think I'll go for a walk.</p>
+                </div>
+
                 <button onclick="startFlashcards()" class="w-full bg-[#78829c] text-white font-bold py-3.5 rounded-xl text-sm shadow hover:bg-[#68728c] transition active:scale-95 flex items-center justify-center space-x-2 border border-[#68728c]">
                     <span id="start-flashcards-label">新しい表現の学習を続ける</span>
                 </button>
@@ -720,6 +731,7 @@
             initItemsState();
             restoreStudyMode();
             restoreFlashcardAutoSpeech();
+            refreshSpeechVoices();
             renderProgressTab();
             updateNavStyles('today');
         });
@@ -1942,20 +1954,59 @@
         let activeSpeechUtterance = null;
         let speechSequence = [];
         let speechGeneration = 0;
-        let preferredEnglishVoice = null;
+        const SPEECH_VOICE_KEY = 'flashcards_speech_voice_v1';
+        let selectedSpeechVoice = '';
+        try { selectedSpeechVoice = localStorage.getItem(SPEECH_VOICE_KEY) || ''; } catch (_) {}
+        function configureSpeechAudio() {
+            try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}
+        }
+        function englishSpeechVoices() {
+            if (!('speechSynthesis' in window)) return [];
+            return window.speechSynthesis.getVoices().filter(v => /^en[-_]US$/i.test(v.lang));
+        }
         function chooseEnglishVoice() {
-            if (!('speechSynthesis' in window)) return null;
-            const voices = window.speechSynthesis.getVoices();
-            return voices.find(v => /^en-US$/i.test(v.lang) && v.localService) ||
-                voices.find(v => /^en-US$/i.test(v.lang)) ||
-                voices.find(v => /^en/i.test(v.lang)) || null;
+            const voices = englishSpeechVoices();
+            const zoe = voices.filter(v => /zo[eë]/i.test(v.name + ' ' + v.voiceURI));
+            return voices.find(v => selectedSpeechVoice && v.voiceURI === selectedSpeechVoice) ||
+                zoe.find(v => /premium/i.test(v.name + ' ' + v.voiceURI)) ||
+                zoe.find(v => /enhanced/i.test(v.name + ' ' + v.voiceURI)) || zoe[0] ||
+                voices.find(v => /premium/i.test(v.name + ' ' + v.voiceURI)) ||
+                voices.find(v => /enhanced/i.test(v.name + ' ' + v.voiceURI)) ||
+                voices.find(v => v.localService) || voices[0] || null;
         }
+        function refreshSpeechVoices() {
+            const control = document.getElementById('speech-voice-select');
+            const status = document.getElementById('speech-voice-status');
+            if (!control || !status) return;
+            const voices = englishSpeechVoices();
+            control.replaceChildren(new Option('自動（Zoe優先）', ''));
+            for (const v of voices) control.add(new Option(v.name, v.voiceURI));
+            const missing = selectedSpeechVoice && !voices.some(v => v.voiceURI === selectedSpeechVoice);
+            if (missing) control.add(new Option('保存済みの音声（現在利用不可）', selectedSpeechVoice));
+            control.value = selectedSpeechVoice;
+            const voice = chooseEnglishVoice();
+            status.textContent = (missing ? '保存済み音声は利用できません。' : '') +
+                (voice ? '使用音声：' + voice.name : '米国英語の音声一覧を取得できません。端末の既定音声を使用します。');
+        }
+        function changeSpeechVoice(value) {
+            selectedSpeechVoice = value;
+            try { localStorage.setItem(SPEECH_VOICE_KEY, value); } catch (_) {}
+            stopFlashcardSpeech();
+            refreshSpeechVoices();
+        }
+        function previewSpeechVoice() {
+            refreshSpeechVoices();
+            playSpeechSequence(["I think I'll go for a walk."], true);
+        }
+        configureSpeechAudio();
         if ('speechSynthesis' in window) {
-            preferredEnglishVoice = chooseEnglishVoice();
-            window.speechSynthesis.addEventListener?.('voiceschanged', () => {
-                preferredEnglishVoice = chooseEnglishVoice();
-            });
+            window.speechSynthesis.addEventListener?.('voiceschanged', refreshSpeechVoices);
+            window.speechSynthesis.getVoices();
         }
+        window.addEventListener('pageshow', () => { configureSpeechAudio(); refreshSpeechVoices(); });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) { configureSpeechAudio(); refreshSpeechVoices(); }
+        });
         function getFlashcardFrontSpeechText(item) {
             if (!item) return '';
             const title = String(item.english || '');
@@ -1999,7 +2050,7 @@
                 if (generation !== speechGeneration) return;
                 const u = new SpeechSynthesisUtterance(phrase);
                 u.lang = 'en-US'; u.rate = 0.92; u.volume = 1;
-                const voice = usePreferred ? (chooseEnglishVoice() || preferredEnglishVoice) : null;
+                const voice = usePreferred ? chooseEnglishVoice() : null;
                 if (voice) u.voice = voice;
                 activeSpeechUtterance = u;
                 u.onend = () => {
@@ -2031,8 +2082,8 @@
             }
             const list = texts.filter(t => typeof t === 'string' && t.trim()).map(t => t.trim());
             if (!list.length) return;
-            try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
             stopFlashcardSpeech();
+            configureSpeechAudio();
             speechManual = manual;
             speechSequence = list;
             speakNextInSequence(speechGeneration);
