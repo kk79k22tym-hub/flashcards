@@ -122,7 +122,7 @@
 
                 <div class="rounded-xl border border-[#e5dfd7] bg-[#faf8f5] px-3 py-3 space-y-2">
                     <label for="speech-voice-select" class="block text-sm font-bold text-[#2b2927]">音声設定</label>
-                    <select id="speech-voice-select" onchange="changeSpeechVoice(this.value)" class="w-full rounded-lg border border-[#dcd6ce] bg-white px-2 py-2 text-sm text-[#2b2927]"><option value="">自動（Zoe優先）</option></select>
+                    <select id="speech-voice-select" onchange="changeSpeechVoice(this.value)" class="w-full rounded-lg border border-[#dcd6ce] bg-white px-2 py-2 text-sm text-[#2b2927]"><option value="">自動（Zoeのみ）</option></select>
                     <p id="speech-voice-status" class="text-xs text-[#6b625b]" aria-live="polite"></p>
                     <div class="flex gap-2">
                         <button type="button" onclick="previewSpeechVoice()" class="flex-1 rounded-lg bg-[#78829c] text-white py-2 text-sm font-bold">試聴</button>
@@ -1960,33 +1960,37 @@
         function configureSpeechAudio() {
             try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}
         }
+        function voiceIdentity(v) { return String(v.name || '') + ' ' + String(v.voiceURI || ''); }
+        function isZoe(v) { return /zo[eë]/i.test(voiceIdentity(v)); }
         function englishSpeechVoices() {
             if (!('speechSynthesis' in window)) return [];
-            return window.speechSynthesis.getVoices().filter(v => /^en[-_]US$/i.test(v.lang));
+            return window.speechSynthesis.getVoices().filter(v =>
+                !/samantha/i.test(voiceIdentity(v)) && (isZoe(v) || /^en[-_]US(?:$|[-_])/i.test(v.lang)));
         }
         function chooseEnglishVoice() {
             const voices = englishSpeechVoices();
-            const zoe = voices.filter(v => /zo[eë]/i.test(v.name + ' ' + v.voiceURI));
-            return voices.find(v => selectedSpeechVoice && v.voiceURI === selectedSpeechVoice) ||
-                zoe.find(v => /premium/i.test(v.name + ' ' + v.voiceURI)) ||
-                zoe.find(v => /enhanced/i.test(v.name + ' ' + v.voiceURI)) || zoe[0] ||
-                voices.find(v => /premium/i.test(v.name + ' ' + v.voiceURI)) ||
-                voices.find(v => /enhanced/i.test(v.name + ' ' + v.voiceURI)) ||
-                voices.find(v => v.localService) || voices[0] || null;
+            if (selectedSpeechVoice) return voices.find(v => v.voiceURI === selectedSpeechVoice) || null;
+            const zoe = voices.filter(isZoe);
+            return zoe.find(v => /premium|プレミアム/i.test(voiceIdentity(v))) ||
+                zoe.find(v => /enhanced|拡張/i.test(voiceIdentity(v))) || zoe[0] || null;
         }
         function refreshSpeechVoices() {
             const control = document.getElementById('speech-voice-select');
             const status = document.getElementById('speech-voice-status');
             if (!control || !status) return;
             const voices = englishSpeechVoices();
-            control.replaceChildren(new Option('自動（Zoe優先）', ''));
+            if (/samantha/i.test(selectedSpeechVoice)) {
+                selectedSpeechVoice = '';
+                try { localStorage.removeItem(SPEECH_VOICE_KEY); } catch (_) {}
+            }
+            control.replaceChildren(new Option('自動（Zoeのみ）', ''));
             for (const v of voices) control.add(new Option(v.name, v.voiceURI));
             const missing = selectedSpeechVoice && !voices.some(v => v.voiceURI === selectedSpeechVoice);
             if (missing) control.add(new Option('保存済みの音声（現在利用不可）', selectedSpeechVoice));
             control.value = selectedSpeechVoice;
             const voice = chooseEnglishVoice();
-            status.textContent = (missing ? '保存済み音声は利用できません。' : '') +
-                (voice ? '使用音声：' + voice.name : '米国英語の音声一覧を取得できません。端末の既定音声を使用します。');
+            status.textContent = voice ? '使用音声：' + voice.name + ' [' + voice.lang + '] / ' + voice.voiceURI :
+                (missing ? '保存済み音声は利用できません。' : 'Zoeはブラウザの音声一覧にありません。') + ' 別の音声への自動切り替えは行いません。';
         }
         function changeSpeechVoice(value) {
             selectedSpeechVoice = value;
@@ -2046,34 +2050,36 @@
             if (generation !== speechGeneration || !speechSequence.length || !('speechSynthesis' in window)) return;
             const phrase = speechSequence.shift();
             const synth = window.speechSynthesis;
-            function attempt(usePreferred) {
-                if (generation !== speechGeneration) return;
-                const u = new SpeechSynthesisUtterance(phrase);
-                u.lang = 'en-US'; u.rate = 0.92; u.volume = 1;
-                const voice = usePreferred ? chooseEnglishVoice() : null;
-                if (voice) u.voice = voice;
-                activeSpeechUtterance = u;
-                u.onend = () => {
-                    if (generation !== speechGeneration) return;
-                    activeSpeechUtterance = null;
-                    speakNextInSequence(generation);
-                };
-                u.onerror = (event) => {
-                    if (generation !== speechGeneration) return;
-                    activeSpeechUtterance = null;
-                    if (voice && event.error !== 'not-allowed') { attempt(false); return; }
-                    speechSequence = [];
-                    speechFailure(event.error || 'unknown');
-                };
-                try {
-                    if (synth.paused) synth.resume();
-                    synth.speak(u);
-                } catch (error) {
-                    activeSpeechUtterance = null;
-                    if (voice) attempt(false); else speechFailure(error.message || 'unknown');
-                }
+            const voice = chooseEnglishVoice();
+            if (!voice) {
+                speechSequence = [];
+                refreshSpeechVoices();
+                if (speechManual) alert(selectedSpeechVoice ? '選択した音声は利用できません。' : 'Zoeはブラウザの音声一覧にありません。');
+                return;
             }
-            attempt(true);
+            const u = new SpeechSynthesisUtterance(phrase);
+            u.lang = voice.lang || 'en-US'; u.rate = 0.92; u.volume = 1;
+            u.voice = voice;
+            activeSpeechUtterance = u;
+            u.onend = () => {
+                if (generation !== speechGeneration) return;
+                activeSpeechUtterance = null;
+                speakNextInSequence(generation);
+            };
+            u.onerror = (event) => {
+                if (generation !== speechGeneration) return;
+                activeSpeechUtterance = null;
+                speechSequence = [];
+                speechFailure(voice.name + ': ' + (event.error || 'unknown'));
+            };
+            try {
+                if (synth.paused) synth.resume();
+                synth.speak(u);
+            } catch (error) {
+                activeSpeechUtterance = null;
+                speechSequence = [];
+                speechFailure(voice.name + ': ' + (error.message || 'unknown'));
+            }
         }
         function playSpeechSequence(texts, manual = false) {
             if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
