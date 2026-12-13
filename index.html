@@ -114,7 +114,7 @@
                     <label for="flashcard-auto-speech-toggle" class="flex items-center justify-between gap-3 cursor-pointer">
                         <span class="flex-1">
                             <span class="block text-sm font-bold text-[#2b2927]">カードの自動読み上げ</span>
-                            <span class="block mt-1 text-xs text-[#6b625b]">表面の英語と、裏面の英語例文を読み上げます。音が出ない場合は音声ボタンを押してください。</span>
+                            <span class="block mt-1 text-xs text-[#6b625b]">表面の英語と、裏面の英語例文を読み上げます。ショートカット方式では自動読み上げを行わず、音声ボタンから再生します。</span>
                         </span>
                         <input id="flashcard-auto-speech-toggle" type="checkbox" checked onchange="changeFlashcardAutoSpeech(this.checked)" class="w-5 h-5 shrink-0 accent-[#78829c]" aria-label="カードの自動読み上げをオン・オフ" />
                     </label>
@@ -122,7 +122,7 @@
 
                 <div class="rounded-xl border border-[#e5dfd7] bg-[#faf8f5] px-3 py-3 space-y-2">
                     <label for="speech-voice-select" class="block text-sm font-bold text-[#2b2927]">音声設定</label>
-                    <select id="speech-voice-select" onchange="changeSpeechVoice(this.value)" class="w-full rounded-lg border border-[#dcd6ce] bg-white px-2 py-2 text-sm text-[#2b2927]"><option value="">自動（Zoeのみ）</option></select>
+                    <select id="speech-voice-select" onchange="changeSpeechVoice(this.value)" class="w-full rounded-lg border border-[#dcd6ce] bg-white px-2 py-2 text-sm text-[#2b2927]"><option value="__shortcut__">Zoe（ショートカット）</option></select>
                     <p id="speech-voice-status" class="text-xs text-[#6b625b]" aria-live="polite"></p>
                     <div class="flex gap-2">
                         <button type="button" onclick="previewSpeechVoice()" class="flex-1 rounded-lg bg-[#78829c] text-white py-2 text-sm font-bold">試聴</button>
@@ -1954,9 +1954,10 @@
         let activeSpeechUtterance = null;
         let speechSequence = [];
         let speechGeneration = 0;
-        const SPEECH_VOICE_KEY = 'flashcards_speech_voice_v1';
-        let selectedSpeechVoice = '';
-        try { selectedSpeechVoice = localStorage.getItem(SPEECH_VOICE_KEY) || ''; } catch (_) {}
+        const SPEECH_VOICE_KEY = 'flashcards_speech_voice_v2';
+        const SHORTCUT_VOICE = '__shortcut__';
+        let selectedSpeechVoice = SHORTCUT_VOICE;
+        try { selectedSpeechVoice = localStorage.getItem(SPEECH_VOICE_KEY) || SHORTCUT_VOICE; } catch (_) {}
         function configureSpeechAudio() {
             try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}
         }
@@ -1965,32 +1966,31 @@
         function englishSpeechVoices() {
             if (!('speechSynthesis' in window)) return [];
             return window.speechSynthesis.getVoices().filter(v =>
-                !/samantha/i.test(voiceIdentity(v)) && (isZoe(v) || /^en[-_]US(?:$|[-_])/i.test(v.lang)));
+                (isZoe(v) || /^en[-_]US(?:$|[-_])/i.test(v.lang)));
         }
         function chooseEnglishVoice() {
             const voices = englishSpeechVoices();
-            if (selectedSpeechVoice) return voices.find(v => v.voiceURI === selectedSpeechVoice) || null;
+            if (selectedSpeechVoice !== '__browser_auto__') return voices.find(v => v.voiceURI === selectedSpeechVoice) || null;
             const zoe = voices.filter(isZoe);
             return zoe.find(v => /premium|プレミアム/i.test(voiceIdentity(v))) ||
-                zoe.find(v => /enhanced|拡張/i.test(voiceIdentity(v))) || zoe[0] || null;
+                zoe.find(v => /enhanced|拡張/i.test(voiceIdentity(v))) || zoe[0] || voices.find(v => /samantha/i.test(voiceIdentity(v))) || voices[0] || null;
         }
         function refreshSpeechVoices() {
             const control = document.getElementById('speech-voice-select');
             const status = document.getElementById('speech-voice-status');
             if (!control || !status) return;
             const voices = englishSpeechVoices();
-            if (/samantha/i.test(selectedSpeechVoice)) {
-                selectedSpeechVoice = '';
-                try { localStorage.removeItem(SPEECH_VOICE_KEY); } catch (_) {}
-            }
-            control.replaceChildren(new Option('自動（Zoeのみ）', ''));
+            control.replaceChildren(new Option('Zoe（ショートカット）', SHORTCUT_VOICE), new Option('自動（ブラウザ音声）', '__browser_auto__'));
             for (const v of voices) control.add(new Option(v.name, v.voiceURI));
-            const missing = selectedSpeechVoice && !voices.some(v => v.voiceURI === selectedSpeechVoice);
+            const missing = ![SHORTCUT_VOICE, '__browser_auto__'].includes(selectedSpeechVoice) && !voices.some(v => v.voiceURI === selectedSpeechVoice);
             if (missing) control.add(new Option('保存済みの音声（現在利用不可）', selectedSpeechVoice));
             control.value = selectedSpeechVoice;
+            if (selectedSpeechVoice === SHORTCUT_VOICE) {
+                status.textContent = 'Flashcards Voice を使用します（手動再生のみ）。読み上げ後に戻れない場合は、元のアプリに切り替えてください。';
+                return;
+            }
             const voice = chooseEnglishVoice();
-            status.textContent = voice ? '使用音声：' + voice.name + ' [' + voice.lang + '] / ' + voice.voiceURI :
-                (missing ? '保存済み音声は利用できません。' : 'Zoeはブラウザの音声一覧にありません。') + ' 別の音声への自動切り替えは行いません。';
+            status.textContent = voice ? '使用音声：' + voice.name + ' [' + voice.lang + '] / ' + voice.voiceURI : '選択したブラウザ音声は利用できません。';
         }
         function changeSpeechVoice(value) {
             selectedSpeechVoice = value;
@@ -2081,13 +2081,36 @@
                 speechFailure(voice.name + ': ' + (error.message || 'unknown'));
             }
         }
+        function shortcutSpeechURL(list, returnURL) {
+            const params = new URLSearchParams({name: 'Flashcards Voice', input: 'text', text: list.join('\n'), 'x-success': returnURL, 'x-cancel': returnURL, 'x-error': returnURL});
+            return 'shortcuts://x-callback-url/run-shortcut?' + params.toString().replace(/\+/g, '%20');
+        }
         function playSpeechSequence(texts, manual = false) {
+            const list = texts.filter(t => typeof t === 'string' && t.trim()).map(t => t.trim());
+            if (!list.length) return;
+            if (selectedSpeechVoice === SHORTCUT_VOICE) {
+                if (!manual) return;
+                stopFlashcardSpeech();
+                const returnURL = new URL(window.location.href);
+                returnURL.searchParams.delete('result');
+                returnURL.searchParams.delete('errorMessage');
+                // In an installed web app, a URL callback may open Safari instead.
+                // Keep that app's current learning session intact by returning manually.
+                const standalone = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+                try {
+                    if (standalone) {
+                        const params = new URLSearchParams({name: 'Flashcards Voice', input: 'text', text: list.join('\n')});
+                        window.location.href = 'shortcuts://run-shortcut?' + params.toString().replace(/\+/g, '%20');
+                    } else {
+                        window.location.href = shortcutSpeechURL(list, returnURL.href);
+                    }
+                } catch (_) { alert('Flashcards Voice を開けませんでした。ショートカットの名前を確認してください。'); }
+                return;
+            }
             if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
                 if (manual) alert('このブラウザは音声読み上げに対応していません。Safariで開いてください。');
                 return;
             }
-            const list = texts.filter(t => typeof t === 'string' && t.trim()).map(t => t.trim());
-            if (!list.length) return;
             stopFlashcardSpeech();
             configureSpeechAudio();
             speechManual = manual;
