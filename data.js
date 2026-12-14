@@ -704,7 +704,10 @@ const rawDatabase = [
     ],
     "example": "I'm tired.",
     "exampleJa": "疲れた。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "relatedIds": [
+      "exp_daily_20261208_039"
+    ]
   },
   {
     "id": "exp_daily_20261208_020",
@@ -933,6 +936,10 @@ const rawDatabase = [
       "very",
       "really",
       "so"
+    ],
+    "relatedIds": [
+      "exp_daily_20261208_040",
+      "exp_daily_20261208_044"
     ]
   },
   {
@@ -1097,7 +1104,10 @@ const rawDatabase = [
     "example": "It's cold today.",
     "exampleJa": "今日は寒い。",
     "newDailyExpressions": true,
-    "splitReview": true
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_039"
+    ]
   },
   {
     "id": "exp_daily_20261208_031",
@@ -1119,14 +1129,29 @@ const rawDatabase = [
       {
         "label": "例文",
         "formName": "start + 名詞",
-        "example": "Let's start the lesson.",
-        "exampleJa": "レッスンを始めよう。",
-        "speechText": "Let's start the lesson."
+        "example": "I need to start dinner.",
+        "exampleJa": "夕食の準備を始めなきゃ。",
+        "speechText": "I need to start dinner.",
+        "examples": [
+          {
+            "example": "I need to start dinner.",
+            "exampleJa": "夕食の準備を始めなきゃ。",
+            "speechText": "I need to start dinner."
+          },
+          {
+            "example": "Let's start the movie.",
+            "exampleJa": "映画を見始めよう。",
+            "speechText": "Let's start the movie."
+          }
+        ]
       }
     ],
-    "example": "Let's start the lesson.",
-    "exampleJa": "レッスンを始めよう。",
-    "newDailyExpressions": true
+    "example": "I need to start dinner.",
+    "exampleJa": "夕食の準備を始めなきゃ。",
+    "newDailyExpressions": true,
+    "relatedIds": [
+      "exp_daily_20261208_032"
+    ]
   },
   {
     "id": "exp_daily_20261208_032",
@@ -1135,7 +1160,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "start + 動詞ing",
+    "english": "start + 動詞ing / to + 動詞の原形",
     "japanese": "〜し始める",
     "senses": [
       {
@@ -1146,16 +1171,34 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "例文",
+        "label": "start + 動詞ing",
         "formName": "start + 動詞ing",
-        "example": "I started learning English.",
-        "exampleJa": "英語を学び始めた。",
-        "speechText": "I started learning English."
+        "example": "I started studying English.",
+        "exampleJa": "英語の勉強を始めた。",
+        "speechText": "I started studying English.",
+        "reviewKey": "ing",
+        "reviewPattern": "start + 動詞ing",
+        "reviewMeaning": "〜し始める"
+      },
+      {
+        "label": "start to + 動詞の原形",
+        "formName": "start to + 動詞の原形",
+        "example": "I'm starting to feel tired.",
+        "exampleJa": "疲れてきた。",
+        "speechText": "I'm starting to feel tired.",
+        "reviewKey": "to",
+        "reviewPattern": "start to + 動詞の原形",
+        "reviewMeaning": "〜し始める"
       }
     ],
-    "example": "I started learning English.",
-    "exampleJa": "英語を学び始めた。",
-    "newDailyExpressions": true
+    "example": "I started studying English.",
+    "exampleJa": "英語の勉強を始めた。",
+    "newDailyExpressions": true,
+    "beginnerTip": "基本的に意味は同じ。行動・活動には動詞ing、気持ちや状態の変化にはto + 動詞の原形が好まれる傾向がある。",
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_031"
+    ]
   },
   {
     "id": "exp_daily_20261208_033",
@@ -1177,14 +1220,29 @@ const rawDatabase = [
       {
         "label": "例文",
         "formName": "finish + 名詞",
-        "example": "I finished my homework.",
-        "exampleJa": "宿題が終わった。",
-        "speechText": "I finished my homework."
+        "example": "I just finished dinner.",
+        "exampleJa": "さっき夕食を食べ終わった。",
+        "speechText": "I just finished dinner.",
+        "examples": [
+          {
+            "example": "I just finished dinner.",
+            "exampleJa": "さっき夕食を食べ終わった。",
+            "speechText": "I just finished dinner."
+          },
+          {
+            "example": "I'll finish this book tomorrow.",
+            "exampleJa": "明日この本を読み終えるよ。",
+            "speechText": "I'll finish this book tomorrow."
+          }
+        ]
       }
     ],
-    "example": "I finished my homework.",
-    "exampleJa": "宿題が終わった。",
-    "newDailyExpressions": true
+    "example": "I just finished dinner.",
+    "exampleJa": "さっき夕食を食べ終わった。",
+    "newDailyExpressions": true,
+    "relatedIds": [
+      "exp_daily_20261208_034"
+    ]
   },
   {
     "id": "exp_daily_20261208_034",
@@ -1213,7 +1271,10 @@ const rawDatabase = [
     ],
     "example": "I finished cleaning my room.",
     "exampleJa": "部屋の掃除が終わった。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "relatedIds": [
+      "exp_daily_20261208_033"
+    ]
   },
   {
     "id": "exp_daily_20261208_035",
@@ -1223,11 +1284,11 @@ const rawDatabase = [
     ],
     "category": "文の型",
     "english": "keep + 動詞ing",
-    "japanese": "〜し続ける",
+    "japanese": "〜し続ける／何度も〜する",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜し続ける",
+        "meaning": "〜し続ける／何度も〜する",
         "category": "文の型"
       }
     ],
@@ -1237,12 +1298,25 @@ const rawDatabase = [
         "formName": "keep + 動詞ing",
         "example": "I'll keep practicing.",
         "exampleJa": "練習を続けるよ。",
-        "speechText": "I'll keep practicing."
+        "speechText": "I'll keep practicing.",
+        "examples": [
+          {
+            "example": "I'll keep practicing.",
+            "exampleJa": "練習を続けるよ。",
+            "speechText": "I'll keep practicing."
+          },
+          {
+            "example": "I keep forgetting.",
+            "exampleJa": "何度も忘れちゃう。",
+            "speechText": "I keep forgetting."
+          }
+        ]
       }
     ],
     "example": "I'll keep practicing.",
     "exampleJa": "練習を続けるよ。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "beginnerTip": "同じ行動を続ける場合だけでなく、繰り返し起こる行動にも使う。"
   },
   {
     "id": "exp_daily_20261208_036",
@@ -1251,27 +1325,42 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "stop + 動詞ing",
-    "japanese": "〜するのをやめる",
+    "english": "stop + 動詞ing / to + 動詞の原形",
+    "japanese": "下記参照",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜するのをやめる",
+        "meaning": "下記参照",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
+        "label": "stop + 動詞ing（〜するのをやめる）",
         "formName": "stop + 動詞ing",
         "example": "I stopped watching videos.",
         "exampleJa": "動画を見るのをやめた。",
-        "speechText": "I stopped watching videos."
+        "speechText": "I stopped watching videos.",
+        "reviewKey": "ing",
+        "reviewPattern": "stop + 動詞ing",
+        "reviewMeaning": "〜するのをやめる"
+      },
+      {
+        "label": "stop to + 動詞の原形（〜するために立ち止まる・中断する）",
+        "formName": "stop to + 動詞の原形",
+        "example": "I stopped to take a picture.",
+        "exampleJa": "写真を撮るために立ち止まった。",
+        "speechText": "I stopped to take a picture.",
+        "reviewKey": "to",
+        "reviewPattern": "stop to + 動詞の原形",
+        "reviewMeaning": "〜するために立ち止まる・中断する"
       }
     ],
     "example": "I stopped watching videos.",
     "exampleJa": "動画を見るのをやめた。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "beginnerTip": "“to”のあるなしで意味が変わるので要注意。",
+    "splitReview": true
   },
   {
     "id": "exp_daily_20261208_037",
@@ -1281,11 +1370,11 @@ const rawDatabase = [
     ],
     "category": "文の型",
     "english": "enjoy + 動詞ing",
-    "japanese": "〜することを楽しむ",
+    "japanese": "〜することを楽しむ／〜するのが楽しい",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜することを楽しむ",
+        "meaning": "〜することを楽しむ／〜するのが楽しい",
         "category": "文の型"
       }
     ],
@@ -1295,7 +1384,19 @@ const rawDatabase = [
         "formName": "enjoy + 動詞ing",
         "example": "I enjoy cooking.",
         "exampleJa": "料理するのが楽しい。",
-        "speechText": "I enjoy cooking."
+        "speechText": "I enjoy cooking.",
+        "examples": [
+          {
+            "example": "I enjoy cooking.",
+            "exampleJa": "料理するのが楽しい。",
+            "speechText": "I enjoy cooking."
+          },
+          {
+            "example": "I really enjoy traveling.",
+            "exampleJa": "旅行するのが本当に楽しい。",
+            "speechText": "I really enjoy traveling."
+          }
+        ]
       }
     ],
     "example": "I enjoy cooking.",
@@ -1309,27 +1410,42 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "try to + 動詞の原形",
-    "japanese": "〜しようとする",
+    "english": "try + 動詞ing / to + 動詞の原形",
+    "japanese": "下記参照",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜しようとする",
+        "meaning": "下記参照",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
+        "label": "try to + 動詞の原形（〜しようとする）",
         "formName": "try to + 動詞の原形",
         "example": "I'll try to wake up early.",
-        "exampleJa": "早起きしようと頑張るよ。",
-        "speechText": "I'll try to wake up early."
+        "exampleJa": "早起きできるように頑張るよ。",
+        "speechText": "I'll try to wake up early.",
+        "reviewKey": "to",
+        "reviewPattern": "try to + 動詞の原形",
+        "reviewMeaning": "〜しようとする"
+      },
+      {
+        "label": "try + 動詞ing（試しに〜してみる）",
+        "formName": "try + 動詞ing",
+        "example": "I'll try going to bed earlier.",
+        "exampleJa": "試しにもっと早く寝てみるよ。",
+        "speechText": "I'll try going to bed earlier.",
+        "reviewKey": "ing",
+        "reviewPattern": "try + 動詞ing",
+        "reviewMeaning": "試しに〜してみる"
       }
     ],
     "example": "I'll try to wake up early.",
-    "exampleJa": "早起きしようと頑張るよ。",
-    "newDailyExpressions": true
+    "exampleJa": "早起きできるように頑張るよ。",
+    "newDailyExpressions": true,
+    "beginnerTip": "“to”のあるなしで意味が変わるので要注意。",
+    "splitReview": true
   },
   {
     "id": "exp_daily_20261208_039",
@@ -1339,26 +1455,52 @@ const rawDatabase = [
     ],
     "category": "文の型",
     "english": "get + 形容詞",
-    "japanese": "〜な状態になる",
+    "japanese": "〜な状態になる／〜くなる",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜な状態になる",
+        "meaning": "〜な状態になる／〜くなる",
         "category": "文の型"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "get + 形容詞",
-        "example": "I'm getting sleepy.",
-        "exampleJa": "眠くなってきた。",
-        "speechText": "I'm getting sleepy."
+        "formName": "例文",
+        "example": "I get sleepy after lunch.",
+        "exampleJa": "昼食後は眠くなる。",
+        "speechText": "I get sleepy after lunch.",
+        "tense": "現在",
+        "examples": [
+          {
+            "example": "I get sleepy after lunch.",
+            "exampleJa": "昼食後は眠くなる。",
+            "speechText": "I get sleepy after lunch."
+          },
+          {
+            "example": "I'm getting sleepy.",
+            "exampleJa": "眠くなってきた。",
+            "speechText": "I'm getting sleepy."
+          }
+        ]
+      },
+      {
+        "label": "例文",
+        "formName": "例文",
+        "example": "I got sleepy.",
+        "exampleJa": "眠くなった。",
+        "speechText": "I got sleepy.",
+        "tense": "過去"
       }
     ],
-    "example": "I'm getting sleepy.",
-    "exampleJa": "眠くなってきた。",
-    "newDailyExpressions": true
+    "example": "I get sleepy after lunch.",
+    "exampleJa": "昼食後は眠くなる。",
+    "newDailyExpressions": true,
+    "beginnerTip": "ある状態から別の状態への変化を表す。gettingにすると、今まさに状態が変化していることを表す。（似た表現のbe + 形容詞は、その時点の状態を表す。）",
+    "relatedIds": [
+      "exp_daily_20261208_019",
+      "exp_daily_20261208_028"
+    ]
   },
   {
     "id": "exp_daily_20261208_040",
@@ -1367,56 +1509,114 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "動詞 + a lot",
-    "japanese": "たくさん〜する",
+    "english": "動詞 + 程度を表す副詞",
+    "japanese": "下記参照",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "たくさん〜する",
+        "meaning": "下記参照",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "動詞 + a lot",
-        "example": "I walked a lot today.",
-        "exampleJa": "今日はたくさん歩いた。",
-        "speechText": "I walked a lot today."
-      }
-    ],
-    "example": "I walked a lot today.",
-    "exampleJa": "今日はたくさん歩いた。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_041",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "動詞 + a little",
-    "japanese": "少し〜する",
-    "senses": [
+        "label": "not at all（全く〜しない）",
+        "formName": "not + 動詞 + at all",
+        "example": "I didn't sleep at all.",
+        "exampleJa": "全く眠らなかった。",
+        "speechText": "I didn't sleep at all.",
+        "degree": 0,
+        "reviewKey": "not_at_all",
+        "reviewPattern": "not + 動詞 + at all",
+        "reviewMeaning": "全く〜しない"
+      },
       {
-        "pos": "表現",
-        "meaning": "少し〜する",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
+        "label": "a little（少し）",
         "formName": "動詞 + a little",
         "example": "I slept a little.",
         "exampleJa": "少し眠った。",
-        "speechText": "I slept a little."
+        "speechText": "I slept a little.",
+        "degree": 20,
+        "reviewKey": "a_little",
+        "reviewPattern": "動詞 + a little",
+        "reviewMeaning": "少し"
+      },
+      {
+        "label": "a bit（ちょっと）",
+        "formName": "動詞 + a bit",
+        "example": "I slept a bit.",
+        "exampleJa": "ちょっと眠った。",
+        "speechText": "I slept a bit.",
+        "degree": 20,
+        "reviewKey": "a_bit",
+        "reviewPattern": "動詞 + a bit",
+        "reviewMeaning": "ちょっと"
+      },
+      {
+        "label": "not much（あまり〜しない）",
+        "formName": "not + 動詞 + much",
+        "example": "I didn't sleep much.",
+        "exampleJa": "あまり眠らなかった。",
+        "speechText": "I didn't sleep much.",
+        "degree": 30,
+        "reviewKey": "not_much",
+        "reviewPattern": "not + 動詞 + much",
+        "reviewMeaning": "あまり〜しない"
+      },
+      {
+        "label": "a fair amount（それなりに）",
+        "formName": "動詞 + a fair amount",
+        "example": "I slept a fair amount.",
+        "exampleJa": "それなりに眠った。",
+        "speechText": "I slept a fair amount.",
+        "degree": 50,
+        "reviewKey": "a_fair_amount",
+        "reviewPattern": "動詞 + a fair amount",
+        "reviewMeaning": "それなりに"
+      },
+      {
+        "label": "quite a bit（結構）",
+        "formName": "動詞 + quite a bit",
+        "example": "I slept quite a bit.",
+        "exampleJa": "結構眠った。",
+        "speechText": "I slept quite a bit.",
+        "degree": 65,
+        "reviewKey": "quite_a_bit",
+        "reviewPattern": "動詞 + quite a bit",
+        "reviewMeaning": "結構"
+      },
+      {
+        "label": "a lot（たくさん）",
+        "formName": "動詞 + a lot",
+        "example": "I slept a lot.",
+        "exampleJa": "たくさん眠った。",
+        "speechText": "I slept a lot.",
+        "degree": 80,
+        "reviewKey": "a_lot",
+        "reviewPattern": "動詞 + a lot",
+        "reviewMeaning": "たくさん"
+      },
+      {
+        "label": "too much（〜しすぎる）",
+        "formName": "動詞 + too much",
+        "example": "I slept too much.",
+        "exampleJa": "寝すぎた。",
+        "speechText": "I slept too much.",
+        "degreeExcess": true,
+        "reviewKey": "too_much",
+        "reviewPattern": "動詞 + too much",
+        "reviewMeaning": "〜しすぎる"
       }
     ],
-    "example": "I slept a little.",
-    "exampleJa": "少し眠った。",
-    "newDailyExpressions": true
+    "example": "I didn't sleep at all.",
+    "exampleJa": "全く眠らなかった。",
+    "newDailyExpressions": true,
+    "beginnerTip": "強さはあくまで目安であり、話し方や状況によって変わる。",
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_023",
+      "exp_daily_20261208_044"
+    ]
   },
   {
     "id": "exp_daily_20261208_042",
@@ -1425,56 +1625,91 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "something + 形容詞",
-    "japanese": "何か〜なもの",
+    "english": "不特定のものを表す代名詞 + 形容詞",
+    "japanese": "下記参照",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "何か〜なもの",
+        "meaning": "下記参照",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
+        "label": "something（何か〜なもの）",
         "formName": "something + 形容詞",
         "example": "I want something sweet.",
         "exampleJa": "何か甘いものが欲しい。",
-        "speechText": "I want something sweet."
+        "speechText": "I want something sweet.",
+        "reviewKey": "something",
+        "reviewPattern": "something + 形容詞",
+        "reviewMeaning": "何か〜なもの"
+      },
+      {
+        "label": "anything（何でも／何か／何も〜ない）",
+        "formName": "anything + 形容詞",
+        "example": "Do you have anything sweet?",
+        "exampleJa": "何か甘いものある？",
+        "speechText": "Do you have anything sweet?",
+        "reviewKey": "anything",
+        "reviewPattern": "anything + 形容詞",
+        "reviewMeaning": "何でも／何か／何も〜ない"
+      },
+      {
+        "label": "nothing（〜なものは何もない）",
+        "formName": "nothing + 形容詞",
+        "example": "There's nothing new.",
+        "exampleJa": "特に新しいことはない。",
+        "speechText": "There's nothing new.",
+        "reviewKey": "nothing",
+        "reviewPattern": "nothing + 形容詞",
+        "reviewMeaning": "〜なものは何もない"
+      },
+      {
+        "label": "everything（〜なものすべて）",
+        "formName": "everything + 形容詞",
+        "example": "I love everything vintage.",
+        "exampleJa": "ヴィンテージなものは何でも好き。",
+        "speechText": "I love everything vintage.",
+        "reviewKey": "everything",
+        "reviewPattern": "everything + 形容詞",
+        "reviewMeaning": "〜なものすべて"
       }
     ],
     "example": "I want something sweet.",
     "exampleJa": "何か甘いものが欲しい。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_043",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
+    "newDailyExpressions": true,
+    "tipTable": [
+      [
+        "",
+        "something",
+        "anything"
+      ],
+      [
+        "基本イメージ",
+        "何かあることを想定",
+        "何であっても（あるか分からない）"
+      ],
+      [
+        "肯定文",
+        "何か",
+        "何でも"
+      ],
+      [
+        "疑問文",
+        "何か",
+        "何か"
+      ],
+      [
+        "否定文",
+        "使えるが限定的",
+        "何も〜ない"
+      ]
     ],
-    "category": "文の型",
-    "english": "anything + 形容詞",
-    "japanese": "何か〜なもの（疑問文など）",
-    "senses": [
-      {
-        "pos": "表現",
-        "meaning": "何か〜なもの（疑問文など）",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "anything + 形容詞",
-        "example": "Do you have anything cold?",
-        "exampleJa": "何か冷たいものある？",
-        "speechText": "Do you have anything cold?"
-      }
-    ],
-    "example": "Do you have anything cold?",
-    "exampleJa": "何か冷たいものある？",
-    "newDailyExpressions": true
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_044"
+    ]
   },
   {
     "id": "exp_daily_20261208_044",
@@ -1483,85 +1718,527 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "some + 数えられない名詞",
-    "japanese": "いくらかの〜",
+    "english": "量・数を表す表現 + 名詞",
+    "japanese": "下記参照",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "いくらかの〜",
+        "meaning": "下記参照",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "some + 数えられない名詞",
-        "example": "I need some water.",
-        "exampleJa": "水が少し必要だ。",
-        "speechText": "I need some water."
-      }
-    ],
-    "example": "I need some water.",
-    "exampleJa": "水が少し必要だ。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_045",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "a little + 数えられない名詞",
-    "japanese": "少量の〜",
-    "senses": [
-      {
-        "pos": "表現",
-        "meaning": "少量の〜",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "a little + 数えられない名詞",
+        "label": "a little",
+        "formName": "a little + 名詞",
         "example": "I have a little time.",
         "exampleJa": "少し時間がある。",
-        "speechText": "I have a little time."
+        "speechText": "I have a little time.",
+        "countable": false,
+        "uncountable": true,
+        "usageGroups": [
+          {
+            "label": "肯定",
+            "mark": "○",
+            "meaning": "少量の",
+            "examples": [
+              {
+                "example": "I have a little time.",
+                "exampleJa": "少し時間がある。",
+                "speechText": "I have a little time."
+              }
+            ]
+          },
+          {
+            "label": "否定",
+            "mark": "△",
+            "meaning": "少量の",
+            "examples": [
+              {
+                "example": "I don't want just a little water.",
+                "exampleJa": "ほんの少しの水だけじゃ足りない。",
+                "speechText": "I don't want just a little water."
+              }
+            ]
+          },
+          {
+            "label": "疑問",
+            "mark": "○",
+            "meaning": "少量の",
+            "examples": [
+              {
+                "example": "Do you have a little time?",
+                "exampleJa": "少し時間ある？",
+                "speechText": "Do you have a little time?"
+              }
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "example": "I have a little time.",
+            "exampleJa": "少し時間がある。",
+            "speechText": "I have a little time."
+          },
+          {
+            "example": "I don't want just a little water.",
+            "exampleJa": "ほんの少しの水だけじゃ足りない。",
+            "speechText": "I don't want just a little water."
+          },
+          {
+            "example": "Do you have a little time?",
+            "exampleJa": "少し時間ある？",
+            "speechText": "Do you have a little time?"
+          }
+        ],
+        "reviewKey": "a_little",
+        "reviewPattern": "a little + 名詞",
+        "reviewMeaning": "少量の"
+      },
+      {
+        "label": "a few",
+        "formName": "a few + 名詞",
+        "example": "I have a few questions.",
+        "exampleJa": "いくつか質問がある。",
+        "speechText": "I have a few questions.",
+        "countable": true,
+        "uncountable": false,
+        "usageGroups": [
+          {
+            "label": "肯定",
+            "mark": "○",
+            "meaning": "少数の",
+            "examples": [
+              {
+                "example": "I have a few questions.",
+                "exampleJa": "いくつか質問がある。",
+                "speechText": "I have a few questions."
+              }
+            ]
+          },
+          {
+            "label": "否定",
+            "mark": "△",
+            "meaning": "少数の",
+            "examples": [
+              {
+                "example": "I don't want just a few pictures.",
+                "exampleJa": "ほんの数枚の写真だけじゃ足りない。",
+                "speechText": "I don't want just a few pictures."
+              }
+            ]
+          },
+          {
+            "label": "疑問",
+            "mark": "○",
+            "meaning": "少数の",
+            "examples": [
+              {
+                "example": "Can I ask you a few questions?",
+                "exampleJa": "いくつか質問してもいい？",
+                "speechText": "Can I ask you a few questions?"
+              }
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "example": "I have a few questions.",
+            "exampleJa": "いくつか質問がある。",
+            "speechText": "I have a few questions."
+          },
+          {
+            "example": "I don't want just a few pictures.",
+            "exampleJa": "ほんの数枚の写真だけじゃ足りない。",
+            "speechText": "I don't want just a few pictures."
+          },
+          {
+            "example": "Can I ask you a few questions?",
+            "exampleJa": "いくつか質問してもいい？",
+            "speechText": "Can I ask you a few questions?"
+          }
+        ],
+        "reviewKey": "a_few",
+        "reviewPattern": "a few + 名詞",
+        "reviewMeaning": "少数の"
+      },
+      {
+        "label": "a lot of",
+        "formName": "a lot of + 名詞",
+        "example": "I took a lot of pictures.",
+        "exampleJa": "写真をたくさん撮った。",
+        "speechText": "I took a lot of pictures.",
+        "countable": true,
+        "uncountable": true,
+        "usageGroups": [
+          {
+            "label": "肯定",
+            "mark": "○",
+            "meaning": "たくさんの",
+            "examples": [
+              {
+                "example": "I took a lot of pictures.",
+                "exampleJa": "写真をたくさん撮った。",
+                "speechText": "I took a lot of pictures."
+              },
+              {
+                "example": "I drink a lot of water.",
+                "exampleJa": "水をたくさん飲む。",
+                "speechText": "I drink a lot of water."
+              }
+            ]
+          },
+          {
+            "label": "否定",
+            "mark": "○",
+            "meaning": "あまり〜ない",
+            "examples": [
+              {
+                "example": "I don't drink a lot of water.",
+                "exampleJa": "水をあまり飲まない。",
+                "speechText": "I don't drink a lot of water."
+              }
+            ]
+          },
+          {
+            "label": "疑問",
+            "mark": "○",
+            "meaning": "たくさんの",
+            "examples": [
+              {
+                "example": "Do you have a lot of books?",
+                "exampleJa": "本をたくさん持っている？",
+                "speechText": "Do you have a lot of books?"
+              }
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "example": "I took a lot of pictures.",
+            "exampleJa": "写真をたくさん撮った。",
+            "speechText": "I took a lot of pictures."
+          },
+          {
+            "example": "I drink a lot of water.",
+            "exampleJa": "水をたくさん飲む。",
+            "speechText": "I drink a lot of water."
+          },
+          {
+            "example": "I don't drink a lot of water.",
+            "exampleJa": "水をあまり飲まない。",
+            "speechText": "I don't drink a lot of water."
+          },
+          {
+            "example": "Do you have a lot of books?",
+            "exampleJa": "本をたくさん持っている？",
+            "speechText": "Do you have a lot of books?"
+          }
+        ],
+        "reviewKey": "a_lot_of",
+        "reviewPattern": "a lot of + 名詞",
+        "reviewMeaning": "たくさんの"
+      },
+      {
+        "label": "much",
+        "formName": "much + 名詞",
+        "example": "Much time has passed.",
+        "exampleJa": "多くの時間が経った。",
+        "speechText": "Much time has passed.",
+        "countable": false,
+        "uncountable": true,
+        "usageGroups": [
+          {
+            "label": "肯定",
+            "mark": "△",
+            "meaning": "多くの",
+            "examples": [
+              {
+                "example": "Much time has passed.",
+                "exampleJa": "多くの時間が経った。",
+                "speechText": "Much time has passed."
+              }
+            ]
+          },
+          {
+            "label": "否定",
+            "mark": "○",
+            "meaning": "あまり〜ない",
+            "examples": [
+              {
+                "example": "I don't have much time.",
+                "exampleJa": "あまり時間がない。",
+                "speechText": "I don't have much time."
+              }
+            ]
+          },
+          {
+            "label": "疑問",
+            "mark": "○",
+            "meaning": "多くの",
+            "examples": [
+              {
+                "example": "Do you drink much water?",
+                "exampleJa": "水をたくさん飲む？",
+                "speechText": "Do you drink much water?"
+              }
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "example": "Much time has passed.",
+            "exampleJa": "多くの時間が経った。",
+            "speechText": "Much time has passed."
+          },
+          {
+            "example": "I don't have much time.",
+            "exampleJa": "あまり時間がない。",
+            "speechText": "I don't have much time."
+          },
+          {
+            "example": "Do you drink much water?",
+            "exampleJa": "水をたくさん飲む？",
+            "speechText": "Do you drink much water?"
+          }
+        ],
+        "reviewKey": "much",
+        "reviewPattern": "much + 名詞",
+        "reviewMeaning": "多くの"
+      },
+      {
+        "label": "many",
+        "formName": "many + 名詞",
+        "example": "I have many friends.",
+        "exampleJa": "友達がたくさんいる。",
+        "speechText": "I have many friends.",
+        "countable": true,
+        "uncountable": false,
+        "usageGroups": [
+          {
+            "label": "肯定",
+            "mark": "○",
+            "meaning": "多くの",
+            "examples": [
+              {
+                "example": "I have many friends.",
+                "exampleJa": "友達がたくさんいる。",
+                "speechText": "I have many friends."
+              }
+            ]
+          },
+          {
+            "label": "否定",
+            "mark": "○",
+            "meaning": "あまり〜ない",
+            "examples": [
+              {
+                "example": "I don't have many books.",
+                "exampleJa": "あまり本を持っていない。",
+                "speechText": "I don't have many books."
+              }
+            ]
+          },
+          {
+            "label": "疑問",
+            "mark": "○",
+            "meaning": "多くの",
+            "examples": [
+              {
+                "example": "Do you have many friends?",
+                "exampleJa": "友達は多い？",
+                "speechText": "Do you have many friends?"
+              }
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "example": "I have many friends.",
+            "exampleJa": "友達がたくさんいる。",
+            "speechText": "I have many friends."
+          },
+          {
+            "example": "I don't have many books.",
+            "exampleJa": "あまり本を持っていない。",
+            "speechText": "I don't have many books."
+          },
+          {
+            "example": "Do you have many friends?",
+            "exampleJa": "友達は多い？",
+            "speechText": "Do you have many friends?"
+          }
+        ],
+        "reviewKey": "many",
+        "reviewPattern": "many + 名詞",
+        "reviewMeaning": "多くの"
+      },
+      {
+        "label": "some",
+        "formName": "some + 名詞",
+        "example": "I bought some apples.",
+        "exampleJa": "リンゴをいくつか買った。",
+        "speechText": "I bought some apples.",
+        "countable": true,
+        "uncountable": true,
+        "usageGroups": [
+          {
+            "label": "肯定",
+            "mark": "○",
+            "meaning": "いくらかの／いくつかの",
+            "examples": [
+              {
+                "example": "I bought some apples.",
+                "exampleJa": "リンゴをいくつか買った。",
+                "speechText": "I bought some apples."
+              },
+              {
+                "example": "I need some water.",
+                "exampleJa": "水が少し必要だ。",
+                "speechText": "I need some water."
+              }
+            ]
+          },
+          {
+            "label": "否定",
+            "mark": "△",
+            "meaning": "一部の",
+            "examples": [
+              {
+                "example": "I don't like some kinds of cheese.",
+                "exampleJa": "チーズの中には好きではない種類もある。",
+                "speechText": "I don't like some kinds of cheese."
+              }
+            ]
+          },
+          {
+            "label": "疑問",
+            "mark": "△",
+            "meaning": "いくらかの／いくつかの",
+            "examples": [
+              {
+                "example": "Would you like some water?",
+                "exampleJa": "お水はいかが？",
+                "speechText": "Would you like some water?"
+              }
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "example": "I bought some apples.",
+            "exampleJa": "リンゴをいくつか買った。",
+            "speechText": "I bought some apples."
+          },
+          {
+            "example": "I need some water.",
+            "exampleJa": "水が少し必要だ。",
+            "speechText": "I need some water."
+          },
+          {
+            "example": "I don't like some kinds of cheese.",
+            "exampleJa": "チーズの中には好きではない種類もある。",
+            "speechText": "I don't like some kinds of cheese."
+          },
+          {
+            "example": "Would you like some water?",
+            "exampleJa": "お水はいかが？",
+            "speechText": "Would you like some water?"
+          }
+        ],
+        "reviewKey": "some",
+        "reviewPattern": "some + 名詞",
+        "reviewMeaning": "いくらかの／いくつかの"
+      },
+      {
+        "label": "any",
+        "formName": "any + 名詞",
+        "example": "Any color is fine.",
+        "exampleJa": "どんな色でも大丈夫。",
+        "speechText": "Any color is fine.",
+        "countable": true,
+        "uncountable": true,
+        "usageGroups": [
+          {
+            "label": "肯定",
+            "mark": "○",
+            "meaning": "どんな〜でも",
+            "examples": [
+              {
+                "example": "Any color is fine.",
+                "exampleJa": "どんな色でも大丈夫。",
+                "speechText": "Any color is fine."
+              },
+              {
+                "example": "Any information would help.",
+                "exampleJa": "どんな情報でも助かる。",
+                "speechText": "Any information would help."
+              }
+            ]
+          },
+          {
+            "label": "否定",
+            "mark": "○",
+            "meaning": "何も〜ない",
+            "examples": [
+              {
+                "example": "I don't have any money.",
+                "exampleJa": "お金が全くない。",
+                "speechText": "I don't have any money."
+              }
+            ]
+          },
+          {
+            "label": "疑問",
+            "mark": "○",
+            "meaning": "いくらかの／いくつかの",
+            "examples": [
+              {
+                "example": "Do you have any questions?",
+                "exampleJa": "何か質問ある？",
+                "speechText": "Do you have any questions?"
+              }
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "example": "Any color is fine.",
+            "exampleJa": "どんな色でも大丈夫。",
+            "speechText": "Any color is fine."
+          },
+          {
+            "example": "Any information would help.",
+            "exampleJa": "どんな情報でも助かる。",
+            "speechText": "Any information would help."
+          },
+          {
+            "example": "I don't have any money.",
+            "exampleJa": "お金が全くない。",
+            "speechText": "I don't have any money."
+          },
+          {
+            "example": "Do you have any questions?",
+            "exampleJa": "何か質問ある？",
+            "speechText": "Do you have any questions?"
+          }
+        ],
+        "reviewKey": "any",
+        "reviewPattern": "any + 名詞",
+        "reviewMeaning": "どんな〜でも／いくらかの／何も〜ない"
       }
     ],
     "example": "I have a little time.",
     "exampleJa": "少し時間がある。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_046",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "a lot of + 名詞",
-    "japanese": "たくさんの〜",
-    "senses": [
-      {
-        "pos": "表現",
-        "meaning": "たくさんの〜",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "a lot of + 名詞",
-        "example": "I have a lot of things to do.",
-        "exampleJa": "やることがたくさんある。",
-        "speechText": "I have a lot of things to do."
-      }
-    ],
-    "example": "I have a lot of things to do.",
-    "exampleJa": "やることがたくさんある。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "quantityLayout": true,
+    "beginnerTip": "日常会話の肯定文ではmuchやmanyよりもa lot ofが好まれる傾向がある。特にmuchは疑問文・否定文でよく使われる。\n\na lot of・much・manyを否定文で使うと、多いことを否定するため「あまり〜ない」と訳される。\n\nsomeは提案やお願いの疑問文でもよく使われる。",
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_023",
+      "exp_daily_20261208_040",
+      "exp_daily_20261208_042"
+    ]
   },
   {
     "id": "exp_daily_20261208_047",

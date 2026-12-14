@@ -114,21 +114,10 @@
                     <label for="flashcard-auto-speech-toggle" class="flex items-center justify-between gap-3 cursor-pointer">
                         <span class="flex-1">
                             <span class="block text-sm font-bold text-[#2b2927]">カードの自動読み上げ</span>
-                            <span class="block mt-1 text-xs text-[#6b625b]">表面の英語と、裏面の英語例文を読み上げます。ショートカット方式では自動読み上げを行わず、音声ボタンから再生します。</span>
+                            <span class="block mt-1 text-xs text-[#6b625b]">表面の英語と、裏面の英語例文を読み上げます。音が出ない場合は音声ボタンを押してください。</span>
                         </span>
                         <input id="flashcard-auto-speech-toggle" type="checkbox" checked onchange="changeFlashcardAutoSpeech(this.checked)" class="w-5 h-5 shrink-0 accent-[#78829c]" aria-label="カードの自動読み上げをオン・オフ" />
                     </label>
-                </div>
-
-                <div class="rounded-xl border border-[#e5dfd7] bg-[#faf8f5] px-3 py-3 space-y-2">
-                    <label for="speech-voice-select" class="block text-sm font-bold text-[#2b2927]">音声設定</label>
-                    <select id="speech-voice-select" onchange="changeSpeechVoice(this.value)" class="w-full rounded-lg border border-[#dcd6ce] bg-white px-2 py-2 text-sm text-[#2b2927]"><option value="__shortcut__">Zoe（ショートカット）</option></select>
-                    <p id="speech-voice-status" class="text-xs text-[#6b625b]" aria-live="polite"></p>
-                    <div class="flex gap-2">
-                        <button type="button" onclick="previewSpeechVoice()" class="flex-1 rounded-lg bg-[#78829c] text-white py-2 text-sm font-bold">試聴</button>
-                        <button type="button" onclick="refreshSpeechVoices()" class="rounded-lg border border-[#dcd6ce] px-3 py-2 text-sm">音声一覧を更新</button>
-                    </div>
-                    <p class="text-xs text-[#6b625b]">I think I'll go for a walk.</p>
                 </div>
 
                 <button onclick="startFlashcards()" class="w-full bg-[#78829c] text-white font-bold py-3.5 rounded-xl text-sm shadow hover:bg-[#68728c] transition active:scale-95 flex items-center justify-center space-x-2 border border-[#68728c]">
@@ -365,7 +354,7 @@
         </div>
     </nav>
 
-    <script src="./data.js?v=20261213-grouped-v2"></script>
+    <script src="./data.js?v=20261215-grouped-v3"></script>
     <script>
         // Stable storage key: keep this unchanged across UI/data updates so learning history survives.
         const STORAGE_KEY = 'english_app_user_data_v9';
@@ -440,16 +429,30 @@
         function exampleSpeechButton(text) {
             return `<button type="button" onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(text)}'))" class="w-8 h-8 shrink-0 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#475569] flex items-center justify-center transition border border-[#cbd5e1]" aria-label="英語例文を再生"><svg class="w-4 h-4 text-[#64748b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></button>`;
         }
+        function quantityTag(label, count) {
+            return `<span style="display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:23px;border-radius:4px;font-size:11px;font-weight:700;background:${count?'#8095b3':'#d4deeb'};color:${count?'#fff':'#627895'}">${escapeHtml(label)}</span>`;
+        }
+        function usageMark(mark) {
+            const color=mark==='○'?'#48785b':mark==='△'?'#ad8739':'#a65d55';
+            return `<span style="display:inline-block;min-width:16px;text-align:center;color:${color};font-weight:700;font-size:13px">${escapeHtml(mark)}</span>`;
+        }
+        function quantityLegend() {
+            return `<div class="space-y-2 mb-3"><div class="flex items-center gap-2">${quantityTag('個数',true)}<span>数えられる名詞（可算）</span></div><div class="flex items-center gap-2">${quantityTag('分量',false)}<span>数えられない名詞（不可算）</span></div><div class="border-t border-[#ded8ce] pt-2 space-y-1"><div class="flex gap-2">${usageMark('○')}<span>一般的に使える</span></div><div class="flex gap-2">${usageMark('△')}<span>使う場面が限られる、または日常会話ではあまり使わない</span></div><div class="flex gap-2">${usageMark('✖︎')}<span>使えない</span></div></div></div><div class="border-t border-[#ded8ce] pt-2"></div>`;
+        }
+        function renderQuantityForm(f,i,selected) {
+            return `<div class="${i?'border-t border-[#d9e1ec] pt-2':''}"><div class="flex flex-wrap items-center gap-2 mb-1 font-bold text-sm"><span>${escapeHtml(f.label)}</span>${f.countable?quantityTag('個数',true):''}${f.uncountable?quantityTag('分量',false):''}</div><div class="rounded-lg px-1.5 py-1 space-y-2 ${i===selected?'bg-[#e3ebdf] border border-[#799b80]':'border border-transparent'}">${f.usageGroups.map(g=>`<div><div class="flex items-center gap-2 mb-1"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:23px;border-radius:4px;background:#d9dbde;color:#555a62;font-size:11px;font-weight:700">${escapeHtml(g.label)}</span>${usageMark(g.mark)}<span>（${escapeHtml(g.meaning)}）</span></div>${g.examples.map(e=>`<div class="flex items-start gap-2 py-0.5 pl-2"><div class="flex-1 min-w-0"><div class="leading-relaxed ${i===selected?'font-bold':''}" style="font-size:13px">${escapeHtml(e.example)}</div><div class="text-[#64748b] font-normal">（${escapeHtml(e.exampleJa)}）</div></div>${exampleSpeechButton(e.example)}</div>`).join('')}</div>`).join('')}</div></div>`;
+        }
         function renderExpressionContent(item, selected=-1) {
             let lastGroup=null, lastLabel=null;
             const forms=(item.forms||[]).map((f,i)=>{
+                if(item.quantityLayout) return renderQuantityForm(f,i,selected);
                 const label=f.tense || ({'三人称単数現在':'現在','現在形':'現在','過去形':'過去','肯定形':'肯定','否定形':'否定','肯定':'肯定','否定':'否定'}[f.label] || '');
                 const group=f.group || (label ? '例文' : f.label);
                 const groupChanged=group!==lastGroup;
                 const labelChanged=groupChanged || label!==lastLabel;
                 let heading='';
                 if (groupChanged && group!=='例文') {
-                    heading=`<div class="flex items-center justify-between gap-2 mb-1 font-bold text-sm"><div class="flex items-center min-w-0 gap-3"><span class="shrink-0">${escapeHtml(group)}</span>${f.groupNote?`<span class="font-normal text-[#64748b] whitespace-nowrap" style="font-size:clamp(8px,2.5vw,11px)">（${escapeHtml(f.groupNote)}）</span>`:''}</div>${f.degree!=null?`<div class="flex items-center gap-2 shrink-0 text-xs text-[#64748b] font-normal">${f.degree}%<span style="width:44px;height:5px;background:#dce2eb;border-radius:9px;display:inline-block"><span style="display:block;width:${f.degree}%;height:5px;background:#8c9db5;border-radius:9px"></span></span></div>`:''}</div>`;
+                    heading=`<div class="flex items-center justify-between gap-2 mb-1 font-bold text-sm"><div class="flex items-center min-w-0 gap-3"><span class="min-w-0 break-words">${escapeHtml(group)}</span>${f.groupNote?`<span class="font-normal text-[#64748b] whitespace-nowrap" style="font-size:clamp(8px,2.5vw,11px)">（${escapeHtml(f.groupNote)}）</span>`:''}</div>${f.degree!=null?`<div class="flex items-center gap-2 shrink-0 text-xs text-[#64748b] font-normal">${f.degree}%<span style="width:44px;height:5px;background:#dce2eb;border-radius:9px;display:inline-block"><span style="display:block;width:${f.degree}%;height:5px;background:#8c9db5;border-radius:9px"></span></span></div>`:f.degreeExcess?`<div class="flex items-center gap-2 shrink-0 text-xs font-normal" style="color:#a65d55">過剰<span style="width:44px;height:5px;background:#a65d55;border-radius:9px;display:inline-block"></span></div>`:''}</div>`;
                 }
                 const separator=lastGroup!==null && (groupChanged || (group==='例文' && labelChanged && label)) ? 'border-t border-[#d9e1ec] pt-2' : '';
                 lastGroup=group; lastLabel=label;
@@ -457,7 +460,9 @@
                 const rows=entries.filter(e=>e.example).map((e,j)=>`<div class="flex items-start gap-2 py-0.5">${label?`<span class="shrink-0 text-center rounded font-medium" style="width:34px;font-size:13px;line-height:1.5;${j===0&&labelChanged?`background:${label==='現在'||label==='肯定'?'#8095b3':'#d4deeb'};color:${label==='現在'||label==='肯定'?'#fff':'#627895'}`:''}">${j===0&&labelChanged?escapeHtml(label):''}</span>`:''}<div class="flex-1 min-w-0"><div class="leading-relaxed ${i===selected?'font-bold':''}" style="font-size:13px">${escapeHtml(e.example)}</div>${e.exampleJa?`<div class="text-[#64748b] font-normal">（${escapeHtml(e.exampleJa)}）</div>`:''}</div>${exampleSpeechButton(e.example)}</div>`).join('');
                 return `<div class="${separator}">${heading}<div class="rounded-lg px-1.5 py-0.5 ${i===selected?'bg-[#e3ebdf] border border-[#799b80]':'border border-transparent'}">${rows}${f.usageNote?`<div class="text-[#64748b]">${escapeHtml(f.usageNote)}</div>`:''}</div></div>`;
             }).join('');
-            let tip=escapeHtml(item.beginnerTip||''); for(const term of item.tipEmphasis||[]) tip=tip.replaceAll(escapeHtml(term),`<strong style="color:#a65d55">${escapeHtml(term)}</strong>`);
+            let tip=escapeHtml(item.beginnerTip||'').replace(/\n/g,'<br>'); for(const term of item.tipEmphasis||[]) tip=tip.replaceAll(escapeHtml(term),`<strong style="color:#a65d55">${escapeHtml(term)}</strong>`);
+            if(item.tipTable) tip += `<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.5">${item.tipTable.map((r,i)=>`<tr>${r.map((v,j)=>`<${i?'td':'th'} style="padding:6px 3px;border-bottom:1px solid #ded8ce;overflow-wrap:anywhere;${j===0?'width:25%;font-weight:600':''}">${escapeHtml(v)}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`;
+            if(item.quantityLayout) tip=quantityLegend()+tip;
             return (forms?`<div class="bg-[#edf1f7] rounded-2xl p-3 border border-[#e2e8f0] text-left text-xs space-y-1 mb-3">${forms}</div>`:'')+(tip?`<div class="bg-[#f4efe8] rounded-xl border border-[#e5dfd7] p-3 text-left text-xs mb-3"><div class="flex items-center gap-2 font-bold mb-2"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#d6b34f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21 C11 17 7 17 7 11.5 A9 9 0 0 1 25 11.5 C25 17 21 17 21 21 Z"/><rect x="11.5" y="21" width="9" height="4" rx="1.5"/><path d="M14 28 H18 M16 1 V2 M3 4 L5 6 M27 6 L29 4 M1 13 H3 M29 13 H31 M13 12 L16 16 L19 12 M16 16 V21"/></svg>ワンポイント</div>${tip}</div>`:'')+renderLinkedCards(item)+renderContractionsSection(item);
         }
         function activeStudyCards() {
@@ -731,7 +736,6 @@
             initItemsState();
             restoreStudyMode();
             restoreFlashcardAutoSpeech();
-            refreshSpeechVoices();
             renderProgressTab();
             updateNavStyles('today');
         });
@@ -1954,63 +1958,20 @@
         let activeSpeechUtterance = null;
         let speechSequence = [];
         let speechGeneration = 0;
-        const SPEECH_VOICE_KEY = 'flashcards_speech_voice_v2';
-        const SHORTCUT_VOICE = '__shortcut__';
-        let selectedSpeechVoice = SHORTCUT_VOICE;
-        try { selectedSpeechVoice = localStorage.getItem(SPEECH_VOICE_KEY) || SHORTCUT_VOICE; } catch (_) {}
-        function configureSpeechAudio() {
-            try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}
-        }
-        function voiceIdentity(v) { return String(v.name || '') + ' ' + String(v.voiceURI || ''); }
-        function isZoe(v) { return /zo[eë]/i.test(voiceIdentity(v)); }
-        function englishSpeechVoices() {
-            if (!('speechSynthesis' in window)) return [];
-            return window.speechSynthesis.getVoices().filter(v =>
-                (isZoe(v) || /^en[-_]US(?:$|[-_])/i.test(v.lang)));
-        }
+        let preferredEnglishVoice = null;
         function chooseEnglishVoice() {
-            const voices = englishSpeechVoices();
-            if (selectedSpeechVoice !== '__browser_auto__') return voices.find(v => v.voiceURI === selectedSpeechVoice) || null;
-            const zoe = voices.filter(isZoe);
-            return zoe.find(v => /premium|プレミアム/i.test(voiceIdentity(v))) ||
-                zoe.find(v => /enhanced|拡張/i.test(voiceIdentity(v))) || zoe[0] || voices.find(v => /samantha/i.test(voiceIdentity(v))) || voices[0] || null;
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices();
+            return voices.find(v => /^en-US$/i.test(v.lang) && v.localService) ||
+                voices.find(v => /^en-US$/i.test(v.lang)) ||
+                voices.find(v => /^en/i.test(v.lang)) || null;
         }
-        function refreshSpeechVoices() {
-            const control = document.getElementById('speech-voice-select');
-            const status = document.getElementById('speech-voice-status');
-            if (!control || !status) return;
-            const voices = englishSpeechVoices();
-            control.replaceChildren(new Option('Zoe（ショートカット）', SHORTCUT_VOICE), new Option('自動（ブラウザ音声）', '__browser_auto__'));
-            for (const v of voices) control.add(new Option(v.name, v.voiceURI));
-            const missing = ![SHORTCUT_VOICE, '__browser_auto__'].includes(selectedSpeechVoice) && !voices.some(v => v.voiceURI === selectedSpeechVoice);
-            if (missing) control.add(new Option('保存済みの音声（現在利用不可）', selectedSpeechVoice));
-            control.value = selectedSpeechVoice;
-            if (selectedSpeechVoice === SHORTCUT_VOICE) {
-                status.textContent = 'Flashcards Voice を使用します（手動再生のみ）。読み上げ後に戻れない場合は、元のアプリに切り替えてください。';
-                return;
-            }
-            const voice = chooseEnglishVoice();
-            status.textContent = voice ? '使用音声：' + voice.name + ' [' + voice.lang + '] / ' + voice.voiceURI : '選択したブラウザ音声は利用できません。';
-        }
-        function changeSpeechVoice(value) {
-            selectedSpeechVoice = value;
-            try { localStorage.setItem(SPEECH_VOICE_KEY, value); } catch (_) {}
-            stopFlashcardSpeech();
-            refreshSpeechVoices();
-        }
-        function previewSpeechVoice() {
-            refreshSpeechVoices();
-            playSpeechSequence(["I think I'll go for a walk."], true);
-        }
-        configureSpeechAudio();
         if ('speechSynthesis' in window) {
-            window.speechSynthesis.addEventListener?.('voiceschanged', refreshSpeechVoices);
-            window.speechSynthesis.getVoices();
+            preferredEnglishVoice = chooseEnglishVoice();
+            window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+                preferredEnglishVoice = chooseEnglishVoice();
+            });
         }
-        window.addEventListener('pageshow', () => { configureSpeechAudio(); refreshSpeechVoices(); });
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) { configureSpeechAudio(); refreshSpeechVoices(); }
-        });
         function getFlashcardFrontSpeechText(item) {
             if (!item) return '';
             const title = String(item.english || '');
@@ -2050,69 +2011,43 @@
             if (generation !== speechGeneration || !speechSequence.length || !('speechSynthesis' in window)) return;
             const phrase = speechSequence.shift();
             const synth = window.speechSynthesis;
-            const voice = chooseEnglishVoice();
-            if (!voice) {
-                speechSequence = [];
-                refreshSpeechVoices();
-                if (speechManual) alert(selectedSpeechVoice ? '選択した音声は利用できません。' : 'Zoeはブラウザの音声一覧にありません。');
-                return;
-            }
-            const u = new SpeechSynthesisUtterance(phrase);
-            u.lang = voice.lang || 'en-US'; u.rate = 0.92; u.volume = 1;
-            u.voice = voice;
-            activeSpeechUtterance = u;
-            u.onend = () => {
+            function attempt(usePreferred) {
                 if (generation !== speechGeneration) return;
-                activeSpeechUtterance = null;
-                speakNextInSequence(generation);
-            };
-            u.onerror = (event) => {
-                if (generation !== speechGeneration) return;
-                activeSpeechUtterance = null;
-                speechSequence = [];
-                speechFailure(voice.name + ': ' + (event.error || 'unknown'));
-            };
-            try {
-                if (synth.paused) synth.resume();
-                synth.speak(u);
-            } catch (error) {
-                activeSpeechUtterance = null;
-                speechSequence = [];
-                speechFailure(voice.name + ': ' + (error.message || 'unknown'));
+                const u = new SpeechSynthesisUtterance(phrase);
+                u.lang = 'en-US'; u.rate = 0.92; u.volume = 1;
+                const voice = usePreferred ? (chooseEnglishVoice() || preferredEnglishVoice) : null;
+                if (voice) u.voice = voice;
+                activeSpeechUtterance = u;
+                u.onend = () => {
+                    if (generation !== speechGeneration) return;
+                    activeSpeechUtterance = null;
+                    speakNextInSequence(generation);
+                };
+                u.onerror = (event) => {
+                    if (generation !== speechGeneration) return;
+                    activeSpeechUtterance = null;
+                    if (voice && event.error !== 'not-allowed') { attempt(false); return; }
+                    speechSequence = [];
+                    speechFailure(event.error || 'unknown');
+                };
+                try {
+                    if (synth.paused) synth.resume();
+                    synth.speak(u);
+                } catch (error) {
+                    activeSpeechUtterance = null;
+                    if (voice) attempt(false); else speechFailure(error.message || 'unknown');
+                }
             }
-        }
-        function shortcutSpeechURL(list, returnURL) {
-            const params = new URLSearchParams({name: 'Flashcards Voice', input: 'text', text: list.join('\n'), 'x-success': returnURL, 'x-cancel': returnURL, 'x-error': returnURL});
-            return 'shortcuts://x-callback-url/run-shortcut?' + params.toString().replace(/\+/g, '%20');
+            attempt(true);
         }
         function playSpeechSequence(texts, manual = false) {
-            const list = texts.filter(t => typeof t === 'string' && t.trim()).map(t => t.trim());
-            if (!list.length) return;
-            if (selectedSpeechVoice === SHORTCUT_VOICE) {
-                if (!manual) return;
-                stopFlashcardSpeech();
-                const returnURL = new URL(window.location.href);
-                returnURL.searchParams.delete('result');
-                returnURL.searchParams.delete('errorMessage');
-                // In an installed web app, a URL callback may open Safari instead.
-                // Keep that app's current learning session intact by returning manually.
-                const standalone = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-                try {
-                    if (standalone) {
-                        const params = new URLSearchParams({name: 'Flashcards Voice', input: 'text', text: list.join('\n')});
-                        window.location.href = 'shortcuts://run-shortcut?' + params.toString().replace(/\+/g, '%20');
-                    } else {
-                        window.location.href = shortcutSpeechURL(list, returnURL.href);
-                    }
-                } catch (_) { alert('Flashcards Voice を開けませんでした。ショートカットの名前を確認してください。'); }
-                return;
-            }
             if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
                 if (manual) alert('このブラウザは音声読み上げに対応していません。Safariで開いてください。');
                 return;
             }
+            const list = texts.filter(t => typeof t === 'string' && t.trim()).map(t => t.trim());
+            if (!list.length) return;
             stopFlashcardSpeech();
-            configureSpeechAudio();
             speechManual = manual;
             speechSequence = list;
             speakNextInSequence(speechGeneration);
