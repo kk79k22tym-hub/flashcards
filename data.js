@@ -2047,7 +2047,9 @@ const rawDatabase = [
     "beginnerTip": "get + 形容詞は、ある状態から別の状態への変化を表す。gettingにすると、今まさに状態が変化していることを表す。\n\nbe + 形容詞は、その時点の状態を表す。\n\nhome・here・thereの前にはtoを付けない。",
     "relatedIds": [
       "exp_daily_20261208_019",
-      "exp_daily_20261208_028"
+      "exp_daily_20261208_028",
+      "exp_daily_20261208_054",
+      "exp_daily_20261208_056"
     ],
     "patternWord": true,
     "inflections": [
@@ -3072,7 +3074,8 @@ const rawDatabase = [
     "beginnerTip": "get upはベッドや布団から起き上がること、wake upは目が覚めることを表す。",
     "relatedIds": [
       "exp_daily_20261208_050",
-      "exp_daily_20261208_039"
+      "exp_daily_20261208_039",
+      "exp_daily_20261208_054"
     ],
     "themes": [
       "日常生活"
@@ -3138,7 +3141,8 @@ const rawDatabase = [
     "relatedIds": [
       "exp_daily_20261208_051",
       "exp_daily_20261208_050",
-      "exp_daily_20261208_053"
+      "exp_daily_20261208_053",
+      "exp_daily_20261208_054"
     ],
     "themes": [
       "日常生活"
@@ -3209,68 +3213,72 @@ const rawDatabase = [
     "id": "exp_daily_20261208_054",
     "type": "word",
     "partOfSpeech": [
-      "動詞句"
+      "句動詞"
     ],
     "category": "日常動作",
-    "english": "get out of bed",
-    "japanese": "ベッドから出る",
+    "english": "get out of",
+    "japanese": "〜から出る／〜から抜け出す",
     "senses": [
       {
-        "pos": "動詞句",
-        "meaning": "ベッドから出る",
+        "pos": "句動詞",
+        "meaning": "〜から出る／〜から抜け出す",
         "category": "日常動作"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "get out of bed",
+        "label": "get out of + 場所（〜から出る）",
+        "formName": "get out of + 場所（〜から出る）",
         "example": "I got out of bed at eight.",
         "exampleJa": "8時にベッドから出た。",
-        "speechText": "I got out of bed at eight."
+        "speechText": "I got out of bed at eight.",
+        "examples": [
+          {
+            "example": "I got out of bed at eight.",
+            "exampleJa": "8時にベッドから出た。"
+          },
+          {
+            "example": "I got out of the car.",
+            "exampleJa": "車から降りた。"
+          },
+          {
+            "example": "I need to get out of the house.",
+            "exampleJa": "家から出なきゃ。"
+          }
+        ]
+      },
+      {
+        "label": "get out of + 状況（〜から抜け出す）",
+        "formName": "get out of + 状況（〜から抜け出す）",
+        "example": "I need to get out of this situation.",
+        "exampleJa": "この状況から抜け出さなきゃ。",
+        "speechText": "I need to get out of this situation.",
+        "examples": [
+          {
+            "example": "I need to get out of this situation.",
+            "exampleJa": "この状況から抜け出さなきゃ。"
+          }
+        ]
       }
     ],
-    "changeType": "変化なし",
     "example": "I got out of bed at eight.",
     "exampleJa": "8時にベッドから出た。",
     "newDailyExpressions": true,
     "themes": [
-      "日常生活",
       "場所・移動"
-    ]
-  },
-  {
-    "id": "exp_daily_20261208_055",
-    "type": "word",
-    "partOfSpeech": [
-      "動詞句"
     ],
-    "category": "日常動作",
-    "english": "get home",
-    "japanese": "家に帰り着く",
-    "senses": [
-      {
-        "pos": "動詞句",
-        "meaning": "家に帰り着く",
-        "category": "日常動作"
-      }
+    "patternWord": true,
+    "inflections": [
+      "got out of",
+      "gotten out of",
+      "getting out of"
     ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "get home",
-        "example": "I just got home.",
-        "exampleJa": "たった今、家に着いた。",
-        "speechText": "I just got home."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "I just got home.",
-    "exampleJa": "たった今、家に着いた。",
-    "newDailyExpressions": true,
-    "themes": [
-      "日常生活",
-      "場所・移動"
+    "beginnerTip": "",
+    "splitReview": false,
+    "relatedIds": [
+      "exp_daily_20261208_039",
+      "exp_daily_20261208_051",
+      "exp_daily_20261208_052"
     ]
   },
   {
@@ -3291,20 +3299,70 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "be home",
+        "label": "現在形",
+        "formName": "現在形",
+        "example": "I'm home now.",
+        "exampleJa": "今は家にいるよ。",
+        "speechText": "I'm home now.",
+        "examples": [
+          {
+            "example": "I'm home now.",
+            "exampleJa": "今は家にいるよ。"
+          },
+          {
+            "example": "I'm not home right now.",
+            "exampleJa": "今は家にいないよ。"
+          },
+          {
+            "example": "Are you home?",
+            "exampleJa": "家にいる？"
+          }
+        ]
+      },
+      {
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "I was home all day yesterday.",
+        "exampleJa": "昨日は一日中家にいた。",
+        "speechText": "I was home all day yesterday.",
+        "examples": [
+          {
+            "example": "I was home all day yesterday.",
+            "exampleJa": "昨日は一日中家にいた。"
+          }
+        ]
+      },
+      {
+        "label": "未来形",
+        "formName": "未来形",
         "example": "I'll be home all day.",
         "exampleJa": "今日は一日中家にいるよ。",
-        "speechText": "I'll be home all day."
+        "speechText": "I'll be home all day.",
+        "examples": [
+          {
+            "example": "I'll be home all day.",
+            "exampleJa": "今日は一日中家にいるよ。"
+          },
+          {
+            "example": "I'll be home soon.",
+            "exampleJa": "もうすぐ家に着くよ。"
+          }
+        ]
       }
     ],
-    "changeType": "変化なし",
-    "example": "I'll be home all day.",
-    "exampleJa": "今日は一日中家にいるよ。",
+    "example": "I'm home now.",
+    "exampleJa": "今は家にいるよ。",
     "newDailyExpressions": true,
     "themes": [
       "日常生活",
       "場所・移動"
+    ],
+    "patternWord": true,
+    "inflections": [],
+    "beginnerTip": "be homeは家にいる状態、get homeは家に着くこと、go homeは家に帰ることを表す。",
+    "splitReview": false,
+    "relatedIds": [
+      "exp_daily_20261208_039"
     ]
   },
   {
@@ -3326,20 +3384,40 @@ const rawDatabase = [
     "forms": [
       {
         "label": "例文",
-        "formName": "go to the bathroom",
+        "formName": "例文",
         "example": "I need to go to the bathroom.",
         "exampleJa": "トイレに行きたい。",
-        "speechText": "I need to go to the bathroom."
+        "speechText": "I need to go to the bathroom.",
+        "examples": [
+          {
+            "example": "I need to go to the bathroom.",
+            "exampleJa": "トイレに行きたい。"
+          },
+          {
+            "example": "I'm gonna go to the bathroom.",
+            "exampleJa": "トイレに行ってくるね。"
+          },
+          {
+            "example": "I just went to the bathroom.",
+            "exampleJa": "さっきトイレに行ったよ。"
+          },
+          {
+            "example": "Can I go to the bathroom?",
+            "exampleJa": "トイレに行ってもいい？"
+          }
+        ]
       }
     ],
-    "changeType": "変化なし",
     "example": "I need to go to the bathroom.",
     "exampleJa": "トイレに行きたい。",
     "newDailyExpressions": true,
     "themes": [
-      "日常生活",
-      "場所・移動"
-    ]
+      "日常生活"
+    ],
+    "patternWord": true,
+    "inflections": [],
+    "beginnerTip": "",
+    "splitReview": false
   },
   {
     "id": "exp_daily_20261208_058",
@@ -3359,50 +3437,70 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "現在形",
-        "formName": "現在形",
+        "label": "take a bath（お風呂に入る）",
+        "formName": "take a bath（お風呂に入る）",
         "example": "I usually take a bath at night.",
         "exampleJa": "普段は夜にお風呂に入るよ。",
         "speechText": "I usually take a bath at night.",
-        "group": "現在形"
+        "examples": [
+          {
+            "example": "I usually take a bath at night.",
+            "exampleJa": "普段は夜にお風呂に入るよ。"
+          },
+          {
+            "example": "I took a bath last night.",
+            "exampleJa": "昨夜お風呂に入ったよ。"
+          },
+          {
+            "example": "I'm taking a bath right now.",
+            "exampleJa": "今お風呂に入ってるところ。"
+          }
+        ],
+        "reviewKey": "take_a_bath",
+        "reviewPattern": "take a bath",
+        "reviewMeaning": "お風呂に入る"
       },
       {
-        "label": "現在形",
-        "formName": "現在形",
+        "label": "take a shower（シャワーを浴びる）",
+        "formName": "take a shower（シャワーを浴びる）",
         "example": "She takes a shower every morning.",
-        "exampleJa": "彼女は毎朝シャワーを浴びるよ。",
+        "exampleJa": "彼女は毎朝シャワーを浴びる。",
         "speechText": "She takes a shower every morning.",
-        "group": "現在形"
-      },
-      {
-        "label": "過去形",
-        "formName": "過去形",
-        "example": "I took a bath last night.",
-        "exampleJa": "昨夜お風呂に入ったよ。",
-        "speechText": "I took a bath last night.",
-        "group": "過去形"
-      },
-      {
-        "label": "過去分詞",
-        "formName": "taken a shower",
-        "example": "I've already taken a shower.",
-        "exampleJa": "もうシャワーは浴びたよ。",
-        "speechText": "I've already taken a shower."
-      },
-      {
-        "label": "ing形",
-        "formName": "taking a bath",
-        "example": "I'm taking a bath right now.",
-        "exampleJa": "今お風呂に入ってるところ。",
-        "speechText": "I'm taking a bath right now."
+        "examples": [
+          {
+            "example": "She takes a shower every morning.",
+            "exampleJa": "彼女は毎朝シャワーを浴びる。"
+          },
+          {
+            "example": "I just took a shower.",
+            "exampleJa": "さっきシャワーを浴びたよ。"
+          },
+          {
+            "example": "I've already taken a shower.",
+            "exampleJa": "もうシャワーは浴びたよ。"
+          }
+        ],
+        "reviewKey": "take_a_shower",
+        "reviewPattern": "take a shower",
+        "reviewMeaning": "シャワーを浴びる"
       }
     ],
-    "changeType": "不規則変化（take → took → taken）",
     "example": "I usually take a bath at night.",
     "exampleJa": "普段は夜にお風呂に入るよ。",
     "newDailyExpressions": true,
     "themes": [
       "日常生活"
+    ],
+    "patternWord": true,
+    "inflections": [
+      "took",
+      "taken",
+      "taking"
+    ],
+    "beginnerTip": "",
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_060"
     ]
   },
   {
@@ -3423,50 +3521,70 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "現在形",
-        "formName": "現在形",
+        "label": "take a break（休憩する）",
+        "formName": "take a break（休憩する）",
         "example": "I usually take a break around three.",
         "exampleJa": "普段は3時ごろに休憩するよ。",
         "speechText": "I usually take a break around three.",
-        "group": "現在形"
+        "examples": [
+          {
+            "example": "I usually take a break around three.",
+            "exampleJa": "普段は3時ごろに休憩するよ。"
+          },
+          {
+            "example": "I took a break a little while ago.",
+            "exampleJa": "さっき少し休憩したよ。"
+          },
+          {
+            "example": "I'm taking a break right now.",
+            "exampleJa": "今休憩してるところ。"
+          }
+        ],
+        "reviewKey": "take_a_break",
+        "reviewPattern": "take a break",
+        "reviewMeaning": "休憩する"
       },
       {
-        "label": "現在形",
-        "formName": "現在形",
+        "label": "take a nap（昼寝する）",
+        "formName": "take a nap（昼寝する）",
         "example": "He takes a nap after lunch.",
-        "exampleJa": "彼は昼食のあとに昼寝するよ。",
+        "exampleJa": "彼は昼食のあとに昼寝する。",
         "speechText": "He takes a nap after lunch.",
-        "group": "現在形"
-      },
-      {
-        "label": "過去形",
-        "formName": "過去形",
-        "example": "I took a break a little while ago.",
-        "exampleJa": "さっき少し休憩したよ。",
-        "speechText": "I took a break a little while ago.",
-        "group": "過去形"
-      },
-      {
-        "label": "過去分詞",
-        "formName": "taken a nap",
-        "example": "I've already taken a nap today.",
-        "exampleJa": "今日はもう昼寝したよ。",
-        "speechText": "I've already taken a nap today."
-      },
-      {
-        "label": "ing形",
-        "formName": "taking a break",
-        "example": "I'm taking a break right now.",
-        "exampleJa": "今休憩してるところ。",
-        "speechText": "I'm taking a break right now."
+        "examples": [
+          {
+            "example": "He takes a nap after lunch.",
+            "exampleJa": "彼は昼食のあとに昼寝する。"
+          },
+          {
+            "example": "I took a nap this afternoon.",
+            "exampleJa": "今日の午後に昼寝したよ。"
+          },
+          {
+            "example": "I've already taken a nap today.",
+            "exampleJa": "今日はもう昼寝したよ。"
+          }
+        ],
+        "reviewKey": "take_a_nap",
+        "reviewPattern": "take a nap",
+        "reviewMeaning": "昼寝する"
       }
     ],
-    "changeType": "不規則変化（take → took → taken）",
     "example": "I usually take a break around three.",
     "exampleJa": "普段は3時ごろに休憩するよ。",
     "newDailyExpressions": true,
     "themes": [
       "日常生活"
+    ],
+    "patternWord": true,
+    "inflections": [
+      "took",
+      "taken",
+      "taking"
+    ],
+    "beginnerTip": "",
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_058"
     ]
   },
   {
@@ -3487,51 +3605,80 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "現在形",
-        "formName": "現在形",
-        "example": "I usually have breakfast at 8.",
+        "label": "have breakfast（朝食を食べる）",
+        "formName": "have breakfast（朝食を食べる）",
+        "example": "I usually have breakfast at eight.",
         "exampleJa": "普段は8時に朝ごはんを食べるよ。",
-        "speechText": "I usually have breakfast at 8.",
-        "group": "現在形"
+        "speechText": "I usually have breakfast at eight.",
+        "examples": [
+          {
+            "example": "I usually have breakfast at eight.",
+            "exampleJa": "普段は8時に朝ごはんを食べるよ。"
+          },
+          {
+            "example": "I've already had breakfast.",
+            "exampleJa": "もう朝ごはんは食べたよ。"
+          }
+        ],
+        "reviewKey": "have_breakfast",
+        "reviewPattern": "have breakfast",
+        "reviewMeaning": "朝食を食べる"
       },
       {
-        "label": "現在形",
-        "formName": "現在形",
+        "label": "have lunch（昼食を食べる）",
+        "formName": "have lunch（昼食を食べる）",
         "example": "She has lunch at noon.",
         "exampleJa": "彼女は正午にお昼ごはんを食べるよ。",
         "speechText": "She has lunch at noon.",
-        "group": "現在形"
+        "examples": [
+          {
+            "example": "She has lunch at noon.",
+            "exampleJa": "彼女は正午にお昼ごはんを食べるよ。"
+          },
+          {
+            "example": "I'm having lunch right now.",
+            "exampleJa": "今、お昼ごはんを食べてるところ。"
+          }
+        ],
+        "reviewKey": "have_lunch",
+        "reviewPattern": "have lunch",
+        "reviewMeaning": "昼食を食べる"
       },
       {
-        "label": "過去形",
-        "formName": "過去形",
+        "label": "have dinner（夕食を食べる）",
+        "formName": "have dinner（夕食を食べる）",
         "example": "I had dinner with my friend yesterday.",
         "exampleJa": "昨日、友達と夕食を食べたよ。",
         "speechText": "I had dinner with my friend yesterday.",
-        "group": "過去形"
-      },
-      {
-        "label": "過去分詞",
-        "formName": "had breakfast",
-        "example": "I've already had breakfast.",
-        "exampleJa": "もう朝ごはんは食べたよ。",
-        "speechText": "I've already had breakfast."
-      },
-      {
-        "label": "ing形",
-        "formName": "having lunch",
-        "example": "I'm having lunch right now.",
-        "exampleJa": "今、お昼ごはんを食べてるところ。",
-        "speechText": "I'm having lunch right now."
+        "examples": [
+          {
+            "example": "I had dinner with my friend yesterday.",
+            "exampleJa": "昨日、友達と夕食を食べたよ。"
+          },
+          {
+            "example": "We usually have dinner together.",
+            "exampleJa": "普段は一緒に夕食を食べるよ。"
+          }
+        ],
+        "reviewKey": "have_dinner",
+        "reviewPattern": "have dinner",
+        "reviewMeaning": "夕食を食べる"
       }
     ],
-    "changeType": "不規則変化（have → had → had）",
-    "example": "I usually have breakfast at 8.",
+    "example": "I usually have breakfast at eight.",
     "exampleJa": "普段は8時に朝ごはんを食べるよ。",
     "newDailyExpressions": true,
     "themes": [
       "日常生活"
-    ]
+    ],
+    "patternWord": true,
+    "inflections": [
+      "had",
+      "had",
+      "having"
+    ],
+    "beginnerTip": "",
+    "splitReview": true
   },
   {
     "id": "exp_daily_20261208_065",

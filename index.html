@@ -450,7 +450,9 @@
         }
         function renderPatternWord(item, selected=-1) {
             const labels=['過去形','過去分詞','ing形'];
-            const inflections=`<div class="grid grid-cols-3 gap-2 text-center mb-3 mx-auto" style="width:88%">${(item.inflections||[]).map((v,i)=>`<div class="min-w-0 break-words"><div class="text-xs text-[#64748b]">${labels[i]}</div><div class="text-sm font-bold">${escapeHtml(v)}</div></div>`).join('')}</div>`;
+            const vals=item.inflections||[];
+            const long=vals.some(v=>v.length>10);
+            const inflections=`<div class="flex items-start justify-center text-center mb-3 mx-auto" style="width:${long?'100%':'88%'};gap:${long?'6px':'8px'}">${vals.map((v,i)=>`<div style="flex:1 1 auto;min-width:max-content"><div class="text-xs text-[#64748b]">${labels[i]}</div><div class="font-bold" style="white-space:nowrap;font-size:${long?'clamp(9px,3.1vw,15px)':'16px'}">${escapeHtml(v)}</div></div>`).join('')}</div>`;
             return (item.inflections?.length?inflections:'')+renderExpressionContent(item,selected);
         }
         function renderExpressionContent(item, selected=-1) {
@@ -472,9 +474,9 @@
                     const headingGloss = splitGloss ? `<span style="font-size:13px;color:#4F6075;font-weight:500;overflow-wrap:anywhere;min-width:0">${escapeHtml(gloss[2])}</span>` : '';
                     heading=`<div class="flex items-center justify-between gap-2 mb-1 font-bold text-sm"><div class="flex items-center min-w-0 ${preserveHeading?'gap-3':'flex-wrap gap-x-2 gap-y-1'}"><span class="min-w-0 break-words">${escapeHtml(headingText)}</span>${headingGloss}${f.groupNote?`<span class="font-normal text-[#64748b] whitespace-nowrap" style="font-size:clamp(8px,2.5vw,11px)">（${escapeHtml(f.groupNote)}）</span>`:''}</div>${f.degree!=null?`<div class="flex items-center gap-2 shrink-0 text-xs text-[#64748b] font-normal">${f.degree}%<span style="width:44px;height:5px;background:#dce2eb;border-radius:9px;display:inline-block"><span style="display:block;width:${f.degree}%;height:5px;background:#8c9db5;border-radius:9px"></span></span></div>`:f.degreeExcess?`<div class="flex items-center gap-2 shrink-0 text-xs font-normal" style="color:#a65d55">過剰<span style="width:44px;height:5px;background:#a65d55;border-radius:9px;display:inline-block"></span></div>`:''}</div>`;
                 }
-                const posBand=item.patternWord && item.partOfSpeech?.length>1 && f.pos && f.pos!==lastPos ? `<div style="margin:0 -12px 8px;padding:7px 12px;background:#8095b3;color:white;font-weight:700">${escapeHtml(f.pos)}</div>` : '';
+                const posBand=item.patternWord && item.partOfSpeech?.length>1 && f.pos && f.pos!==lastPos ? `<div style="margin:${i===0?'-12px':'0'} -12px 8px;padding:7px 12px;background:#8095b3;color:white;font-weight:700">${escapeHtml(f.pos)}</div>` : '';
                 lastPos=f.pos;
-                const separator=lastGroup!==null && (groupChanged || (group==='例文' && labelChanged && label)) ? 'border-t border-[#d9e1ec] pt-2' : '';
+                const separator=!posBand && lastGroup!==null && (groupChanged || (group==='例文' && labelChanged && label)) ? 'border-t border-[#d9e1ec] pt-2' : '';
                 lastGroup=group; lastLabel=label;
                 const entries=f.examples?.length?f.examples:[f];
                 const rows=entries.filter(e=>e.example).map((e,j)=>`<div class="flex items-start gap-2 py-0.5">${label?`<span class="shrink-0 text-center rounded font-medium" style="width:34px;font-size:13px;line-height:1.5;${j===0&&labelChanged?`background:${label==='現在'||label==='肯定'?'#8095b3':'#d4deeb'};color:${label==='現在'||label==='肯定'?'#fff':'#627895'}`:''}">${j===0&&labelChanged?escapeHtml(label):''}</span>`:''}<div class="flex-1 min-w-0"><div class="leading-relaxed ${i===selected?'font-bold':''}" style="font-size:13px">${renderExampleEmphasis(e)}</div>${e.exampleJa?`<div class="text-[#64748b] font-normal">（${escapeHtml(e.exampleJa)}）</div>`:''}</div>${exampleSpeechButton(e.example)}</div>`).join('');
@@ -484,7 +486,7 @@
             if(item.tipTable) tip += `<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.5">${item.tipTable.map((r,i)=>`<tr>${r.map((v,j)=>`<${i?'td':'th'} style="padding:6px 3px;border-bottom:1px solid #ded8ce;overflow-wrap:anywhere;${j===0?'width:25%;font-weight:600':''}">${escapeHtml(v)}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`;
             if(item.tipExamples?.length) tip+=`<div class="mt-2 space-y-1">${item.tipExamples.map(e=>`<div class="flex items-start gap-2"><div class="flex-1 min-w-0"><div class="leading-relaxed" style="font-size:13px">${escapeHtml(e.example)}</div><div class="text-[#64748b] font-normal">（${escapeHtml(e.exampleJa)}）</div></div>${exampleSpeechButton(e.example)}</div>`).join('')}</div>`;
             if(item.quantityLayout) tip=quantityLegend()+tip;
-            return (forms?`<div class="bg-[#edf1f7] rounded-2xl p-3 border border-[#e2e8f0] text-left text-xs space-y-1 mb-3">${forms}</div>`:'')+(tip?`<div class="bg-[#f4efe8] rounded-xl border border-[#e5dfd7] p-3 text-left text-xs mb-3"><div class="flex items-center gap-2 font-bold mb-2"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#d6b34f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21 C11 17 7 17 7 11.5 A9 9 0 0 1 25 11.5 C25 17 21 17 21 21 Z"/><rect x="11.5" y="21" width="9" height="4" rx="1.5"/><path d="M14 28 H18 M16 1 V2 M3 4 L5 6 M27 6 L29 4 M1 13 H3 M29 13 H31 M13 12 L16 16 L19 12 M16 16 V21"/></svg>ワンポイント</div>${tip}</div>`:'')+renderLinkedCards(item)+renderContractionsSection(item);
+            return (forms?`<div class="bg-[#edf1f7] rounded-2xl p-3 border border-[#e2e8f0] text-left text-xs space-y-1 mb-3 overflow-hidden">${forms}</div>`:'')+(tip?`<div class="bg-[#f4efe8] rounded-xl border border-[#e5dfd7] p-3 text-left text-xs mb-3"><div class="flex items-center gap-2 font-bold mb-2"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#d6b34f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21 C11 17 7 17 7 11.5 A9 9 0 0 1 25 11.5 C25 17 21 17 21 21 Z"/><rect x="11.5" y="21" width="9" height="4" rx="1.5"/><path d="M14 28 H18 M16 1 V2 M3 4 L5 6 M27 6 L29 4 M1 13 H3 M29 13 H31 M13 12 L16 16 L19 12 M16 16 V21"/></svg>ワンポイント</div>${tip}</div>`:'')+renderLinkedCards(item)+renderContractionsSection(item);
         }
         function activeStudyCards() {
             return reviewCards.filter(item => item.newDailyExpressions === true && (
@@ -1495,7 +1497,7 @@
                 const spoken = getFlashcardFrontSpeechText(w);
                 return `<div onclick="openDetailModal('${w.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition">
                     <div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-2 min-w-0 flex-wrap"><div class="font-bold text-[#2b2927] text-base">${escapeHtml(w.english)}</div>${renderHeaderTags(w)}<span class="text-[10px] px-2 py-0.5 rounded-full font-medium shrink-0 ${tagClass}">${tagText}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音"><svg class="w-4 h-4 text-[#78829c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div>
-                    ${renderSensesHtml(w, true)}
+                    <div class="text-xs font-semibold text-[#78829c] mb-2">${escapeHtml(w.japanese)}</div>
                     
                 </div>`;
             }).join('');
