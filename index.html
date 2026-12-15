@@ -354,7 +354,7 @@
         </div>
     </nav>
 
-    <script src="./data.js?v=20261215-grouped-v3"></script>
+    <script src="./data.js?v=20261215-grouped-v4"></script>
     <script>
         // Stable storage key: keep this unchanged across UI/data updates so learning history survives.
         const STORAGE_KEY = 'english_app_user_data_v9';
@@ -440,13 +440,13 @@
             return `<div class="space-y-2 mb-3"><div class="flex items-center gap-2">${quantityTag('個数',true)}<span>数えられる名詞（可算）</span></div><div class="flex items-center gap-2">${quantityTag('分量',false)}<span>数えられない名詞（不可算）</span></div><div class="border-t border-[#ded8ce] pt-2 space-y-1"><div class="flex gap-2">${usageMark('○')}<span>一般的に使える</span></div><div class="flex gap-2">${usageMark('△')}<span>使う場面が限られる、または日常会話ではあまり使わない</span></div><div class="flex gap-2">${usageMark('✖︎')}<span>使えない</span></div></div></div><div class="border-t border-[#ded8ce] pt-2"></div>`;
         }
         function renderQuantityForm(f,i,selected) {
-            return `<div class="${i?'border-t border-[#d9e1ec] pt-2':''}"><div class="flex flex-wrap items-center gap-2 mb-1 font-bold text-sm"><span>${escapeHtml(f.label)}</span>${f.countable?quantityTag('個数',true):''}${f.uncountable?quantityTag('分量',false):''}</div><div class="rounded-lg px-1.5 py-1 space-y-2 ${i===selected?'bg-[#e3ebdf] border border-[#799b80]':'border border-transparent'}">${f.usageGroups.map(g=>`<div><div class="flex items-center gap-2 mb-1"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:23px;border-radius:4px;background:#d9dbde;color:#555a62;font-size:11px;font-weight:700">${escapeHtml(g.label)}</span>${usageMark(g.mark)}<span>（${escapeHtml(g.meaning)}）</span></div>${g.examples.map(e=>`<div class="flex items-start gap-2 py-0.5 pl-2"><div class="flex-1 min-w-0"><div class="leading-relaxed ${i===selected?'font-bold':''}" style="font-size:13px">${escapeHtml(e.example)}</div><div class="text-[#64748b] font-normal">（${escapeHtml(e.exampleJa)}）</div></div>${exampleSpeechButton(e.example)}</div>`).join('')}</div>`).join('')}</div></div>`;
+            return `<div class="${i?'border-t border-[#d9e1ec] pt-2':''}"><div class="flex flex-wrap items-center gap-2 mb-1 font-bold text-sm"><span>${escapeHtml(f.label)}</span>${f.countable?quantityTag('個数',true):''}${f.uncountable?quantityTag('分量',false):''}</div><div class="rounded-lg px-1.5 py-1 space-y-2 ${i===selected?'bg-[#e3ebdf] border border-[#799b80]':'border border-transparent'}">${f.usageGroups.map(g=>`<div><div class="flex items-center gap-2 mb-1"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:23px;border-radius:4px;background:#d9dbde;color:#555a62;font-size:11px;font-weight:700">${escapeHtml(g.label)}</span><span style="font-size:13px">${escapeHtml(g.meaning)}</span>${usageMark(g.mark)}</div>${g.examples.map(e=>`<div class="flex items-start gap-2 py-0.5 pl-2"><div class="flex-1 min-w-0"><div class="leading-relaxed ${i===selected?'font-bold':''}" style="font-size:13px">${escapeHtml(e.example)}</div><div class="text-[#64748b] font-normal">（${escapeHtml(e.exampleJa)}）</div></div>${exampleSpeechButton(e.example)}</div>`).join('')}</div>`).join('')}</div></div>`;
         }
         function renderExpressionContent(item, selected=-1) {
             let lastGroup=null, lastLabel=null;
             const forms=(item.forms||[]).map((f,i)=>{
                 if(item.quantityLayout) return renderQuantityForm(f,i,selected);
-                const label=f.tense || ({'三人称単数現在':'現在','現在形':'現在','過去形':'過去','肯定形':'肯定','否定形':'否定','肯定':'肯定','否定':'否定'}[f.label] || '');
+                const label=item.id==='exp_daily_20261208_028'||item.parentId==='exp_daily_20261208_028' ? (f.tense||'') : ({'肯定形':'肯定','否定形':'否定','肯定':'肯定','否定':'否定'}[f.label] || '');
                 const group=f.group || (label ? '例文' : f.label);
                 const groupChanged=group!==lastGroup;
                 const labelChanged=groupChanged || label!==lastLabel;

@@ -7,7 +7,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I think I'll + 動詞の原形",
+    "english": "I think I'll + 動詞",
     "japanese": "〜しよっと／〜しようかな／〜しようと思う／〜することにする",
     "senses": [
       {
@@ -19,7 +19,7 @@ const rawDatabase = [
     "forms": [
       {
         "label": "例文",
-        "formName": "I think I'll + 動詞の原形",
+        "formName": "I think I'll + 動詞",
         "example": "I think I'll stay home.",
         "exampleJa": "家にいることにしようかな。",
         "speechText": "I think I'll stay home."
@@ -36,7 +36,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I think I'll just + 動詞の原形",
+    "english": "I think I'll just + 動詞",
     "japanese": "ちょっと〜しようかな／〜でもしようかな／ただ〜することにしよう／〜するだけにしよう",
     "senses": [
       {
@@ -66,7 +66,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I just + 動詞の過去形",
+    "english": "I just + 動詞(過去形)",
     "japanese": "たった今〜した／さっき〜した／ちょうど〜した",
     "senses": [
       {
@@ -121,25 +121,28 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "原形・現在形",
-        "formName": "原形・現在形",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "I want some coffee.",
         "exampleJa": "コーヒーが欲しいな。",
-        "speechText": "I want some coffee."
+        "speechText": "I want some coffee.",
+        "group": "現在形"
       },
       {
-        "label": "三人称単数現在",
-        "formName": "三人称単数現在",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "She wants a new phone.",
         "exampleJa": "彼女は新しいスマホが欲しいんだ。",
-        "speechText": "She wants a new phone."
+        "speechText": "She wants a new phone.",
+        "group": "現在形"
       },
       {
         "label": "過去形",
         "formName": "過去形",
         "example": "I wanted some ice cream.",
         "exampleJa": "アイスが欲しかったんだ。",
-        "speechText": "I wanted some ice cream."
+        "speechText": "I wanted some ice cream.",
+        "group": "過去形"
       },
       {
         "label": "過去分詞",
@@ -167,7 +170,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I want to + 動詞の原形",
+    "english": "I want to + 動詞",
     "japanese": "〜したい",
     "senses": [
       {
@@ -178,8 +181,8 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "原形・現在形",
-        "formName": "原形・現在形",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "I wanna go outside.",
         "exampleJa": "外に出たいな。",
         "speechText": "I wanna go outside.",
@@ -187,26 +190,25 @@ const rawDatabase = [
           {
             "example": "I wanna go outside.",
             "exampleJa": "外に出たいな。"
-          },
-          {
-            "example": "I want to go outside.",
-            "exampleJa": "外に出たいな。"
           }
-        ]
+        ],
+        "group": "現在形"
       },
       {
-        "label": "三人称単数現在",
-        "formName": "三人称単数現在",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "She wants to travel abroad.",
         "exampleJa": "彼女は海外旅行に行きたいんだ。",
-        "speechText": "She wants to travel abroad."
+        "speechText": "She wants to travel abroad.",
+        "group": "現在形"
       },
       {
         "label": "過去形",
         "formName": "過去形",
         "example": "I wanted to call you yesterday.",
         "exampleJa": "昨日、電話したかったんだ。",
-        "speechText": "I wanted to call you yesterday."
+        "speechText": "I wanted to call you yesterday.",
+        "group": "過去形"
       },
       {
         "label": "過去分詞",
@@ -235,7 +237,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I don't want to + 動詞の原形",
+    "english": "I don't want to + 動詞",
     "japanese": "〜したくない",
     "senses": [
       {
@@ -250,21 +252,24 @@ const rawDatabase = [
         "formName": "現在形",
         "example": "I don't wanna go out.",
         "exampleJa": "外に出たくないな。",
-        "speechText": "I don't wanna go out."
+        "speechText": "I don't wanna go out.",
+        "group": "現在形"
       },
       {
-        "label": "三人称単数現在",
-        "formName": "三人称単数現在",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "She doesn't want to leave yet.",
         "exampleJa": "彼女はまだ帰りたくないんだ。",
-        "speechText": "She doesn't want to leave yet."
+        "speechText": "She doesn't want to leave yet.",
+        "group": "現在形"
       },
       {
         "label": "過去形",
         "formName": "過去形",
         "example": "I didn't want to wake up early.",
         "exampleJa": "早起きしたくなかったんだ。",
-        "speechText": "I didn't want to wake up early."
+        "speechText": "I didn't want to wake up early.",
+        "group": "過去形"
       },
       {
         "label": "追加表現",
@@ -286,7 +291,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I have to + 動詞の原形",
+    "english": "I have to + 動詞",
     "japanese": "〜しなきゃ／〜しなければならない",
     "senses": [
       {
@@ -315,7 +320,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I've got to + 動詞の原形",
+    "english": "I've got to + 動詞",
     "japanese": "〜しなきゃ／〜しなくちゃ",
     "senses": [
       {
@@ -352,7 +357,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I can't + 動詞の原形",
+    "english": "I can't + 動詞",
     "japanese": "〜できない",
     "senses": [
       {
@@ -363,26 +368,26 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "現在",
-        "formName": "現在",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "I can't sleep.",
         "exampleJa": "眠れない。",
         "speechText": "I can't sleep.",
-        "tense": "現在",
         "reviewKey": "now",
-        "reviewPattern": "I can't + 動詞の原形",
-        "reviewMeaning": "〜できない"
+        "reviewPattern": "I can't + 動詞",
+        "reviewMeaning": "〜できない",
+        "group": "現在形"
       },
       {
-        "label": "過去",
-        "formName": "過去",
+        "label": "過去形",
+        "formName": "過去形",
         "example": "I couldn't sleep last night.",
         "exampleJa": "昨夜は眠れなかった。",
         "speechText": "I couldn't sleep last night.",
-        "tense": "過去",
         "reviewKey": "past",
-        "reviewPattern": "I couldn't + 動詞の原形",
-        "reviewMeaning": "〜できなかった"
+        "reviewPattern": "I couldn't + 動詞",
+        "reviewMeaning": "〜できなかった",
+        "group": "過去形"
       }
     ],
     "example": "I can't sleep.",
@@ -397,7 +402,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "What should I + 動詞の原形?",
+    "english": "What should I + 動詞?",
     "japanese": "何を〜しようかな？／何を〜すればいい？",
     "senses": [
       {
@@ -433,7 +438,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "What should we + 動詞の原形?",
+    "english": "What should we + 動詞?",
     "japanese": "何を〜しようか？／何を〜すればいい？",
     "senses": [
       {
@@ -480,27 +485,28 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "現在",
-        "formName": "現在",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "I think it's going to rain.",
         "exampleJa": "雨が降ると思う。",
         "speechText": "I think it's going to rain.",
-        "tense": "現在"
+        "group": "現在形"
       },
       {
-        "label": "三人称単数現在",
-        "formName": "三人称単数現在",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "She thinks it's a good idea.",
         "exampleJa": "彼女はいい考えだと思っている。",
-        "speechText": "She thinks it's a good idea."
+        "speechText": "She thinks it's a good idea.",
+        "group": "現在形"
       },
       {
-        "label": "過去",
-        "formName": "過去",
+        "label": "過去形",
+        "formName": "過去形",
         "example": "I thought you were busy.",
         "exampleJa": "忙しいと思ってたよ。",
         "speechText": "I thought you were busy.",
-        "tense": "過去"
+        "group": "過去形"
       }
     ],
     "example": "I think it's going to rain.",
@@ -541,7 +547,7 @@ const rawDatabase = [
         "exampleJa": "今日中にこれを終わらせられるかなぁ。",
         "speechText": "I wonder if I can finish this today.",
         "reviewKey": "can",
-        "reviewPattern": "I wonder if I can + 動詞の原形",
+        "reviewPattern": "I wonder if I can + 動詞",
         "reviewMeaning": "〜できるかなぁ"
       },
       {
@@ -551,7 +557,7 @@ const rawDatabase = [
         "exampleJa": "気に入るのかなぁ。",
         "speechText": "I wonder if I'll like it.",
         "reviewKey": "i_will",
-        "reviewPattern": "I wonder if I'll + 動詞の原形",
+        "reviewPattern": "I wonder if I'll + 動詞",
         "reviewMeaning": "〜するのかなぁ"
       },
       {
@@ -561,7 +567,7 @@ const rawDatabase = [
         "exampleJa": "明日は雨が降るのかなぁ。",
         "speechText": "I wonder if it'll rain tomorrow.",
         "reviewKey": "it_will",
-        "reviewPattern": "I wonder if it'll + 動詞の原形",
+        "reviewPattern": "I wonder if it'll + 動詞",
         "reviewMeaning": "〜になるのかなぁ／〜するのかなぁ"
       }
     ],
@@ -577,7 +583,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "Let's / Let's not + 動詞の原形",
+    "english": "Let's / Let's not + 動詞",
     "japanese": "〜しよう／〜するのはやめよう",
     "senses": [
       {
@@ -593,7 +599,7 @@ const rawDatabase = [
         "example": "Let's go out today.",
         "exampleJa": "今日は出かけよう。",
         "speechText": "Let's go out today.",
-        "reviewPattern": "Let's + 動詞の原形",
+        "reviewPattern": "Let's + 動詞",
         "reviewKey": "positive",
         "examples": [
           {
@@ -613,7 +619,7 @@ const rawDatabase = [
         "example": "Let's not go out today.",
         "exampleJa": "今日は出かけるのはやめよう。",
         "speechText": "Let's not go out today.",
-        "reviewPattern": "Let's not + 動詞の原形",
+        "reviewPattern": "Let's not + 動詞",
         "reviewKey": "negative",
         "examples": [
           {
@@ -631,7 +637,10 @@ const rawDatabase = [
     "example": "Let's go out today.",
     "exampleJa": "今日は出かけよう。",
     "newDailyExpressions": true,
-    "splitReview": true
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_074"
+    ]
   },
   {
     "id": "exp_daily_20261208_018",
@@ -640,7 +649,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "Time to + 動詞の原形",
+    "english": "Time to + 動詞",
     "japanese": "さあ〜するか／〜する時間だ／そろそろ〜しよう",
     "senses": [
       {
@@ -1160,7 +1169,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "start + 動詞ing / to + 動詞の原形",
+    "english": "start + 動詞ing / to + 動詞",
     "japanese": "〜し始める",
     "senses": [
       {
@@ -1181,20 +1190,20 @@ const rawDatabase = [
         "reviewMeaning": "〜し始める"
       },
       {
-        "label": "start to + 動詞の原形",
-        "formName": "start to + 動詞の原形",
+        "label": "start to + 動詞",
+        "formName": "start to + 動詞",
         "example": "I'm starting to feel tired.",
         "exampleJa": "疲れてきた。",
         "speechText": "I'm starting to feel tired.",
         "reviewKey": "to",
-        "reviewPattern": "start to + 動詞の原形",
+        "reviewPattern": "start to + 動詞",
         "reviewMeaning": "〜し始める"
       }
     ],
     "example": "I started studying English.",
     "exampleJa": "英語の勉強を始めた。",
     "newDailyExpressions": true,
-    "beginnerTip": "基本的に意味は同じ。行動・活動には動詞ing、気持ちや状態の変化にはto + 動詞の原形が好まれる傾向がある。",
+    "beginnerTip": "基本的に意味は同じ。行動・活動には動詞ing、気持ちや状態の変化にはto + 動詞が好まれる傾向がある。",
     "splitReview": true,
     "relatedIds": [
       "exp_daily_20261208_031"
@@ -1325,7 +1334,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "stop + 動詞ing / to + 動詞の原形",
+    "english": "stop + 動詞ing / to + 動詞",
     "japanese": "下記参照",
     "senses": [
       {
@@ -1346,13 +1355,13 @@ const rawDatabase = [
         "reviewMeaning": "〜するのをやめる"
       },
       {
-        "label": "stop to + 動詞の原形（〜するために立ち止まる・中断する）",
-        "formName": "stop to + 動詞の原形",
+        "label": "stop to + 動詞（〜するために立ち止まる・中断する）",
+        "formName": "stop to + 動詞",
         "example": "I stopped to take a picture.",
         "exampleJa": "写真を撮るために立ち止まった。",
         "speechText": "I stopped to take a picture.",
         "reviewKey": "to",
-        "reviewPattern": "stop to + 動詞の原形",
+        "reviewPattern": "stop to + 動詞",
         "reviewMeaning": "〜するために立ち止まる・中断する"
       }
     ],
@@ -1410,7 +1419,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "try + 動詞ing / to + 動詞の原形",
+    "english": "try + 動詞ing / to + 動詞",
     "japanese": "下記参照",
     "senses": [
       {
@@ -1421,13 +1430,13 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "try to + 動詞の原形（〜しようとする）",
-        "formName": "try to + 動詞の原形",
+        "label": "try to + 動詞（〜しようとする）",
+        "formName": "try to + 動詞",
         "example": "I'll try to wake up early.",
         "exampleJa": "早起きできるように頑張るよ。",
         "speechText": "I'll try to wake up early.",
         "reviewKey": "to",
-        "reviewPattern": "try to + 動詞の原形",
+        "reviewPattern": "try to + 動詞",
         "reviewMeaning": "〜しようとする"
       },
       {
@@ -1465,12 +1474,11 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "例文",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "I get sleepy after lunch.",
         "exampleJa": "昼食後は眠くなる。",
         "speechText": "I get sleepy after lunch.",
-        "tense": "現在",
         "examples": [
           {
             "example": "I get sleepy after lunch.",
@@ -1482,15 +1490,16 @@ const rawDatabase = [
             "exampleJa": "眠くなってきた。",
             "speechText": "I'm getting sleepy."
           }
-        ]
+        ],
+        "group": "現在形"
       },
       {
-        "label": "例文",
-        "formName": "例文",
+        "label": "過去形",
+        "formName": "過去形",
         "example": "I got sleepy.",
         "exampleJa": "眠くなった。",
         "speechText": "I got sleepy.",
-        "tense": "過去"
+        "group": "過去形"
       }
     ],
     "example": "I get sleepy after lunch.",
@@ -1708,7 +1717,8 @@ const rawDatabase = [
     ],
     "splitReview": true,
     "relatedIds": [
-      "exp_daily_20261208_044"
+      "exp_daily_20261208_044",
+      "exp_daily_20261208_048"
     ]
   },
   {
@@ -2237,7 +2247,8 @@ const rawDatabase = [
     "relatedIds": [
       "exp_daily_20261208_023",
       "exp_daily_20261208_040",
-      "exp_daily_20261208_042"
+      "exp_daily_20261208_042",
+      "exp_daily_20261208_048"
     ]
   },
   {
@@ -2247,27 +2258,42 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "the 数字-hour one",
-    "japanese": "〜時間のやつ",
+    "english": "the 数字-単位 + one",
+    "japanese": "〜分・時間・日間などのもの",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜時間のやつ",
+        "meaning": "〜分・時間・日間などのもの",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "the 数字-hour one",
+        "label": "minute（分）",
+        "formName": "minute（分）",
+        "example": "I'll take the 30-minute one.",
+        "exampleJa": "30分のやつにするよ。",
+        "speechText": "I'll take the 30-minute one."
+      },
+      {
+        "label": "hour（時間）",
+        "formName": "hour（時間）",
         "example": "I'll take the two-hour one.",
         "exampleJa": "2時間のやつにするよ。",
         "speechText": "I'll take the two-hour one."
+      },
+      {
+        "label": "day（日間）",
+        "formName": "day（日間）",
+        "example": "I'll take the three-day one.",
+        "exampleJa": "3日間のやつにするよ。",
+        "speechText": "I'll take the three-day one."
       }
     ],
-    "example": "I'll take the two-hour one.",
-    "exampleJa": "2時間のやつにするよ。",
-    "newDailyExpressions": true
+    "example": "I'll take the 30-minute one.",
+    "exampleJa": "30分のやつにするよ。",
+    "newDailyExpressions": true,
+    "beginnerTip": "数字と単位をハイフンでつなぎ、名詞を説明する場合は、数字が2以上でも単位にsを付けない。\noneは、すでに話題に出ているものの代わりに使う。"
   },
   {
     "id": "exp_daily_20261208_048",
@@ -2276,56 +2302,81 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "There is + 単数名詞・数えられない名詞",
-    "japanese": "〜がある",
+    "english": "There + be + 名詞",
+    "japanese": "〜がある／〜がいる",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜がある",
+        "meaning": "〜がある／〜がいる",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "There is + 単数名詞・数えられない名詞",
-        "example": "There's a cat outside.",
-        "exampleJa": "外に猫がいるよ。",
-        "speechText": "There's a cat outside."
-      }
-    ],
-    "example": "There's a cat outside.",
-    "exampleJa": "外に猫がいるよ。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_049",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "Is there anything?",
-    "japanese": "何かある？",
-    "senses": [
+        "label": "現在形",
+        "formName": "現在形",
+        "example": "There's a convenience store nearby.",
+        "exampleJa": "近くにコンビニがあるよ。",
+        "speechText": "There's a convenience store nearby.",
+        "examples": [
+          {
+            "example": "There's a convenience store nearby.",
+            "exampleJa": "近くにコンビニがあるよ。",
+            "speechText": "There's a convenience store nearby."
+          },
+          {
+            "example": "There are some snacks on the table.",
+            "exampleJa": "テーブルにお菓子があるよ。",
+            "speechText": "There are some snacks on the table."
+          },
+          {
+            "example": "Is there anything to eat?",
+            "exampleJa": "何か食べるものある？",
+            "speechText": "Is there anything to eat?"
+          }
+        ],
+        "group": "現在形",
+        "reviewKey": "now",
+        "reviewPattern": "There is / are + 名詞",
+        "reviewMeaning": "〜がある／〜がいる"
+      },
       {
-        "pos": "表現",
-        "meaning": "何かある？",
-        "category": "文の型"
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "There was a problem.",
+        "exampleJa": "問題があったんだ。",
+        "speechText": "There was a problem.",
+        "examples": [
+          {
+            "example": "There was a problem.",
+            "exampleJa": "問題があったんだ。",
+            "speechText": "There was a problem."
+          },
+          {
+            "example": "There were a lot of cute clothes.",
+            "exampleJa": "かわいい服がたくさんあったよ。",
+            "speechText": "There were a lot of cute clothes."
+          },
+          {
+            "example": "Was there a problem?",
+            "exampleJa": "何か問題があったの？",
+            "speechText": "Was there a problem?"
+          }
+        ],
+        "group": "過去形",
+        "reviewKey": "past",
+        "reviewPattern": "There was / were + 名詞",
+        "reviewMeaning": "〜があった／〜がいた"
       }
     ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "Is there anything?",
-        "example": "Is there anything?",
-        "exampleJa": "何かある？",
-        "speechText": "Is there anything?"
-      }
-    ],
-    "example": "Is there anything?",
-    "exampleJa": "何かある？",
-    "newDailyExpressions": true
+    "example": "There's a convenience store nearby.",
+    "exampleJa": "近くにコンビニがあるよ。",
+    "newDailyExpressions": true,
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_044",
+      "exp_daily_20261208_042"
+    ]
   },
   {
     "id": "exp_daily_20261208_050",
@@ -2585,25 +2636,28 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "原形・現在形",
-        "formName": "take a bath",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "I usually take a bath at night.",
         "exampleJa": "普段は夜にお風呂に入るよ。",
-        "speechText": "I usually take a bath at night."
+        "speechText": "I usually take a bath at night.",
+        "group": "現在形"
       },
       {
-        "label": "三人称単数現在",
-        "formName": "takes a shower",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "She takes a shower every morning.",
         "exampleJa": "彼女は毎朝シャワーを浴びるよ。",
-        "speechText": "She takes a shower every morning."
+        "speechText": "She takes a shower every morning.",
+        "group": "現在形"
       },
       {
         "label": "過去形",
-        "formName": "took a bath",
+        "formName": "過去形",
         "example": "I took a bath last night.",
         "exampleJa": "昨夜お風呂に入ったよ。",
-        "speechText": "I took a bath last night."
+        "speechText": "I took a bath last night.",
+        "group": "過去形"
       },
       {
         "label": "過去分詞",
@@ -2643,25 +2697,28 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "原形・現在形",
-        "formName": "take a break",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "I usually take a break around three.",
         "exampleJa": "普段は3時ごろに休憩するよ。",
-        "speechText": "I usually take a break around three."
+        "speechText": "I usually take a break around three.",
+        "group": "現在形"
       },
       {
-        "label": "三人称単数現在",
-        "formName": "takes a nap",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "He takes a nap after lunch.",
         "exampleJa": "彼は昼食のあとに昼寝するよ。",
-        "speechText": "He takes a nap after lunch."
+        "speechText": "He takes a nap after lunch.",
+        "group": "現在形"
       },
       {
         "label": "過去形",
-        "formName": "took a break",
+        "formName": "過去形",
         "example": "I took a break a little while ago.",
         "exampleJa": "さっき少し休憩したよ。",
-        "speechText": "I took a break a little while ago."
+        "speechText": "I took a break a little while ago.",
+        "group": "過去形"
       },
       {
         "label": "過去分詞",
@@ -2701,25 +2758,28 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "原形・現在形",
-        "formName": "have breakfast",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "I usually have breakfast at 8.",
         "exampleJa": "普段は8時に朝ごはんを食べるよ。",
-        "speechText": "I usually have breakfast at 8."
+        "speechText": "I usually have breakfast at 8.",
+        "group": "現在形"
       },
       {
-        "label": "三人称単数現在",
-        "formName": "has lunch",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "She has lunch at noon.",
         "exampleJa": "彼女は正午にお昼ごはんを食べるよ。",
-        "speechText": "She has lunch at noon."
+        "speechText": "She has lunch at noon.",
+        "group": "現在形"
       },
       {
         "label": "過去形",
-        "formName": "had dinner",
+        "formName": "過去形",
         "example": "I had dinner with my friend yesterday.",
         "exampleJa": "昨日、友達と夕食を食べたよ。",
-        "speechText": "I had dinner with my friend yesterday."
+        "speechText": "I had dinner with my friend yesterday.",
+        "group": "過去形"
       },
       {
         "label": "過去分詞",
@@ -2959,26 +3019,44 @@ const rawDatabase = [
     ],
     "category": "ひと言",
     "english": "Alright!",
-    "japanese": "よし！",
+    "japanese": "よし！／わかった／じゃあ",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "よし！",
+        "meaning": "よし！／わかった／じゃあ",
         "category": "ひと言"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "Alright!",
+        "label": "よし！",
+        "formName": "よし！",
         "example": "Alright! Let's go.",
         "exampleJa": "よし！行こう。",
         "speechText": "Alright! Let's go."
+      },
+      {
+        "label": "わかった",
+        "formName": "わかった",
+        "example": "Alright, I'll do that.",
+        "exampleJa": "わかった、そうするね。",
+        "speechText": "Alright, I'll do that."
+      },
+      {
+        "label": "じゃあ",
+        "formName": "じゃあ",
+        "example": "Alright, see you tomorrow.",
+        "exampleJa": "じゃあ、また明日ね。",
+        "speechText": "Alright, see you tomorrow."
       }
     ],
     "example": "Alright! Let's go.",
     "exampleJa": "よし！行こう。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "relatedIds": [
+      "exp_daily_20261208_073",
+      "exp_daily_20261208_074"
+    ]
   },
   {
     "id": "exp_daily_20261208_073",
@@ -2988,26 +3066,31 @@ const rawDatabase = [
     ],
     "category": "ひと言",
     "english": "Here we go!",
-    "japanese": "さあ、始めるぞ！",
+    "japanese": "さあ、始めよう！／いよいよだ！／さあ、行くよ！",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "さあ、始めるぞ！",
+        "meaning": "さあ、始めよう！／いよいよだ！／さあ、行くよ！",
         "category": "ひと言"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "Here we go!",
-        "example": "Here we go!",
-        "exampleJa": "さあ、始めるぞ！",
-        "speechText": "Here we go!"
+        "formName": "例文",
+        "example": "Alright, here we go!",
+        "exampleJa": "よし、始めよう！",
+        "speechText": "Alright, here we go!"
       }
     ],
-    "example": "Here we go!",
-    "exampleJa": "さあ、始めるぞ！",
-    "newDailyExpressions": true
+    "example": "Alright, here we go!",
+    "exampleJa": "よし、始めよう！",
+    "newDailyExpressions": true,
+    "beginnerTip": "何かを始める直前や、いよいよ始まる瞬間に使う。独り言でも使える。",
+    "relatedIds": [
+      "exp_daily_20261208_072",
+      "exp_daily_20261208_074"
+    ]
   },
   {
     "id": "exp_daily_20261208_074",
@@ -3017,55 +3100,32 @@ const rawDatabase = [
     ],
     "category": "ひと言",
     "english": "Let's do this!",
-    "japanese": "よし、やるぞ！",
+    "japanese": "よし、やるぞ！／さあ、やろう！",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "よし、やるぞ！",
+        "meaning": "よし、やるぞ！／さあ、やろう！",
         "category": "ひと言"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "Let's do this!",
-        "example": "Let's do this!",
+        "formName": "例文",
+        "example": "Alright, let's do this!",
         "exampleJa": "よし、やるぞ！",
-        "speechText": "Let's do this!"
+        "speechText": "Alright, let's do this!"
       }
     ],
-    "example": "Let's do this!",
+    "example": "Alright, let's do this!",
     "exampleJa": "よし、やるぞ！",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_075",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "ひと言",
-    "english": "Let's get started!",
-    "japanese": "さあ、始めよう！",
-    "senses": [
-      {
-        "pos": "表現",
-        "meaning": "さあ、始めよう！",
-        "category": "ひと言"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "Let's get started!",
-        "example": "Let's get started!",
-        "exampleJa": "さあ、始めよう！",
-        "speechText": "Let's get started!"
-      }
-    ],
-    "example": "Let's get started!",
-    "exampleJa": "さあ、始めよう！",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "beginnerTip": "気合いを入れて何かに取り組むときに使う。独り言でも使える。",
+    "relatedIds": [
+      "exp_daily_20261208_072",
+      "exp_daily_20261208_073",
+      "exp_daily_20261208_017"
+    ]
   },
   {
     "id": "exp_daily_20261208_076",
@@ -3075,26 +3135,27 @@ const rawDatabase = [
     ],
     "category": "ひと言",
     "english": "I'm back!",
-    "japanese": "戻ったよ！",
+    "japanese": "戻ったよ！／ただいま！",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "戻ったよ！",
+        "meaning": "戻ったよ！／ただいま！",
         "category": "ひと言"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "I'm back!",
+        "formName": "例文",
         "example": "I'm back!",
-        "exampleJa": "戻ったよ！",
+        "exampleJa": "戻ったよ！／ただいま！",
         "speechText": "I'm back!"
       }
     ],
     "example": "I'm back!",
-    "exampleJa": "戻ったよ！",
-    "newDailyExpressions": true
+    "exampleJa": "戻ったよ！／ただいま！",
+    "newDailyExpressions": true,
+    "beginnerTip": "帰宅時だけでなく、トイレや休憩などで一時的に離れた場所に戻ったときにも使える。"
   },
   {
     "id": "exp_daily_20261208_077",
