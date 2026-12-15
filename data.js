@@ -671,6 +671,26 @@ const rawDatabase = [
         "example": "I wonder if she's home.",
         "exampleJa": "彼女は家にいるのかなぁ。",
         "speechText": "I wonder if she's home.",
+        "examples": [
+          {
+            "example": "I wonder if she's home.",
+            "exampleJa": "彼女は家にいるのかなぁ。"
+          },
+          {
+            "example": "I wonder if she got home safely.",
+            "exampleJa": "彼女は無事に家に着いたのかなぁ。",
+            "emphasis": [
+              "got"
+            ]
+          },
+          {
+            "example": "I wondered if she was home.",
+            "exampleJa": "彼女は家にいるのかなと思った。",
+            "emphasis": [
+              "wondered"
+            ]
+          }
+        ],
         "reviewKey": "basic",
         "reviewPattern": "I wonder if + 文",
         "reviewMeaning": "〜なのかなぁ"
@@ -686,30 +706,31 @@ const rawDatabase = [
         "reviewMeaning": "〜できるかなぁ"
       },
       {
-        "label": "I will（〜するのかなぁ）",
-        "formName": "I will（〜するのかなぁ）",
+        "label": "will（〜するのかなぁ／〜になるのかなぁ）",
+        "formName": "will（〜するのかなぁ／〜になるのかなぁ）",
         "example": "I wonder if I'll like it.",
         "exampleJa": "気に入るのかなぁ。",
         "speechText": "I wonder if I'll like it.",
+        "examples": [
+          {
+            "example": "I wonder if I'll like it.",
+            "exampleJa": "気に入るのかなぁ。"
+          },
+          {
+            "example": "I wonder if it'll rain tomorrow.",
+            "exampleJa": "明日は雨が降るのかなぁ。"
+          }
+        ],
         "reviewKey": "i_will",
-        "reviewPattern": "I wonder if I'll + 動詞",
-        "reviewMeaning": "〜するのかなぁ"
-      },
-      {
-        "label": "it will（〜になるのかなぁ／〜するのかなぁ）",
-        "formName": "it will（〜になるのかなぁ／〜するのかなぁ）",
-        "example": "I wonder if it'll rain tomorrow.",
-        "exampleJa": "明日は雨が降るのかなぁ。",
-        "speechText": "I wonder if it'll rain tomorrow.",
-        "reviewKey": "it_will",
-        "reviewPattern": "I wonder if it'll + 動詞",
-        "reviewMeaning": "〜になるのかなぁ／〜するのかなぁ"
+        "reviewPattern": "I wonder if + 主語 + will + 動詞",
+        "reviewMeaning": "〜するのかなぁ／〜になるのかなぁ"
       }
     ],
     "example": "I wonder if she's home.",
     "exampleJa": "彼女は家にいるのかなぁ。",
     "newDailyExpressions": true,
-    "splitReview": true
+    "splitReview": true,
+    "beginnerTip": "wonderを過去形にすると、疑問に思った時点が過去になる。ifの後ろだけを過去形にすると、過去の出来事について今疑問に思っていることを表す。"
   },
   {
     "id": "exp_daily_20261208_017",
@@ -729,8 +750,8 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "肯定形",
-        "formName": "肯定形",
+        "label": "肯定",
+        "formName": "肯定",
         "example": "Let's go out today.",
         "exampleJa": "今日は出かけよう。",
         "speechText": "Let's go out today.",
@@ -749,8 +770,8 @@ const rawDatabase = [
         "reviewMeaning": "〜しよう"
       },
       {
-        "label": "否定形",
-        "formName": "否定形",
+        "label": "否定",
+        "formName": "否定",
         "example": "Let's not go out today.",
         "exampleJa": "今日は出かけるのはやめよう。",
         "speechText": "Let's not go out today.",
@@ -785,7 +806,8 @@ const rawDatabase = [
         "否定",
         "〜するのはやめよう"
       ]
-    ]
+    ],
+    "plainFormHeadings": true
   },
   {
     "id": "exp_daily_20261208_018",
@@ -838,28 +860,187 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I'm + 形容詞",
-    "japanese": "〜だ",
+    "english": "主語(人) + be + 形容詞",
+    "japanese": "〜だ／〜である",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜だ",
+        "meaning": "〜だ／〜である",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "I'm + 形容詞",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "I'm tired.",
         "exampleJa": "疲れた。",
-        "speechText": "I'm tired."
+        "speechText": "I'm tired.",
+        "examples": [
+          {
+            "example": "I'm tired.",
+            "exampleJa": "疲れた。"
+          },
+          {
+            "example": "I'm not hungry.",
+            "exampleJa": "お腹は空いていない。"
+          },
+          {
+            "example": "Are you sleepy?",
+            "exampleJa": "眠い？"
+          }
+        ],
+        "reviewKey": "present",
+        "reviewPattern": "主語(人) + be(現在形) + 形容詞",
+        "reviewMeaning": "〜だ／〜ではない"
+      },
+      {
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "I was tired yesterday.",
+        "exampleJa": "昨日は疲れていた。",
+        "speechText": "I was tired yesterday.",
+        "examples": [
+          {
+            "example": "I was tired yesterday.",
+            "exampleJa": "昨日は疲れていた。"
+          },
+          {
+            "example": "I wasn't hungry.",
+            "exampleJa": "お腹は空いていなかった。"
+          },
+          {
+            "example": "Were you sleepy?",
+            "exampleJa": "眠かった？"
+          }
+        ],
+        "reviewKey": "past",
+        "reviewPattern": "主語(人) + be(過去形) + 形容詞",
+        "reviewMeaning": "〜だった／〜ではなかった"
       }
     ],
     "example": "I'm tired.",
     "exampleJa": "疲れた。",
     "newDailyExpressions": true,
     "relatedIds": [
+      "exp_daily_20261208_028",
+      "exp_daily_20261208_039",
+      "exp_daily_20261208_023"
+    ],
+    "meaningRows": [
+      [
+        "肯定",
+        "〜だ／〜である"
+      ],
+      [
+        "否定",
+        "〜ではない"
+      ]
+    ],
+    "splitReview": true
+  },
+  {
+    "id": "exp_daily_20261208_028",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "主語(物・状況) + be + 形容詞",
+    "japanese": "〜だ／これは〜だ／それは〜だ",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "〜だ／これは〜だ／それは〜だ",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "it",
+        "formName": "it",
+        "example": "It's cold today.",
+        "exampleJa": "今日は寒い。",
+        "speechText": "It's cold today.",
+        "group": "it",
+        "groupNote": "天気・状況・すでに話題になっているもの",
+        "tense": "現在",
+        "reviewPattern": "It's + 形容詞",
+        "reviewKey": "it_now",
+        "reviewMeaning": "〜だ"
+      },
+      {
+        "label": "it",
+        "formName": "it",
+        "example": "It was cold yesterday.",
+        "exampleJa": "昨日は寒かった。",
+        "speechText": "It was cold yesterday.",
+        "group": "it",
+        "groupNote": "天気・状況・すでに話題になっているもの",
+        "tense": "過去",
+        "reviewPattern": "It was + 形容詞",
+        "reviewKey": "it_past",
+        "reviewMeaning": "〜だった"
+      },
+      {
+        "label": "this",
+        "formName": "this",
+        "example": "This is delicious.",
+        "exampleJa": "これ、おいしい。",
+        "speechText": "This is delicious.",
+        "group": "this",
+        "groupNote": "手元や目の前にあるものなど",
+        "tense": "現在",
+        "reviewPattern": "This is + 形容詞",
+        "reviewKey": "this_now",
+        "reviewMeaning": "これは〜だ"
+      },
+      {
+        "label": "this",
+        "formName": "this",
+        "example": "This was delicious.",
+        "exampleJa": "これ、おいしかった。",
+        "speechText": "This was delicious.",
+        "group": "this",
+        "groupNote": "手元や目の前にあるものなど",
+        "tense": "過去",
+        "reviewPattern": "This was + 形容詞",
+        "reviewKey": "this_past",
+        "reviewMeaning": "これは〜だった"
+      },
+      {
+        "label": "that",
+        "formName": "that",
+        "example": "That's amazing!",
+        "exampleJa": "それはすごいね！",
+        "speechText": "That's amazing!",
+        "group": "that",
+        "groupNote": "離れたものや相手の話に対する反応など",
+        "tense": "現在",
+        "reviewPattern": "That's + 形容詞",
+        "reviewKey": "that_now",
+        "reviewMeaning": "それは〜だ"
+      },
+      {
+        "label": "that",
+        "formName": "that",
+        "example": "That was amazing!",
+        "exampleJa": "あれはすごかったね！",
+        "speechText": "That was amazing!",
+        "group": "that",
+        "groupNote": "離れたものや相手の話に対する反応など",
+        "tense": "過去",
+        "reviewPattern": "That was + 形容詞",
+        "reviewKey": "that_past",
+        "reviewMeaning": "それは〜だった"
+      }
+    ],
+    "example": "It's cold today.",
+    "exampleJa": "今日は寒い。",
+    "newDailyExpressions": true,
+    "splitReview": true,
+    "relatedIds": [
+      "exp_daily_20261208_019",
       "exp_daily_20261208_039"
     ]
   },
@@ -1170,402 +1351,414 @@ const rawDatabase = [
     ]
   },
   {
-    "id": "exp_daily_20261208_028",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "主語(物・状況) + be + 形容詞",
-    "japanese": "〜だ／これは〜だ／それは〜だ",
-    "senses": [
-      {
-        "pos": "表現",
-        "meaning": "〜だ／これは〜だ／それは〜だ",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "it",
-        "formName": "it",
-        "example": "It's cold today.",
-        "exampleJa": "今日は寒い。",
-        "speechText": "It's cold today.",
-        "group": "it",
-        "groupNote": "天気・状況・すでに話題になっているもの",
-        "tense": "現在",
-        "reviewPattern": "It's + 形容詞",
-        "reviewKey": "it_now",
-        "reviewMeaning": "〜だ"
-      },
-      {
-        "label": "it",
-        "formName": "it",
-        "example": "It was cold yesterday.",
-        "exampleJa": "昨日は寒かった。",
-        "speechText": "It was cold yesterday.",
-        "group": "it",
-        "groupNote": "天気・状況・すでに話題になっているもの",
-        "tense": "過去",
-        "reviewPattern": "It was + 形容詞",
-        "reviewKey": "it_past",
-        "reviewMeaning": "〜だった"
-      },
-      {
-        "label": "this",
-        "formName": "this",
-        "example": "This is delicious.",
-        "exampleJa": "これ、おいしい。",
-        "speechText": "This is delicious.",
-        "group": "this",
-        "groupNote": "手元や目の前にあるものなど",
-        "tense": "現在",
-        "reviewPattern": "This is + 形容詞",
-        "reviewKey": "this_now",
-        "reviewMeaning": "これは〜だ"
-      },
-      {
-        "label": "this",
-        "formName": "this",
-        "example": "This was delicious.",
-        "exampleJa": "これ、おいしかった。",
-        "speechText": "This was delicious.",
-        "group": "this",
-        "groupNote": "手元や目の前にあるものなど",
-        "tense": "過去",
-        "reviewPattern": "This was + 形容詞",
-        "reviewKey": "this_past",
-        "reviewMeaning": "これは〜だった"
-      },
-      {
-        "label": "that",
-        "formName": "that",
-        "example": "That's amazing!",
-        "exampleJa": "それはすごいね！",
-        "speechText": "That's amazing!",
-        "group": "that",
-        "groupNote": "離れたものや相手の話に対する反応など",
-        "tense": "現在",
-        "reviewPattern": "That's + 形容詞",
-        "reviewKey": "that_now",
-        "reviewMeaning": "それは〜だ"
-      },
-      {
-        "label": "that",
-        "formName": "that",
-        "example": "That was amazing!",
-        "exampleJa": "あれはすごかったね！",
-        "speechText": "That was amazing!",
-        "group": "that",
-        "groupNote": "離れたものや相手の話に対する反応など",
-        "tense": "過去",
-        "reviewPattern": "That was + 形容詞",
-        "reviewKey": "that_past",
-        "reviewMeaning": "それは〜だった"
-      }
-    ],
-    "example": "It's cold today.",
-    "exampleJa": "今日は寒い。",
-    "newDailyExpressions": true,
-    "splitReview": true,
-    "relatedIds": [
-      "exp_daily_20261208_039"
-    ]
-  },
-  {
     "id": "exp_daily_20261208_031",
-    "type": "expression",
+    "type": "word",
     "partOfSpeech": [
-      "表現"
+      "動詞"
     ],
-    "category": "文の型",
-    "english": "start + 名詞",
-    "japanese": "〜を始める",
+    "category": "日常動作",
+    "english": "start",
+    "japanese": "始める／始まる",
     "senses": [
       {
-        "pos": "表現",
-        "meaning": "〜を始める",
-        "category": "文の型"
+        "pos": "動詞",
+        "meaning": "始める／始まる",
+        "category": "日常動作"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "start + 名詞",
-        "example": "I need to start dinner.",
-        "exampleJa": "夕食の準備を始めなきゃ。",
-        "speechText": "I need to start dinner.",
+        "label": "start（始まる）",
+        "formName": "start（始まる）",
+        "example": "The movie starts at seven.",
+        "exampleJa": "映画は7時に始まる。",
+        "speechText": "The movie starts at seven.",
         "examples": [
           {
-            "example": "I need to start dinner.",
-            "exampleJa": "夕食の準備を始めなきゃ。",
-            "speechText": "I need to start dinner."
-          },
+            "example": "The movie starts at seven.",
+            "exampleJa": "映画は7時に始まる。"
+          }
+        ]
+      },
+      {
+        "label": "start + 名詞（〜を始める）",
+        "formName": "start + 名詞（〜を始める）",
+        "example": "Let's start the movie.",
+        "exampleJa": "映画を見始めよう。",
+        "speechText": "Let's start the movie.",
+        "examples": [
           {
             "example": "Let's start the movie.",
-            "exampleJa": "映画を見始めよう。",
-            "speechText": "Let's start the movie."
+            "exampleJa": "映画を見始めよう。"
+          },
+          {
+            "example": "I started a new book yesterday.",
+            "exampleJa": "昨日、新しい本を読み始めた。"
+          }
+        ]
+      },
+      {
+        "label": "start + 動詞ing（〜し始める）",
+        "formName": "start + 動詞ing（〜し始める）",
+        "example": "I started studying English.",
+        "exampleJa": "英語の勉強を始めた。",
+        "speechText": "I started studying English.",
+        "examples": [
+          {
+            "example": "I started studying English.",
+            "exampleJa": "英語の勉強を始めた。"
+          }
+        ]
+      },
+      {
+        "label": "start to + 動詞（〜し始める）",
+        "formName": "start to + 動詞（〜し始める）",
+        "example": "I'm starting to feel tired.",
+        "exampleJa": "疲れてきた。",
+        "speechText": "I'm starting to feel tired.",
+        "examples": [
+          {
+            "example": "I'm starting to feel tired.",
+            "exampleJa": "疲れてきた。"
           }
         ]
       }
     ],
-    "example": "I need to start dinner.",
-    "exampleJa": "夕食の準備を始めなきゃ。",
+    "example": "The movie starts at seven.",
+    "exampleJa": "映画は7時に始まる。",
     "newDailyExpressions": true,
     "relatedIds": [
-      "exp_daily_20261208_032"
-    ]
-  },
-  {
-    "id": "exp_daily_20261208_032",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
+      "exp_daily_20261208_033",
+      "exp_daily_20261208_036"
     ],
-    "category": "文の型",
-    "english": "start + 動詞ing / to + 動詞",
-    "japanese": "〜し始める",
-    "senses": [
-      {
-        "pos": "表現",
-        "meaning": "〜し始める",
-        "category": "文の型"
-      }
+    "patternWord": true,
+    "inflections": [
+      "started",
+      "started",
+      "starting"
     ],
-    "forms": [
-      {
-        "label": "start + 動詞ing",
-        "formName": "start + 動詞ing",
-        "example": "I started studying English.",
-        "exampleJa": "英語の勉強を始めた。",
-        "speechText": "I started studying English.",
-        "reviewKey": "ing",
-        "reviewPattern": "start + 動詞ing",
-        "reviewMeaning": "〜し始める"
-      },
-      {
-        "label": "start to + 動詞",
-        "formName": "start to + 動詞",
-        "example": "I'm starting to feel tired.",
-        "exampleJa": "疲れてきた。",
-        "speechText": "I'm starting to feel tired.",
-        "reviewKey": "to",
-        "reviewPattern": "start to + 動詞",
-        "reviewMeaning": "〜し始める"
-      }
-    ],
-    "example": "I started studying English.",
-    "exampleJa": "英語の勉強を始めた。",
-    "newDailyExpressions": true,
-    "beginnerTip": "基本的に意味は同じ。行動・活動には動詞ing、気持ちや状態の変化にはto + 動詞が好まれる傾向がある。",
-    "splitReview": true,
-    "relatedIds": [
-      "exp_daily_20261208_031"
-    ]
+    "beginnerTip": "start + 動詞ingとstart to + 動詞は基本的に意味は同じ。行動・活動には動詞ing、気持ちや状態の変化にはto + 動詞が好まれる傾向がある。"
   },
   {
     "id": "exp_daily_20261208_033",
-    "type": "expression",
+    "type": "word",
     "partOfSpeech": [
-      "表現"
+      "動詞"
     ],
-    "category": "文の型",
-    "english": "finish + 名詞",
-    "japanese": "〜を終える",
+    "category": "日常動作",
+    "english": "finish",
+    "japanese": "終える／終わる",
     "senses": [
       {
-        "pos": "表現",
-        "meaning": "〜を終える",
-        "category": "文の型"
+        "pos": "動詞",
+        "meaning": "終える／終わる",
+        "category": "日常動作"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "finish + 名詞",
+        "label": "finish（終わる）",
+        "formName": "finish（終わる）",
+        "example": "The movie finishes at nine.",
+        "exampleJa": "映画は9時に終わる。",
+        "speechText": "The movie finishes at nine.",
+        "examples": [
+          {
+            "example": "The movie finishes at nine.",
+            "exampleJa": "映画は9時に終わる。"
+          }
+        ]
+      },
+      {
+        "label": "finish + 名詞（〜を終える）",
+        "formName": "finish + 名詞（〜を終える）",
         "example": "I just finished dinner.",
         "exampleJa": "さっき夕食を食べ終わった。",
         "speechText": "I just finished dinner.",
         "examples": [
           {
             "example": "I just finished dinner.",
-            "exampleJa": "さっき夕食を食べ終わった。",
-            "speechText": "I just finished dinner."
+            "exampleJa": "さっき夕食を食べ終わった。"
           },
           {
             "example": "I'll finish this book tomorrow.",
-            "exampleJa": "明日この本を読み終えるよ。",
-            "speechText": "I'll finish this book tomorrow."
+            "exampleJa": "明日この本を読み終えるよ。"
+          }
+        ]
+      },
+      {
+        "label": "finish + 動詞ing（〜し終える）",
+        "formName": "finish + 動詞ing（〜し終える）",
+        "example": "I finished cleaning my room.",
+        "exampleJa": "部屋の掃除が終わった。",
+        "speechText": "I finished cleaning my room.",
+        "examples": [
+          {
+            "example": "I finished cleaning my room.",
+            "exampleJa": "部屋の掃除が終わった。"
+          },
+          {
+            "example": "I'm finishing up eating.",
+            "exampleJa": "もうすぐ食べ終わるよ。"
           }
         ]
       }
     ],
-    "example": "I just finished dinner.",
-    "exampleJa": "さっき夕食を食べ終わった。",
+    "example": "The movie finishes at nine.",
+    "exampleJa": "映画は9時に終わる。",
     "newDailyExpressions": true,
     "relatedIds": [
-      "exp_daily_20261208_034"
-    ]
-  },
-  {
-    "id": "exp_daily_20261208_034",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
+      "exp_daily_20261208_031",
+      "exp_daily_20261208_036"
     ],
-    "category": "文の型",
-    "english": "finish + 動詞ing",
-    "japanese": "〜し終える",
-    "senses": [
-      {
-        "pos": "表現",
-        "meaning": "〜し終える",
-        "category": "文の型"
-      }
+    "patternWord": true,
+    "inflections": [
+      "finished",
+      "finished",
+      "finishing"
     ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "finish + 動詞ing",
-        "example": "I finished cleaning my room.",
-        "exampleJa": "部屋の掃除が終わった。",
-        "speechText": "I finished cleaning my room."
-      }
-    ],
-    "example": "I finished cleaning my room.",
-    "exampleJa": "部屋の掃除が終わった。",
-    "newDailyExpressions": true,
-    "relatedIds": [
-      "exp_daily_20261208_033"
-    ]
+    "beginnerTip": "startとは異なり、finishの直後に動詞を置く場合は動詞ingを使う。to + 動詞は使わない。"
   },
   {
     "id": "exp_daily_20261208_035",
-    "type": "expression",
+    "type": "word",
     "partOfSpeech": [
-      "表現"
+      "動詞"
     ],
-    "category": "文の型",
-    "english": "keep + 動詞ing",
-    "japanese": "〜し続ける／何度も〜する",
+    "category": "日常動作",
+    "english": "keep",
+    "japanese": "保つ／取っておく／続ける",
     "senses": [
       {
-        "pos": "表現",
-        "meaning": "〜し続ける／何度も〜する",
-        "category": "文の型"
+        "pos": "動詞",
+        "meaning": "保つ／取っておく／続ける",
+        "category": "日常動作"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "keep + 動詞ing",
+        "label": "keep + 名詞（〜を取っておく）",
+        "formName": "keep + 名詞（〜を取っておく）",
+        "example": "I'll keep this.",
+        "exampleJa": "これは取っておくよ。",
+        "speechText": "I'll keep this.",
+        "examples": [
+          {
+            "example": "I'll keep this.",
+            "exampleJa": "これは取っておくよ。"
+          },
+          {
+            "example": "Can I keep this?",
+            "exampleJa": "これ、もらってもいい？"
+          }
+        ]
+      },
+      {
+        "label": "keep + 動詞ing（〜し続ける／何度も〜する）",
+        "formName": "keep + 動詞ing（〜し続ける／何度も〜する）",
         "example": "I'll keep practicing.",
         "exampleJa": "練習を続けるよ。",
         "speechText": "I'll keep practicing.",
         "examples": [
           {
             "example": "I'll keep practicing.",
-            "exampleJa": "練習を続けるよ。",
-            "speechText": "I'll keep practicing."
+            "exampleJa": "練習を続けるよ。"
           },
           {
             "example": "I keep forgetting.",
-            "exampleJa": "何度も忘れちゃう。",
-            "speechText": "I keep forgetting."
+            "exampleJa": "何度も忘れちゃう。"
+          }
+        ]
+      },
+      {
+        "label": "keep + 形容詞（〜な状態を保つ）",
+        "formName": "keep + 形容詞（〜な状態を保つ）",
+        "example": "Keep warm.",
+        "exampleJa": "暖かくしてね。",
+        "speechText": "Keep warm.",
+        "examples": [
+          {
+            "example": "Keep warm.",
+            "exampleJa": "暖かくしてね。"
+          }
+        ]
+      },
+      {
+        "label": "keep + 名詞 + 形容詞（〜を…な状態に保つ）",
+        "formName": "keep + 名詞 + 形容詞（〜を…な状態に保つ）",
+        "example": "I keep my room clean.",
+        "exampleJa": "部屋をきれいに保っている。",
+        "speechText": "I keep my room clean.",
+        "examples": [
+          {
+            "example": "I keep my room clean.",
+            "exampleJa": "部屋をきれいに保っている。"
           }
         ]
       }
     ],
-    "example": "I'll keep practicing.",
-    "exampleJa": "練習を続けるよ。",
+    "example": "I'll keep this.",
+    "exampleJa": "これは取っておくよ。",
     "newDailyExpressions": true,
-    "beginnerTip": "同じ行動を続ける場合だけでなく、繰り返し起こる行動にも使う。"
+    "patternWord": true,
+    "inflections": [
+      "kept",
+      "kept",
+      "keeping"
+    ],
+    "beginnerTip": "keepの基本イメージは、ある状態や行動を維持すること。\n\nkeep + 動詞ingは、同じ行動を続ける場合だけでなく、繰り返し起こる行動にも使う。",
+    "relatedIds": [
+      "exp_daily_20261208_036"
+    ]
   },
   {
     "id": "exp_daily_20261208_036",
-    "type": "expression",
+    "type": "word",
     "partOfSpeech": [
-      "表現"
+      "動詞"
     ],
-    "category": "文の型",
-    "english": "stop + 動詞ing / to + 動詞",
-    "japanese": "下記参照",
+    "category": "日常動作",
+    "english": "stop",
+    "japanese": "止める／止まる／やめる",
     "senses": [
       {
-        "pos": "表現",
-        "meaning": "下記参照",
-        "category": "文の型"
+        "pos": "動詞",
+        "meaning": "止める／止まる／やめる",
+        "category": "日常動作"
       }
     ],
     "forms": [
       {
+        "label": "stop（止まる・やむ）",
+        "formName": "stop（止まる・やむ）",
+        "example": "The rain finally stopped.",
+        "exampleJa": "やっと雨がやんだ。",
+        "speechText": "The rain finally stopped.",
+        "examples": [
+          {
+            "example": "The rain finally stopped.",
+            "exampleJa": "やっと雨がやんだ。"
+          }
+        ]
+      },
+      {
+        "label": "stop + 名詞（〜を止める）",
+        "formName": "stop + 名詞（〜を止める）",
+        "example": "I'll stop the video.",
+        "exampleJa": "動画を止めるね。",
+        "speechText": "I'll stop the video.",
+        "examples": [
+          {
+            "example": "I'll stop the video.",
+            "exampleJa": "動画を止めるね。"
+          }
+        ]
+      },
+      {
         "label": "stop + 動詞ing（〜するのをやめる）",
-        "formName": "stop + 動詞ing",
+        "formName": "stop + 動詞ing（〜するのをやめる）",
         "example": "I stopped watching videos.",
         "exampleJa": "動画を見るのをやめた。",
         "speechText": "I stopped watching videos.",
-        "reviewKey": "ing",
-        "reviewPattern": "stop + 動詞ing",
-        "reviewMeaning": "〜するのをやめる"
+        "examples": [
+          {
+            "example": "I stopped watching videos.",
+            "exampleJa": "動画を見るのをやめた。"
+          }
+        ]
       },
       {
         "label": "stop to + 動詞（〜するために立ち止まる・中断する）",
-        "formName": "stop to + 動詞",
+        "formName": "stop to + 動詞（〜するために立ち止まる・中断する）",
         "example": "I stopped to take a picture.",
         "exampleJa": "写真を撮るために立ち止まった。",
         "speechText": "I stopped to take a picture.",
-        "reviewKey": "to",
-        "reviewPattern": "stop to + 動詞",
-        "reviewMeaning": "〜するために立ち止まる・中断する"
+        "examples": [
+          {
+            "example": "I stopped to take a picture.",
+            "exampleJa": "写真を撮るために立ち止まった。"
+          }
+        ]
       }
     ],
-    "example": "I stopped watching videos.",
-    "exampleJa": "動画を見るのをやめた。",
+    "example": "The rain finally stopped.",
+    "exampleJa": "やっと雨がやんだ。",
     "newDailyExpressions": true,
+    "patternWord": true,
+    "inflections": [
+      "stopped",
+      "stopped",
+      "stopping"
+    ],
     "beginnerTip": "“to”のあるなしで意味が変わるので要注意。",
-    "splitReview": true
+    "relatedIds": [
+      "exp_daily_20261208_031",
+      "exp_daily_20261208_033",
+      "exp_daily_20261208_035"
+    ]
   },
   {
     "id": "exp_daily_20261208_037",
-    "type": "expression",
+    "type": "word",
     "partOfSpeech": [
-      "表現"
+      "動詞"
     ],
-    "category": "文の型",
-    "english": "enjoy + 動詞ing",
-    "japanese": "〜することを楽しむ／〜するのが楽しい",
+    "category": "日常動作",
+    "english": "enjoy",
+    "japanese": "楽しむ／〜を楽しむ",
     "senses": [
       {
-        "pos": "表現",
-        "meaning": "〜することを楽しむ／〜するのが楽しい",
-        "category": "文の型"
+        "pos": "動詞",
+        "meaning": "楽しむ／〜を楽しむ",
+        "category": "日常動作"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "enjoy + 動詞ing",
+        "label": "enjoy + 名詞（〜を楽しむ）",
+        "formName": "enjoy + 名詞（〜を楽しむ）",
+        "example": "I really enjoyed the trip.",
+        "exampleJa": "旅行を本当に楽しんだよ。",
+        "speechText": "I really enjoyed the trip.",
+        "examples": [
+          {
+            "example": "I really enjoyed the trip.",
+            "exampleJa": "旅行を本当に楽しんだよ。"
+          },
+          {
+            "example": "Enjoy your meal!",
+            "exampleJa": "食事を楽しんでね！"
+          }
+        ]
+      },
+      {
+        "label": "enjoy + 動詞ing（〜するのが楽しい）",
+        "formName": "enjoy + 動詞ing（〜するのが楽しい）",
         "example": "I enjoy cooking.",
         "exampleJa": "料理するのが楽しい。",
         "speechText": "I enjoy cooking.",
         "examples": [
           {
             "example": "I enjoy cooking.",
-            "exampleJa": "料理するのが楽しい。",
-            "speechText": "I enjoy cooking."
+            "exampleJa": "料理するのが楽しい。"
           },
           {
             "example": "I really enjoy traveling.",
-            "exampleJa": "旅行するのが本当に楽しい。",
-            "speechText": "I really enjoy traveling."
+            "exampleJa": "旅行するのが本当に楽しい。"
           }
         ]
       }
     ],
-    "example": "I enjoy cooking.",
-    "exampleJa": "料理するのが楽しい。",
-    "newDailyExpressions": true
+    "example": "I really enjoyed the trip.",
+    "exampleJa": "旅行を本当に楽しんだよ。",
+    "newDailyExpressions": true,
+    "patternWord": true,
+    "inflections": [
+      "enjoyed",
+      "enjoyed",
+      "enjoying"
+    ],
+    "relatedIds": []
   },
   {
     "id": "exp_daily_20261208_038",
