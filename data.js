@@ -87,6 +87,10 @@ const rawDatabase = [
     ],
     "relatedIds": [
       "exp_daily_20261208_013"
+    ],
+    "themes": [
+      "行動",
+      "思考・判断"
     ]
   },
   {
@@ -130,7 +134,10 @@ const rawDatabase = [
     ],
     "example": "I just got home.",
     "exampleJa": "たった今、家に着いたよ。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "時間・頻度"
+    ]
   },
   {
     "id": "exp_daily_20261208_004",
@@ -193,6 +200,9 @@ const rawDatabase = [
     "newDailyExpressions": true,
     "relatedIds": [
       "exp_daily_20261208_005"
+    ],
+    "themes": [
+      "気持ち・感情"
     ]
   },
   {
@@ -307,6 +317,9 @@ const rawDatabase = [
     ],
     "relatedIds": [
       "exp_daily_20261208_004"
+    ],
+    "themes": [
+      "気持ち・感情"
     ]
   },
   {
@@ -385,6 +398,9 @@ const rawDatabase = [
     ],
     "relatedIds": [
       "exp_daily_20261208_009"
+    ],
+    "themes": [
+      "行動"
     ]
   },
   {
@@ -428,6 +444,9 @@ const rawDatabase = [
     "beginnerTip": "have toと比べて、今の状況で必要だと感じている印象が強くなることもある。\n\ngottaはhave got toのくだけた話し言葉で、正式な文章では避ける。",
     "relatedIds": [
       "exp_daily_20261209_078"
+    ],
+    "themes": [
+      "行動"
     ]
   },
   {
@@ -505,6 +524,9 @@ const rawDatabase = [
         "否定",
         "〜できない"
       ]
+    ],
+    "themes": [
+      "行動"
     ]
   },
   {
@@ -568,7 +590,11 @@ const rawDatabase = [
     "example": "What should I eat?",
     "exampleJa": "何を食べようかな？",
     "newDailyExpressions": true,
-    "splitReview": true
+    "splitReview": true,
+    "themes": [
+      "思考・判断",
+      "依頼・提案"
+    ]
   },
   {
     "id": "exp_daily_20261208_013",
@@ -646,6 +672,9 @@ const rawDatabase = [
     ],
     "relatedIds": [
       "exp_daily_20261208_001"
+    ],
+    "themes": [
+      "思考・判断"
     ]
   },
   {
@@ -730,7 +759,10 @@ const rawDatabase = [
     "exampleJa": "彼女は家にいるのかなぁ。",
     "newDailyExpressions": true,
     "splitReview": true,
-    "beginnerTip": "wonderを過去形にすると、疑問に思った時点が過去になる。ifの後ろだけを過去形にすると、過去の出来事について今疑問に思っていることを表す。"
+    "beginnerTip": "wonderを過去形にすると、疑問に思った時点が過去になる。ifの後ろだけを過去形にすると、過去の出来事について今疑問に思っていることを表す。",
+    "themes": [
+      "思考・判断"
+    ]
   },
   {
     "id": "exp_daily_20261208_017",
@@ -807,7 +839,10 @@ const rawDatabase = [
         "〜するのはやめよう"
       ]
     ],
-    "plainFormHeadings": true
+    "plainFormHeadings": true,
+    "themes": [
+      "依頼・提案"
+    ]
   },
   {
     "id": "exp_daily_20261208_018",
@@ -851,7 +886,11 @@ const rawDatabase = [
     "example": "Time to get up!",
     "exampleJa": "さあ、起きるか！",
     "newDailyExpressions": true,
-    "beginnerTip": "It's time to ... の It's を省略した形。独り言や相手に行動を促すときに使える。"
+    "beginnerTip": "It's time to ... の It's を省略した形。独り言や相手に行動を促すときに使える。",
+    "themes": [
+      "行動",
+      "時間・頻度"
+    ]
   },
   {
     "id": "exp_daily_20261208_019",
@@ -937,7 +976,10 @@ const rawDatabase = [
         "〜ではない"
       ]
     ],
-    "splitReview": true
+    "splitReview": true,
+    "themes": [
+      "体調・状態"
+    ]
   },
   {
     "id": "exp_daily_20261208_028",
@@ -1042,6 +1084,9 @@ const rawDatabase = [
     "relatedIds": [
       "exp_daily_20261208_019",
       "exp_daily_20261208_039"
+    ],
+    "themes": [
+      "体調・状態"
     ]
   },
   {
@@ -1134,6 +1179,9 @@ const rawDatabase = [
     "splitReview": true,
     "relatedIds": [
       "exp_daily_20261208_022"
+    ],
+    "themes": [
+      "時間・頻度"
     ]
   },
   {
@@ -1185,6 +1233,9 @@ const rawDatabase = [
     "tipEmphasis": [
       "状態",
       "行動"
+    ],
+    "themes": [
+      "時間・頻度"
     ]
   },
   {
@@ -1275,6 +1326,9 @@ const rawDatabase = [
     "relatedIds": [
       "exp_daily_20261208_040",
       "exp_daily_20261208_044"
+    ],
+    "themes": [
+      "数量・程度"
     ]
   },
   {
@@ -1348,6 +1402,9 @@ const rawDatabase = [
         "否定",
         "〜にはならない／〜ではないだろう"
       ]
+    ],
+    "themes": [
+      "体調・状態"
     ]
   },
   {
@@ -1437,7 +1494,10 @@ const rawDatabase = [
       "started",
       "starting"
     ],
-    "beginnerTip": "start + 動詞ingとstart to + 動詞は基本的に意味は同じ。行動・活動には動詞ing、気持ちや状態の変化にはto + 動詞が好まれる傾向がある。"
+    "beginnerTip": "start + 動詞ingとstart to + 動詞は基本的に意味は同じ。行動・活動には動詞ing、気持ちや状態の変化にはto + 動詞が好まれる傾向がある。",
+    "themes": [
+      "行動"
+    ]
   },
   {
     "id": "exp_daily_20261208_033",
@@ -1517,7 +1577,10 @@ const rawDatabase = [
       "finished",
       "finishing"
     ],
-    "beginnerTip": "startとは異なり、finishの直後に動詞を置く場合は動詞ingを使う。to + 動詞は使わない。"
+    "beginnerTip": "startとは異なり、finishの直後に動詞を置く場合は動詞ingを使う。to + 動詞は使わない。",
+    "themes": [
+      "行動"
+    ]
   },
   {
     "id": "exp_daily_20261208_035",
@@ -1609,6 +1672,9 @@ const rawDatabase = [
     "beginnerTip": "keepの基本イメージは、ある状態や行動を維持すること。\n\nkeep + 動詞ingは、同じ行動を続ける場合だけでなく、繰り返し起こる行動にも使う。",
     "relatedIds": [
       "exp_daily_20261208_036"
+    ],
+    "themes": [
+      "行動"
     ]
   },
   {
@@ -1690,11 +1756,13 @@ const rawDatabase = [
       "stopped",
       "stopping"
     ],
-    "beginnerTip": "“to”のあるなしで意味が変わるので要注意。",
     "relatedIds": [
       "exp_daily_20261208_031",
       "exp_daily_20261208_033",
       "exp_daily_20261208_035"
+    ],
+    "themes": [
+      "行動"
     ]
   },
   {
@@ -1758,105 +1826,239 @@ const rawDatabase = [
       "enjoyed",
       "enjoying"
     ],
-    "relatedIds": []
+    "relatedIds": [],
+    "themes": [
+      "気持ち・感情"
+    ]
   },
   {
     "id": "exp_daily_20261208_038",
-    "type": "expression",
+    "type": "word",
     "partOfSpeech": [
-      "表現"
+      "動詞",
+      "名詞"
     ],
     "category": "文の型",
-    "english": "try + 動詞ing / to + 動詞",
-    "japanese": "下記参照",
+    "english": "try",
+    "japanese": "試す／試みる／試み",
     "senses": [
       {
-        "pos": "表現",
-        "meaning": "下記参照",
-        "category": "文の型"
+        "pos": "動詞",
+        "meaning": "試す／試みる",
+        "category": "行動"
+      },
+      {
+        "pos": "名詞",
+        "meaning": "試み",
+        "category": "行動"
       }
     ],
     "forms": [
       {
+        "label": "try（やってみる）",
+        "formName": "try（やってみる）",
+        "example": "I'll try.",
+        "exampleJa": "やってみるよ。",
+        "speechText": "I'll try.",
+        "examples": [
+          {
+            "example": "I'll try.",
+            "exampleJa": "やってみるよ。"
+          }
+        ],
+        "pos": "動詞",
+        "reviewKey": "basic",
+        "reviewPattern": "try",
+        "reviewMeaning": "やってみる"
+      },
+      {
+        "label": "try + 名詞（〜を試す）",
+        "formName": "try + 名詞（〜を試す）",
+        "example": "I wanna try this.",
+        "exampleJa": "これを試してみたい。",
+        "speechText": "I wanna try this.",
+        "examples": [
+          {
+            "example": "I wanna try this.",
+            "exampleJa": "これを試してみたい。"
+          },
+          {
+            "example": "Can I try this?",
+            "exampleJa": "これを試してみてもいい？"
+          }
+        ],
+        "pos": "動詞",
+        "reviewKey": "noun_object",
+        "reviewPattern": "try + 名詞",
+        "reviewMeaning": "〜を試す"
+      },
+      {
         "label": "try to + 動詞（〜しようとする）",
-        "formName": "try to + 動詞",
+        "formName": "try to + 動詞（〜しようとする）",
         "example": "I'll try to wake up early.",
         "exampleJa": "早起きできるように頑張るよ。",
         "speechText": "I'll try to wake up early.",
+        "examples": [
+          {
+            "example": "I'll try to wake up early.",
+            "exampleJa": "早起きできるように頑張るよ。"
+          },
+          {
+            "example": "I'm trying to sleep.",
+            "exampleJa": "寝ようとしているところだよ。"
+          }
+        ],
+        "pos": "動詞",
         "reviewKey": "to",
         "reviewPattern": "try to + 動詞",
         "reviewMeaning": "〜しようとする"
       },
       {
         "label": "try + 動詞ing（試しに〜してみる）",
-        "formName": "try + 動詞ing",
+        "formName": "try + 動詞ing（試しに〜してみる）",
         "example": "I'll try going to bed earlier.",
         "exampleJa": "試しにもっと早く寝てみるよ。",
         "speechText": "I'll try going to bed earlier.",
+        "examples": [
+          {
+            "example": "I'll try going to bed earlier.",
+            "exampleJa": "試しにもっと早く寝てみるよ。"
+          }
+        ],
+        "pos": "動詞",
         "reviewKey": "ing",
         "reviewPattern": "try + 動詞ing",
         "reviewMeaning": "試しに〜してみる"
+      },
+      {
+        "label": "try（試み）",
+        "formName": "try（試み）",
+        "example": "I'll give it a try.",
+        "exampleJa": "試しにやってみるよ。",
+        "speechText": "I'll give it a try.",
+        "examples": [
+          {
+            "example": "I'll give it a try.",
+            "exampleJa": "試しにやってみるよ。"
+          }
+        ],
+        "pos": "名詞",
+        "reviewKey": "noun",
+        "reviewPattern": "give it a try",
+        "reviewMeaning": "試しにやってみる"
       }
     ],
-    "example": "I'll try to wake up early.",
-    "exampleJa": "早起きできるように頑張るよ。",
+    "example": "I'll try.",
+    "exampleJa": "やってみるよ。",
     "newDailyExpressions": true,
-    "beginnerTip": "“to”のあるなしで意味が変わるので要注意。",
-    "splitReview": true
+    "beginnerTip": "",
+    "patternWord": true,
+    "inflections": [
+      "tried",
+      "tried",
+      "trying"
+    ],
+    "relatedIds": [],
+    "splitReview": true,
+    "themes": [
+      "行動"
+    ]
   },
   {
     "id": "exp_daily_20261208_039",
-    "type": "expression",
+    "type": "word",
     "partOfSpeech": [
-      "表現"
+      "動詞"
     ],
     "category": "文の型",
-    "english": "get + 形容詞",
-    "japanese": "〜な状態になる／〜くなる",
+    "english": "get",
+    "japanese": "手に入れる／受け取る／〜になる／着く",
     "senses": [
       {
-        "pos": "表現",
-        "meaning": "〜な状態になる／〜くなる",
-        "category": "文の型"
+        "pos": "動詞",
+        "meaning": "手に入れる／受け取る／〜になる／着く",
+        "category": "行動"
       }
     ],
     "forms": [
       {
-        "label": "現在形",
-        "formName": "現在形",
+        "label": "get + 名詞（〜を手に入れる・受け取る）",
+        "formName": "get + 名詞（〜を手に入れる・受け取る）",
+        "example": "I got a new phone.",
+        "exampleJa": "新しいスマホを手に入れた。",
+        "speechText": "I got a new phone.",
+        "examples": [
+          {
+            "example": "I got a new phone.",
+            "exampleJa": "新しいスマホを手に入れた。"
+          },
+          {
+            "example": "I got your message.",
+            "exampleJa": "メッセージを受け取ったよ。"
+          }
+        ]
+      },
+      {
+        "label": "get + 形容詞（〜な状態になる・〜くなる）",
+        "formName": "get + 形容詞（〜な状態になる・〜くなる）",
         "example": "I get sleepy after lunch.",
         "exampleJa": "昼食後は眠くなる。",
         "speechText": "I get sleepy after lunch.",
         "examples": [
           {
             "example": "I get sleepy after lunch.",
-            "exampleJa": "昼食後は眠くなる。",
-            "speechText": "I get sleepy after lunch."
+            "exampleJa": "昼食後は眠くなる。"
           },
           {
             "example": "I'm getting sleepy.",
-            "exampleJa": "眠くなってきた。",
-            "speechText": "I'm getting sleepy."
+            "exampleJa": "眠くなってきた。"
+          },
+          {
+            "example": "I got sleepy.",
+            "exampleJa": "眠くなった。"
           }
-        ],
-        "group": "現在形"
+        ]
       },
       {
-        "label": "過去形",
-        "formName": "過去形",
-        "example": "I got sleepy.",
-        "exampleJa": "眠くなった。",
-        "speechText": "I got sleepy.",
-        "group": "過去形"
+        "label": "get to + 場所 / 場所を表す副詞（〜に着く）",
+        "formName": "get to + 場所 / 場所を表す副詞（〜に着く）",
+        "example": "I got to the station.",
+        "exampleJa": "駅に着いた。",
+        "speechText": "I got to the station.",
+        "examples": [
+          {
+            "example": "I got to the station.",
+            "exampleJa": "駅に着いた。"
+          },
+          {
+            "example": "I just got home.",
+            "exampleJa": "たった今、家に着いたよ。"
+          },
+          {
+            "example": "I'll get there soon.",
+            "exampleJa": "もうすぐそっちに着くよ。"
+          }
+        ]
       }
     ],
-    "example": "I get sleepy after lunch.",
-    "exampleJa": "昼食後は眠くなる。",
+    "example": "I got a new phone.",
+    "exampleJa": "新しいスマホを手に入れた。",
     "newDailyExpressions": true,
-    "beginnerTip": "ある状態から別の状態への変化を表す。gettingにすると、今まさに状態が変化していることを表す。（似た表現のbe + 形容詞は、その時点の状態を表す。）",
+    "beginnerTip": "get + 形容詞は、ある状態から別の状態への変化を表す。gettingにすると、今まさに状態が変化していることを表す。\n\nbe + 形容詞は、その時点の状態を表す。\n\nhome・here・thereの前にはtoを付けない。",
     "relatedIds": [
       "exp_daily_20261208_019",
       "exp_daily_20261208_028"
+    ],
+    "patternWord": true,
+    "inflections": [
+      "got",
+      "gotten / got",
+      "getting"
+    ],
+    "themes": [
+      "行動",
+      "体調・状態",
+      "場所・移動"
     ]
   },
   {
@@ -1973,6 +2175,9 @@ const rawDatabase = [
     "relatedIds": [
       "exp_daily_20261208_023",
       "exp_daily_20261208_044"
+    ],
+    "themes": [
+      "数量・程度"
     ]
   },
   {
@@ -2067,6 +2272,9 @@ const rawDatabase = [
     "relatedIds": [
       "exp_daily_20261208_044",
       "exp_daily_20261208_048"
+    ],
+    "themes": [
+      "数量・程度"
     ]
   },
   {
@@ -2597,6 +2805,9 @@ const rawDatabase = [
       "exp_daily_20261208_040",
       "exp_daily_20261208_042",
       "exp_daily_20261208_048"
+    ],
+    "themes": [
+      "数量・程度"
     ]
   },
   {
@@ -2641,7 +2852,11 @@ const rawDatabase = [
     "example": "I'll take the 30-minute one.",
     "exampleJa": "30分のやつにするよ。",
     "newDailyExpressions": true,
-    "beginnerTip": "数字と単位をハイフンでつなぎ、名詞を説明する場合は、数字が2以上でも単位にsを付けない。\noneは、すでに話題に出ているものの代わりに使う。"
+    "beginnerTip": "数字と単位をハイフンでつなぎ、名詞を説明する場合は、数字が2以上でも単位にsを付けない。\noneは、すでに話題に出ているものの代わりに使う。",
+    "themes": [
+      "時間・頻度",
+      "数量・程度"
+    ]
   },
   {
     "id": "exp_daily_20261208_048",
@@ -2724,67 +2939,144 @@ const rawDatabase = [
     "relatedIds": [
       "exp_daily_20261208_044",
       "exp_daily_20261208_042"
+    ],
+    "themes": [
+      "場所・移動"
     ]
   },
   {
     "id": "exp_daily_20261208_050",
     "type": "word",
     "partOfSpeech": [
-      "動詞句"
+      "句動詞"
     ],
     "category": "日常動作",
     "english": "wake up",
-    "japanese": "目が覚める",
+    "japanese": "目が覚める／起こす",
     "senses": [
       {
-        "pos": "動詞句",
-        "meaning": "目が覚める",
-        "category": "日常動作"
+        "pos": "句動詞",
+        "meaning": "目が覚める／起こす",
+        "category": "行動"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "wake up",
-        "example": "I woke up at seven.",
-        "exampleJa": "7時に目が覚めた。",
-        "speechText": "I woke up at seven."
+        "label": "wake up（目が覚める）",
+        "formName": "wake up（目が覚める）",
+        "example": "I usually wake up at seven.",
+        "exampleJa": "普段は7時に目が覚める。",
+        "speechText": "I usually wake up at seven.",
+        "examples": [
+          {
+            "example": "I usually wake up at seven.",
+            "exampleJa": "普段は7時に目が覚める。"
+          },
+          {
+            "example": "I woke up at seven.",
+            "exampleJa": "7時に目が覚めた。"
+          },
+          {
+            "example": "I just woke up.",
+            "exampleJa": "たった今、目が覚めた。"
+          }
+        ]
+      },
+      {
+        "label": "wake + 人 + up（〜を起こす）",
+        "formName": "wake + 人 + up（〜を起こす）",
+        "example": "I'll wake you up at seven.",
+        "exampleJa": "7時に起こしてあげるね。",
+        "speechText": "I'll wake you up at seven.",
+        "examples": [
+          {
+            "example": "I'll wake you up at seven.",
+            "exampleJa": "7時に起こしてあげるね。"
+          },
+          {
+            "example": "Can you wake me up at seven?",
+            "exampleJa": "7時に起こしてくれる？"
+          }
+        ]
       }
     ],
-    "changeType": "変化なし",
-    "example": "I woke up at seven.",
-    "exampleJa": "7時に目が覚めた。",
-    "newDailyExpressions": true
+    "example": "I usually wake up at seven.",
+    "exampleJa": "普段は7時に目が覚める。",
+    "newDailyExpressions": true,
+    "patternWord": true,
+    "inflections": [
+      "woke up",
+      "woken up",
+      "waking up"
+    ],
+    "beginnerTip": "wake upは目が覚めること、get upはベッドや布団から起き上がることを表す。",
+    "relatedIds": [
+      "exp_daily_20261208_051"
+    ],
+    "themes": [
+      "日常生活"
+    ]
   },
   {
     "id": "exp_daily_20261208_051",
     "type": "word",
     "partOfSpeech": [
-      "動詞句"
+      "句動詞"
     ],
     "category": "日常動作",
     "english": "get up",
-    "japanese": "起き上がる",
+    "japanese": "起きる／起き上がる",
     "senses": [
       {
-        "pos": "動詞句",
-        "meaning": "起き上がる",
-        "category": "日常動作"
+        "pos": "句動詞",
+        "meaning": "起きる／起き上がる",
+        "category": "行動"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "get up",
-        "example": "I got up at seven thirty.",
-        "exampleJa": "7時半に起きた。",
-        "speechText": "I got up at seven thirty."
+        "formName": "例文",
+        "example": "I usually get up at six.",
+        "exampleJa": "普段は6時に起きる。",
+        "speechText": "I usually get up at six.",
+        "examples": [
+          {
+            "example": "I usually get up at six.",
+            "exampleJa": "普段は6時に起きる。"
+          },
+          {
+            "example": "I got up at seven thirty.",
+            "exampleJa": "7時半に起きた。"
+          },
+          {
+            "example": "I haven't gotten up yet.",
+            "exampleJa": "まだ起き上がっていない。"
+          },
+          {
+            "example": "What time do you usually get up?",
+            "exampleJa": "普段は何時に起きる？"
+          }
+        ]
       }
     ],
-    "changeType": "変化なし",
-    "example": "I got up at seven thirty.",
-    "exampleJa": "7時半に起きた。",
-    "newDailyExpressions": true
+    "example": "I usually get up at six.",
+    "exampleJa": "普段は6時に起きる。",
+    "newDailyExpressions": true,
+    "patternWord": true,
+    "inflections": [
+      "got up",
+      "gotten up",
+      "getting up"
+    ],
+    "beginnerTip": "get upはベッドや布団から起き上がること、wake upは目が覚めることを表す。",
+    "relatedIds": [
+      "exp_daily_20261208_050",
+      "exp_daily_20261208_039"
+    ],
+    "themes": [
+      "日常生活"
+    ]
   },
   {
     "id": "exp_daily_20261208_052",
@@ -2794,27 +3086,63 @@ const rawDatabase = [
     ],
     "category": "日常動作",
     "english": "go to bed",
-    "japanese": "寝床に入る",
+    "japanese": "寝る／寝床に入る",
     "senses": [
       {
         "pos": "動詞句",
-        "meaning": "寝床に入る",
-        "category": "日常動作"
+        "meaning": "寝る／寝床に入る",
+        "category": "行動"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "go to bed",
-        "example": "I'm going to bed.",
-        "exampleJa": "もう寝るね。",
-        "speechText": "I'm going to bed."
+        "formName": "例文",
+        "example": "I usually go to bed at eleven.",
+        "exampleJa": "普段は11時に寝る。",
+        "speechText": "I usually go to bed at eleven.",
+        "examples": [
+          {
+            "example": "I usually go to bed at eleven.",
+            "exampleJa": "普段は11時に寝る。"
+          },
+          {
+            "example": "I'm going to bed.",
+            "exampleJa": "もう寝るね。"
+          },
+          {
+            "example": "I went to bed early last night.",
+            "exampleJa": "昨夜は早く寝た。"
+          },
+          {
+            "example": "I think I'll go to bed soon.",
+            "exampleJa": "そろそろ寝ようかな。"
+          },
+          {
+            "example": "What time did you go to bed last night?",
+            "exampleJa": "昨夜は何時に寝た？"
+          }
+        ]
       }
     ],
-    "changeType": "変化なし",
-    "example": "I'm going to bed.",
-    "exampleJa": "もう寝るね。",
-    "newDailyExpressions": true
+    "example": "I usually go to bed at eleven.",
+    "exampleJa": "普段は11時に寝る。",
+    "newDailyExpressions": true,
+    "patternWord": true,
+    "inflections": [
+      "went to bed",
+      "gone to bed",
+      "going to bed"
+    ],
+    "beginnerTip": "go to bedは寝るためにベッドや布団に入ること、go to sleepは眠りにつくこと、sleepは眠ることを表す。",
+    "relatedIds": [
+      "exp_daily_20261208_051",
+      "exp_daily_20261208_050",
+      "exp_daily_20261208_053"
+    ],
+    "themes": [
+      "日常生活"
+    ]
   },
   {
     "id": "exp_daily_20261208_053",
@@ -2824,27 +3152,58 @@ const rawDatabase = [
     ],
     "category": "日常動作",
     "english": "fall asleep",
-    "japanese": "眠りにつく",
+    "japanese": "眠りにつく／寝入る",
     "senses": [
       {
         "pos": "動詞句",
-        "meaning": "眠りにつく",
-        "category": "日常動作"
+        "meaning": "眠りにつく／寝入る",
+        "category": "行動"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "fall asleep",
-        "example": "I fell asleep around midnight.",
-        "exampleJa": "夜中の12時ごろに眠った。",
-        "speechText": "I fell asleep around midnight."
+        "formName": "例文",
+        "example": "I usually fall asleep quickly.",
+        "exampleJa": "普段はすぐに眠りにつく。",
+        "speechText": "I usually fall asleep quickly.",
+        "examples": [
+          {
+            "example": "I usually fall asleep quickly.",
+            "exampleJa": "普段はすぐに眠りにつく。"
+          },
+          {
+            "example": "I fell asleep around midnight.",
+            "exampleJa": "夜中の12時ごろに眠った。"
+          },
+          {
+            "example": "I couldn't fall asleep last night.",
+            "exampleJa": "昨夜はなかなか寝つけなかった。"
+          },
+          {
+            "example": "I'm falling asleep.",
+            "exampleJa": "眠りに落ちそう。"
+          }
+        ]
       }
     ],
-    "changeType": "変化なし",
-    "example": "I fell asleep around midnight.",
-    "exampleJa": "夜中の12時ごろに眠った。",
-    "newDailyExpressions": true
+    "example": "I usually fall asleep quickly.",
+    "exampleJa": "普段はすぐに眠りにつく。",
+    "newDailyExpressions": true,
+    "patternWord": true,
+    "inflections": [
+      "fell asleep",
+      "fallen asleep",
+      "falling asleep"
+    ],
+    "beginnerTip": "fall asleepは目が覚めている状態から眠っている状態に変わること、go to bedは寝床に入ること、sleepは眠ることを表す。",
+    "relatedIds": [
+      "exp_daily_20261208_052",
+      "exp_daily_20261208_050"
+    ],
+    "themes": [
+      "日常生活"
+    ]
   },
   {
     "id": "exp_daily_20261208_054",
@@ -2874,7 +3233,11 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "I got out of bed at eight.",
     "exampleJa": "8時にベッドから出た。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "日常生活",
+      "場所・移動"
+    ]
   },
   {
     "id": "exp_daily_20261208_055",
@@ -2904,7 +3267,11 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "I just got home.",
     "exampleJa": "たった今、家に着いた。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "日常生活",
+      "場所・移動"
+    ]
   },
   {
     "id": "exp_daily_20261208_056",
@@ -2934,7 +3301,11 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "I'll be home all day.",
     "exampleJa": "今日は一日中家にいるよ。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "日常生活",
+      "場所・移動"
+    ]
   },
   {
     "id": "exp_daily_20261208_057",
@@ -2964,7 +3335,11 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "I need to go to the bathroom.",
     "exampleJa": "トイレに行きたい。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "日常生活",
+      "場所・移動"
+    ]
   },
   {
     "id": "exp_daily_20261208_058",
@@ -3025,7 +3400,10 @@ const rawDatabase = [
     "changeType": "不規則変化（take → took → taken）",
     "example": "I usually take a bath at night.",
     "exampleJa": "普段は夜にお風呂に入るよ。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "日常生活"
+    ]
   },
   {
     "id": "exp_daily_20261208_060",
@@ -3086,7 +3464,10 @@ const rawDatabase = [
     "changeType": "不規則変化（take → took → taken）",
     "example": "I usually take a break around three.",
     "exampleJa": "普段は3時ごろに休憩するよ。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "日常生活"
+    ]
   },
   {
     "id": "exp_daily_20261208_062",
@@ -3147,7 +3528,10 @@ const rawDatabase = [
     "changeType": "不規則変化（have → had → had）",
     "example": "I usually have breakfast at 8.",
     "exampleJa": "普段は8時に朝ごはんを食べるよ。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "日常生活"
+    ]
   },
   {
     "id": "exp_daily_20261208_065",
@@ -3177,7 +3561,10 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "I'm making dinner.",
     "exampleJa": "夕食を作ってる。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "日常生活"
+    ]
   },
   {
     "id": "exp_daily_20261208_066",
@@ -3207,7 +3594,10 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "I start work at nine.",
     "exampleJa": "9時に仕事を始める。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "日常生活"
+    ]
   },
   {
     "id": "exp_daily_20261208_067",
@@ -3237,20 +3627,23 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "I finished work early.",
     "exampleJa": "早めに仕事が終わった。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "日常生活"
+    ]
   },
   {
     "id": "exp_daily_20261208_068",
     "type": "word",
     "partOfSpeech": [
-      "動詞句"
+      "句動詞"
     ],
     "category": "日常動作",
     "english": "pick it up",
     "japanese": "それを拾う",
     "senses": [
       {
-        "pos": "動詞句",
+        "pos": "句動詞",
         "meaning": "それを拾う",
         "category": "日常動作"
       }
@@ -3267,7 +3660,10 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "Can you pick it up?",
     "exampleJa": "それを拾ってくれる？",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "行動"
+    ]
   },
   {
     "id": "exp_daily_20261208_069",
@@ -3297,7 +3693,10 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "I can't find it.",
     "exampleJa": "それが見つからない。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "行動"
+    ]
   },
   {
     "id": "exp_daily_20261208_070",
@@ -3327,7 +3726,10 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "Let's get started.",
     "exampleJa": "さあ、取りかかろう。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "行動"
+    ]
   },
   {
     "id": "exp_daily_20261208_071",
@@ -3357,7 +3759,10 @@ const rawDatabase = [
     "changeType": "変化なし",
     "example": "I need to get ready.",
     "exampleJa": "準備しなきゃ。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "行動"
+    ]
   },
   {
     "id": "exp_daily_20261208_072",
@@ -3404,6 +3809,9 @@ const rawDatabase = [
     "relatedIds": [
       "exp_daily_20261208_073",
       "exp_daily_20261208_074"
+    ],
+    "themes": [
+      "反応"
     ]
   },
   {
@@ -3438,6 +3846,9 @@ const rawDatabase = [
     "relatedIds": [
       "exp_daily_20261208_072",
       "exp_daily_20261208_074"
+    ],
+    "themes": [
+      "反応"
     ]
   },
   {
@@ -3473,6 +3884,9 @@ const rawDatabase = [
       "exp_daily_20261208_072",
       "exp_daily_20261208_073",
       "exp_daily_20261208_017"
+    ],
+    "themes": [
+      "反応"
     ]
   },
   {
@@ -3503,7 +3917,10 @@ const rawDatabase = [
     "example": "I'm back!",
     "exampleJa": "戻ったよ！／ただいま！",
     "newDailyExpressions": true,
-    "beginnerTip": "帰宅時だけでなく、トイレや休憩などで一時的に離れた場所に戻ったときにも使える。"
+    "beginnerTip": "帰宅時だけでなく、トイレや休憩などで一時的に離れた場所に戻ったときにも使える。",
+    "themes": [
+      "反応"
+    ]
   },
   {
     "id": "exp_daily_20261208_077",
@@ -3532,6 +3949,9 @@ const rawDatabase = [
     ],
     "example": "Oh no! I forgot my keys.",
     "exampleJa": "しまった！鍵を忘れた。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "themes": [
+      "反応"
+    ]
   }
 ];
