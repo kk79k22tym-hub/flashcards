@@ -7,57 +7,87 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I think I'll + 動詞",
-    "japanese": "〜しよっと／〜しようかな／〜しようと思う／〜することにする",
+    "english": "I think I'll (just) + 動詞",
+    "japanese": "下記参照",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜しよっと／〜しようかな／〜しようと思う／〜することにする",
+        "meaning": "下記参照",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "I think I'll + 動詞",
+        "label": "基本形（〜しよっと／〜しようかな／〜しようと思う）",
+        "formName": "基本形（〜しよっと／〜しようかな／〜しようと思う）",
         "example": "I think I'll stay home.",
+        "exampleJa": "家にいようかな。",
+        "speechText": "I think I'll stay home.",
+        "examples": [
+          {
+            "example": "I think I'll stay home.",
+            "exampleJa": "家にいようかな。"
+          },
+          {
+            "example": "I think I'll go to bed early.",
+            "exampleJa": "早めに寝ようかな。"
+          }
+        ],
+        "reviewKey": "basic",
+        "reviewPattern": "I think I'll + 動詞",
+        "reviewMeaning": "〜しよっと／〜しようかな／〜しようと思う"
+      },
+      {
+        "label": "just（〜でもしようかな／〜するだけにしよう）",
+        "formName": "just（〜でもしようかな／〜するだけにしよう）",
+        "example": "I think I'll just stay home.",
         "exampleJa": "家にいることにしようかな。",
-        "speechText": "I think I'll stay home."
+        "speechText": "I think I'll just stay home.",
+        "examples": [
+          {
+            "example": "I think I'll just stay home.",
+            "exampleJa": "家にいることにしようかな。"
+          },
+          {
+            "example": "I think I'll just take a break.",
+            "exampleJa": "ちょっと休憩でもしようかな。"
+          }
+        ],
+        "reviewKey": "just",
+        "reviewPattern": "I think I'll just + 動詞",
+        "reviewMeaning": "〜でもしようかな／〜するだけにしよう"
       }
     ],
     "example": "I think I'll stay home.",
-    "exampleJa": "家にいることにしようかな。",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261208_002",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "I think I'll just + 動詞",
-    "japanese": "ちょっと〜しようかな／〜でもしようかな／ただ〜することにしよう／〜するだけにしよう",
-    "senses": [
-      {
-        "pos": "表現",
-        "meaning": "ちょっと〜しようかな／〜でもしようかな／ただ〜することにしよう／〜するだけにしよう",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "例文",
-        "example": "I think I'll just stay home.",
-        "exampleJa": "家にいるだけにしようかな。",
-        "speechText": "I think I'll just stay home."
-      }
-    ],
-    "example": "I think I'll just stay home.",
-    "exampleJa": "家にいるだけにしようかな。",
+    "exampleJa": "家にいようかな。",
     "newDailyExpressions": true,
-    "beginnerTip": "just は、ほかの選択肢をやめて「ただ〜する」「〜するだけ」と行動を絞るニュアンスを加えることがある。軽い決断を表す場合もある。"
+    "beginnerTip": "自分がこれからすることを、その場で決めたり、柔らかく伝えたりするときに使う。\n\njustを加えると、ほかの選択肢ではなく、それだけにしようというニュアンスが加わる。",
+    "splitReview": true,
+    "tipTable": [
+      [
+        "表現",
+        "ニュアンス"
+      ],
+      [
+        "I'll",
+        "〜するよ"
+      ],
+      [
+        "I think I'll",
+        "〜しようかな"
+      ],
+      [
+        "I think I'll just",
+        "〜でもしようかな／〜だけにしよう"
+      ],
+      [
+        "Maybe I'll",
+        "〜するかも"
+      ]
+    ],
+    "relatedIds": [
+      "exp_daily_20261208_013"
+    ]
   },
   {
     "id": "exp_daily_20261208_003",
@@ -81,27 +111,26 @@ const rawDatabase = [
         "formName": "例文",
         "example": "I just got home.",
         "exampleJa": "たった今、家に着いたよ。",
-        "speechText": "I just got home."
-      },
-      {
-        "label": "例文",
-        "formName": "例文",
-        "example": "I just finished work.",
-        "exampleJa": "さっき仕事が終わったよ。",
-        "speechText": "I just finished work."
-      },
-      {
-        "label": "例文",
-        "formName": "例文",
-        "example": "I just saw her.",
-        "exampleJa": "ちょうどさっき彼女を見かけたよ。",
-        "speechText": "I just saw her."
+        "speechText": "I just got home.",
+        "examples": [
+          {
+            "example": "I just got home.",
+            "exampleJa": "たった今、家に着いたよ。"
+          },
+          {
+            "example": "I just took a shower.",
+            "exampleJa": "さっきシャワーを浴びたよ。"
+          },
+          {
+            "example": "I just ate.",
+            "exampleJa": "さっき食べたばかりだよ。"
+          }
+        ]
       }
     ],
     "example": "I just got home.",
     "exampleJa": "たった今、家に着いたよ。",
-    "newDailyExpressions": true,
-    "beginnerTip": "過去形と使う just は「たった今・さっき」という意味になる。"
+    "newDailyExpressions": true
   },
   {
     "id": "exp_daily_20261208_004",
@@ -161,7 +190,10 @@ const rawDatabase = [
     ],
     "example": "I want some coffee.",
     "exampleJa": "コーヒーが欲しいな。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "relatedIds": [
+      "exp_daily_20261208_005"
+    ]
   },
   {
     "id": "exp_daily_20261208_005",
@@ -171,11 +203,11 @@ const rawDatabase = [
     ],
     "category": "文の型",
     "english": "I want to + 動詞",
-    "japanese": "〜したい",
+    "japanese": "〜したい／〜したくない",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜したい",
+        "meaning": "〜したい／〜したくない",
         "category": "文の型"
       }
     ],
@@ -190,17 +222,24 @@ const rawDatabase = [
           {
             "example": "I wanna go outside.",
             "exampleJa": "外に出たいな。"
+          },
+          {
+            "example": "She wants to travel abroad.",
+            "exampleJa": "彼女は海外旅行に行きたいんだ。"
+          },
+          {
+            "example": "I don't wanna go out.",
+            "exampleJa": "出かけたくないな。"
+          },
+          {
+            "example": "She doesn't want to leave yet.",
+            "exampleJa": "彼女はまだ帰りたくないんだ。"
+          },
+          {
+            "example": "Do you wanna go out?",
+            "exampleJa": "出かけたい？"
           }
-        ],
-        "group": "現在形"
-      },
-      {
-        "label": "現在形",
-        "formName": "現在形",
-        "example": "She wants to travel abroad.",
-        "exampleJa": "彼女は海外旅行に行きたいんだ。",
-        "speechText": "She wants to travel abroad.",
-        "group": "現在形"
+        ]
       },
       {
         "label": "過去形",
@@ -208,81 +247,67 @@ const rawDatabase = [
         "example": "I wanted to call you yesterday.",
         "exampleJa": "昨日、電話したかったんだ。",
         "speechText": "I wanted to call you yesterday.",
-        "group": "過去形"
+        "examples": [
+          {
+            "example": "I wanted to call you yesterday.",
+            "exampleJa": "昨日、電話したかったんだ。"
+          },
+          {
+            "example": "I didn't want to wake up early.",
+            "exampleJa": "早起きしたくなかったんだ。"
+          }
+        ]
       },
       {
         "label": "過去分詞",
         "formName": "過去分詞",
         "example": "I've always wanted to visit New York.",
         "exampleJa": "ずっとニューヨークに行ってみたかったんだ。",
-        "speechText": "I've always wanted to visit New York."
+        "speechText": "I've always wanted to visit New York.",
+        "examples": [
+          {
+            "example": "I've always wanted to visit New York.",
+            "exampleJa": "ずっとニューヨークに行ってみたかったんだ。"
+          }
+        ]
       },
       {
         "label": "ing形",
         "formName": "ing形",
         "example": "I've been wanting to try this.",
         "exampleJa": "ずっとこれを試してみたいと思ってたんだ。",
-        "speechText": "I've been wanting to try this."
+        "speechText": "I've been wanting to try this.",
+        "examples": [
+          {
+            "example": "I've been wanting to try this.",
+            "exampleJa": "ずっとこれを試してみたいと思ってたんだ。"
+          }
+        ]
       }
     ],
     "example": "I wanna go outside.",
     "exampleJa": "外に出たいな。",
     "newDailyExpressions": true,
-    "beginnerTip": "want to のくだけた話し言葉は「wanna」。I / you / we / they の現在形で使えるが、過去形と三人称単数には使えない。"
-  },
-  {
-    "id": "exp_daily_20261208_006",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
+    "beginnerTip": "want toのくだけた話し言葉は「wanna」。wants toやwanted toの代わりには使えない。\n\n否定文の文末にanymoreを付けると「もう〜したくない」という意味になる。",
+    "meaningRows": [
+      [
+        "肯定",
+        "〜したい"
+      ],
+      [
+        "否定",
+        "〜したくない"
+      ]
     ],
-    "category": "文の型",
-    "english": "I don't want to + 動詞",
-    "japanese": "〜したくない",
-    "senses": [
+    "tipExamples": [
       {
-        "pos": "表現",
-        "meaning": "〜したくない",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "現在形",
-        "formName": "現在形",
-        "example": "I don't wanna go out.",
-        "exampleJa": "外に出たくないな。",
-        "speechText": "I don't wanna go out.",
-        "group": "現在形"
-      },
-      {
-        "label": "現在形",
-        "formName": "現在形",
-        "example": "She doesn't want to leave yet.",
-        "exampleJa": "彼女はまだ帰りたくないんだ。",
-        "speechText": "She doesn't want to leave yet.",
-        "group": "現在形"
-      },
-      {
-        "label": "過去形",
-        "formName": "過去形",
-        "example": "I didn't want to wake up early.",
-        "exampleJa": "早起きしたくなかったんだ。",
-        "speechText": "I didn't want to wake up early.",
-        "group": "過去形"
-      },
-      {
-        "label": "追加表現",
-        "formName": "追加表現",
         "example": "I don't wanna wait anymore.",
-        "exampleJa": "もう待ちたくない。",
-        "speechText": "I don't wanna wait anymore."
+        "exampleJa": "もう待ちたくない。"
       }
     ],
-    "example": "I don't wanna go out.",
-    "exampleJa": "外に出たくないな。",
-    "newDailyExpressions": true,
-    "beginnerTip": "文末に anymore を付けると「もう〜したくない」という意味になる。"
+    "relatedIds": [
+      "exp_daily_20261208_004"
+    ]
   },
   {
     "id": "exp_daily_20261209_078",
@@ -292,26 +317,75 @@ const rawDatabase = [
     ],
     "category": "文の型",
     "english": "I have to + 動詞",
-    "japanese": "〜しなきゃ／〜しなければならない",
+    "japanese": "〜しなきゃ／〜しなければならない／〜しなくてもいい／〜する必要はない",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜しなきゃ／〜しなければならない",
+        "meaning": "〜しなきゃ／〜しなければならない／〜しなくてもいい／〜する必要はない",
         "category": "文の型"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "例文",
-        "example": "I have to work tomorrow.",
-        "exampleJa": "明日は仕事しなきゃ。",
-        "speechText": "I have to work tomorrow."
+        "label": "現在形",
+        "formName": "現在形",
+        "example": "I have to get ready.",
+        "exampleJa": "準備しなきゃ。",
+        "speechText": "I have to get ready.",
+        "examples": [
+          {
+            "example": "I have to get ready.",
+            "exampleJa": "準備しなきゃ。"
+          },
+          {
+            "example": "She has to wake up early.",
+            "exampleJa": "彼女は早起きしなきゃいけない。"
+          },
+          {
+            "example": "I don't have to get up early tomorrow.",
+            "exampleJa": "明日は早起きしなくてもいい。"
+          },
+          {
+            "example": "Do I have to book in advance?",
+            "exampleJa": "事前に予約しなきゃいけない？"
+          }
+        ]
+      },
+      {
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "I had to wait for an hour.",
+        "exampleJa": "1時間待たなきゃいけなかった。",
+        "speechText": "I had to wait for an hour.",
+        "examples": [
+          {
+            "example": "I had to wait for an hour.",
+            "exampleJa": "1時間待たなきゃいけなかった。"
+          },
+          {
+            "example": "I didn't have to pay.",
+            "exampleJa": "お金を払う必要はなかった。"
+          }
+        ]
       }
     ],
-    "example": "I have to work tomorrow.",
-    "exampleJa": "明日は仕事しなきゃ。",
-    "newDailyExpressions": true
+    "example": "I have to get ready.",
+    "exampleJa": "準備しなきゃ。",
+    "newDailyExpressions": true,
+    "beginnerTip": "gottaはhave got toのくだけた話し言葉で、have toとほぼ同じ意味で使える。\n\ndon't have toは「〜してはいけない」ではなく「〜しなくてもいい」という意味になる。",
+    "meaningRows": [
+      [
+        "肯定",
+        "〜しなきゃ／〜しなければならない"
+      ],
+      [
+        "否定",
+        "〜しなくてもいい／〜する必要はない"
+      ]
+    ],
+    "relatedIds": [
+      "exp_daily_20261208_009"
+    ]
   },
   {
     "id": "exp_daily_20261208_009",
@@ -331,24 +405,30 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "通常の形",
-        "formName": "通常の形",
+        "label": "現在形",
+        "formName": "現在形",
         "example": "I've got to get ready.",
         "exampleJa": "準備しなきゃ。",
-        "speechText": "I've got to get ready."
-      },
-      {
-        "label": "くだけた形",
-        "formName": "くだけた形",
-        "example": "I gotta go!",
-        "exampleJa": "もう行かなきゃ！",
-        "speechText": "I gotta go!"
+        "speechText": "I've got to get ready.",
+        "examples": [
+          {
+            "example": "I've got to get ready.",
+            "exampleJa": "準備しなきゃ。"
+          },
+          {
+            "example": "I gotta go!",
+            "exampleJa": "もう行かなきゃ！"
+          }
+        ]
       }
     ],
     "example": "I've got to get ready.",
     "exampleJa": "準備しなきゃ。",
     "newDailyExpressions": true,
-    "beginnerTip": "今の状況で必要だと感じている印象が強くなることもある。gotta は I've got to のくだけた話し言葉で、正式な文章では避ける。"
+    "beginnerTip": "have toと比べて、今の状況で必要だと感じている印象が強くなることもある。\n\ngottaはhave got toのくだけた話し言葉で、正式な文章では避ける。",
+    "relatedIds": [
+      "exp_daily_20261209_078"
+    ]
   },
   {
     "id": "exp_daily_20261208_010",
@@ -357,12 +437,12 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "I can't + 動詞",
-    "japanese": "〜できない",
+    "english": "I can + 動詞",
+    "japanese": "〜できる／〜できない",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜できない",
+        "meaning": "〜できる／〜できない",
         "category": "文の型"
       }
     ],
@@ -370,30 +450,62 @@ const rawDatabase = [
       {
         "label": "現在形",
         "formName": "現在形",
-        "example": "I can't sleep.",
-        "exampleJa": "眠れない。",
-        "speechText": "I can't sleep.",
+        "example": "I can speak a little English.",
+        "exampleJa": "英語を少し話せるよ。",
+        "speechText": "I can speak a little English.",
+        "examples": [
+          {
+            "example": "I can speak a little English.",
+            "exampleJa": "英語を少し話せるよ。"
+          },
+          {
+            "example": "I can't sleep.",
+            "exampleJa": "眠れない。"
+          },
+          {
+            "example": "Can you speak English?",
+            "exampleJa": "英語を話せる？"
+          }
+        ],
         "reviewKey": "now",
-        "reviewPattern": "I can't + 動詞",
-        "reviewMeaning": "〜できない",
-        "group": "現在形"
+        "reviewPattern": "I can + 動詞",
+        "reviewMeaning": "〜できる／〜できない"
       },
       {
         "label": "過去形",
         "formName": "過去形",
-        "example": "I couldn't sleep last night.",
-        "exampleJa": "昨夜は眠れなかった。",
-        "speechText": "I couldn't sleep last night.",
+        "example": "I could swim when I was a kid.",
+        "exampleJa": "子どもの頃は泳げたよ。",
+        "speechText": "I could swim when I was a kid.",
+        "examples": [
+          {
+            "example": "I could swim when I was a kid.",
+            "exampleJa": "子どもの頃は泳げたよ。"
+          },
+          {
+            "example": "I couldn't sleep last night.",
+            "exampleJa": "昨夜は眠れなかった。"
+          }
+        ],
         "reviewKey": "past",
-        "reviewPattern": "I couldn't + 動詞",
-        "reviewMeaning": "〜できなかった",
-        "group": "過去形"
+        "reviewPattern": "I could + 動詞",
+        "reviewMeaning": "〜できた／〜できなかった"
       }
     ],
-    "example": "I can't sleep.",
-    "exampleJa": "眠れない。",
+    "example": "I can speak a little English.",
+    "exampleJa": "英語を少し話せるよ。",
     "newDailyExpressions": true,
-    "splitReview": true
+    "splitReview": true,
+    "meaningRows": [
+      [
+        "肯定",
+        "〜できる"
+      ],
+      [
+        "否定",
+        "〜できない"
+      ]
+    ]
   },
   {
     "id": "exp_daily_20261208_012",
@@ -402,7 +514,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "What should I + 動詞?",
+    "english": "What should I / we + 動詞?",
     "japanese": "何を〜しようかな？／何を〜すればいい？",
     "senses": [
       {
@@ -413,59 +525,50 @@ const rawDatabase = [
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "例文",
+        "label": "I",
+        "formName": "I",
         "example": "What should I eat?",
         "exampleJa": "何を食べようかな？",
-        "speechText": "What should I eat?"
+        "speechText": "What should I eat?",
+        "examples": [
+          {
+            "example": "What should I eat?",
+            "exampleJa": "何を食べようかな？"
+          },
+          {
+            "example": "What should I do?",
+            "exampleJa": "どうすればいい？"
+          }
+        ],
+        "reviewKey": "i",
+        "reviewPattern": "What should I + 動詞?",
+        "reviewMeaning": "何を〜しようかな？／何を〜すればいい？"
       },
       {
-        "label": "例文",
-        "formName": "例文",
-        "example": "What should I do?",
-        "exampleJa": "どうすればいい？",
-        "speechText": "What should I do?"
+        "label": "we",
+        "formName": "we",
+        "example": "What should we eat?",
+        "exampleJa": "何を食べようか？",
+        "speechText": "What should we eat?",
+        "examples": [
+          {
+            "example": "What should we eat?",
+            "exampleJa": "何を食べようか？"
+          },
+          {
+            "example": "What should we do?",
+            "exampleJa": "どうしようか？"
+          }
+        ],
+        "reviewKey": "we",
+        "reviewPattern": "What should we + 動詞?",
+        "reviewMeaning": "何を〜しようか？／何を〜すればいい？"
       }
     ],
     "example": "What should I eat?",
     "exampleJa": "何を食べようかな？",
-    "newDailyExpressions": true
-  },
-  {
-    "id": "exp_daily_20261213_what_should_we",
-    "type": "expression",
-    "partOfSpeech": [
-      "表現"
-    ],
-    "category": "文の型",
-    "english": "What should we + 動詞?",
-    "japanese": "何を〜しようか？／何を〜すればいい？",
-    "senses": [
-      {
-        "pos": "表現",
-        "meaning": "何を〜しようか？／何を〜すればいい？",
-        "category": "文の型"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "例文",
-        "example": "What should we eat?",
-        "exampleJa": "何食べようか？",
-        "speechText": "What should we eat?"
-      },
-      {
-        "label": "例文",
-        "formName": "例文",
-        "example": "What should we do?",
-        "exampleJa": "どうしようか？",
-        "speechText": "What should we do?"
-      }
-    ],
-    "example": "What should we eat?",
-    "exampleJa": "何食べようか？",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "splitReview": true
   },
   {
     "id": "exp_daily_20261208_013",
@@ -475,11 +578,11 @@ const rawDatabase = [
     ],
     "category": "文の型",
     "english": "I think + 文",
-    "japanese": "〜だと思う",
+    "japanese": "〜だと思う／〜だとは思わない／〜ではないと思う",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜だと思う",
+        "meaning": "〜だと思う／〜だとは思わない／〜ではないと思う",
         "category": "文の型"
       }
     ],
@@ -490,15 +593,24 @@ const rawDatabase = [
         "example": "I think it's going to rain.",
         "exampleJa": "雨が降ると思う。",
         "speechText": "I think it's going to rain.",
-        "group": "現在形"
-      },
-      {
-        "label": "現在形",
-        "formName": "現在形",
-        "example": "She thinks it's a good idea.",
-        "exampleJa": "彼女はいい考えだと思っている。",
-        "speechText": "She thinks it's a good idea.",
-        "group": "現在形"
+        "examples": [
+          {
+            "example": "I think it's going to rain.",
+            "exampleJa": "雨が降ると思う。"
+          },
+          {
+            "example": "She thinks it's a good idea.",
+            "exampleJa": "彼女はいい考えだと思っている。"
+          },
+          {
+            "example": "I don't think it'll rain.",
+            "exampleJa": "雨は降らないと思う。"
+          },
+          {
+            "example": "Do you think it'll rain?",
+            "exampleJa": "雨が降ると思う？"
+          }
+        ]
       },
       {
         "label": "過去形",
@@ -506,12 +618,35 @@ const rawDatabase = [
         "example": "I thought you were busy.",
         "exampleJa": "忙しいと思ってたよ。",
         "speechText": "I thought you were busy.",
-        "group": "過去形"
+        "examples": [
+          {
+            "example": "I thought you were busy.",
+            "exampleJa": "忙しいと思ってたよ。"
+          },
+          {
+            "example": "I didn't think it would rain.",
+            "exampleJa": "雨が降るとは思わなかった。"
+          }
+        ]
       }
     ],
     "example": "I think it's going to rain.",
     "exampleJa": "雨が降ると思う。",
-    "newDailyExpressions": true
+    "newDailyExpressions": true,
+    "beginnerTip": "「〜ではないと思う」と伝える場合、I don't think + 肯定文 を使う方が自然。",
+    "meaningRows": [
+      [
+        "肯定",
+        "〜だと思う"
+      ],
+      [
+        "否定",
+        "〜だとは思わない／〜ではないと思う"
+      ]
+    ],
+    "relatedIds": [
+      "exp_daily_20261208_001"
+    ]
   },
   {
     "id": "exp_daily_20261208_014",
@@ -583,7 +718,7 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "Let's / Let's not + 動詞",
+    "english": "Let's + 動詞",
     "japanese": "〜しよう／〜するのはやめよう",
     "senses": [
       {
@@ -640,6 +775,16 @@ const rawDatabase = [
     "splitReview": true,
     "relatedIds": [
       "exp_daily_20261208_074"
+    ],
+    "meaningRows": [
+      [
+        "肯定",
+        "〜しよう"
+      ],
+      [
+        "否定",
+        "〜するのはやめよう"
+      ]
     ]
   },
   {
@@ -958,12 +1103,12 @@ const rawDatabase = [
       "表現"
     ],
     "category": "文の型",
-    "english": "will / won't + be + 形容詞",
-    "japanese": "〜になる／〜だろう／〜にはならない",
+    "english": "will + be + 形容詞",
+    "japanese": "〜になる／〜だろう／〜にはならない／〜ではないだろう",
     "senses": [
       {
         "pos": "表現",
-        "meaning": "〜になる／〜だろう／〜にはならない",
+        "meaning": "〜になる／〜だろう／〜にはならない／〜ではないだろう",
         "category": "文の型"
       }
     ],
@@ -1012,7 +1157,17 @@ const rawDatabase = [
     "example": "I'll be busy tomorrow.",
     "exampleJa": "明日は忙しいよ。",
     "newDailyExpressions": true,
-    "splitReview": true
+    "splitReview": true,
+    "meaningRows": [
+      [
+        "肯定",
+        "〜になる／〜だろう"
+      ],
+      [
+        "否定",
+        "〜にはならない／〜ではないだろう"
+      ]
+    ]
   },
   {
     "id": "exp_daily_20261208_028",

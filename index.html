@@ -462,6 +462,7 @@
             }).join('');
             let tip=escapeHtml(item.beginnerTip||'').replace(/\n/g,'<br>'); for(const term of item.tipEmphasis||[]) tip=tip.replaceAll(escapeHtml(term),`<strong style="color:#a65d55">${escapeHtml(term)}</strong>`);
             if(item.tipTable) tip += `<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.5">${item.tipTable.map((r,i)=>`<tr>${r.map((v,j)=>`<${i?'td':'th'} style="padding:6px 3px;border-bottom:1px solid #ded8ce;overflow-wrap:anywhere;${j===0?'width:25%;font-weight:600':''}">${escapeHtml(v)}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`;
+            if(item.tipExamples?.length) tip+=`<div class="mt-2 space-y-1">${item.tipExamples.map(e=>`<div class="flex items-start gap-2"><div class="flex-1 min-w-0"><div class="leading-relaxed" style="font-size:13px">${escapeHtml(e.example)}</div><div class="text-[#64748b] font-normal">（${escapeHtml(e.exampleJa)}）</div></div>${exampleSpeechButton(e.example)}</div>`).join('')}</div>`;
             if(item.quantityLayout) tip=quantityLegend()+tip;
             return (forms?`<div class="bg-[#edf1f7] rounded-2xl p-3 border border-[#e2e8f0] text-left text-xs space-y-1 mb-3">${forms}</div>`:'')+(tip?`<div class="bg-[#f4efe8] rounded-xl border border-[#e5dfd7] p-3 text-left text-xs mb-3"><div class="flex items-center gap-2 font-bold mb-2"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#d6b34f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21 C11 17 7 17 7 11.5 A9 9 0 0 1 25 11.5 C25 17 21 17 21 21 Z"/><rect x="11.5" y="21" width="9" height="4" rx="1.5"/><path d="M14 28 H18 M16 1 V2 M3 4 L5 6 M27 6 L29 4 M1 13 H3 M29 13 H31 M13 12 L16 16 L19 12 M16 16 V21"/></svg>ワンポイント</div>${tip}</div>`:'')+renderLinkedCards(item)+renderContractionsSection(item);
         }
@@ -538,7 +539,11 @@
         }
 
         // Main area shows only the representative (first) meaning.
+        function renderMeaningRows(item, list=false) {
+            return `<div class="text-left space-y-1 ${list?'text-xs font-semibold text-[#78829c]':'text-sm font-normal'}">${item.meaningRows.map(([label,meaning])=>`<div class="flex items-start gap-2"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:23px;border-radius:4px;background:#d9dbde;color:#555a62;font-size:11px;font-weight:700;flex-shrink:0">${escapeHtml(label)}</span><span class="min-w-0 leading-relaxed">${escapeHtml(meaning)}</span></div>`).join('')}</div>`;
+        }
         function renderSensesHtml(item, compact = false) {
+            if(item.type==='expression' && item.meaningRows?.length) return renderMeaningRows(item);
             if(item.type==='expression') return `<div class="text-left text-sm font-normal">和訳：${escapeHtml(item.japanese)}</div>`;
             const senses = getItemSenses(item);
             return `<div class="text-left">${renderSenseRow(senses[0], compact, false, 0)}</div>`;
@@ -797,6 +802,16 @@
         }
         function initItemsState() {
             retainMergedCardHistory();
+            // Preserve independent review histories when previously separate cards are grouped.
+            const mergedReviewSources = {
+                'exp_daily_20261208_001__basic':'exp_daily_20261208_001',
+                'exp_daily_20261208_001__just':'exp_daily_20261208_002',
+                'exp_daily_20261208_012__i':'exp_daily_20261208_012',
+                'exp_daily_20261208_012__we':'exp_daily_20261213_what_should_we'
+            };
+            for (const [target,source] of Object.entries(mergedReviewSources)) {
+                if (!appData.itemsState[target] && appData.itemsState[source]) appData.itemsState[target]=JSON.parse(JSON.stringify(appData.itemsState[source]));
+            }
             // Preserve prior interested reviews under their original ID while bringing
             // the most advanced progress into the merged interested/interesting card.
             if (appData.itemsState && appData.itemsState.w_interested && appData.itemsState.adj_interesting) {
@@ -1537,7 +1552,7 @@
                     tagClass = 'tag-status-learning';
                     tagText = '学習中';
                 }
-                return `<div onclick="openDetailModal('${item.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition"><div class="flex justify-between items-start mb-1"><div class="flex items-center space-x-2 flex-wrap gap-1"><span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${tagClass}">${tagText}</span></div><span class="text-xs text-[#78829c] bg-[#f4efe8] px-2.5 py-1 rounded-lg border border-[#e5dfd7]">詳細 →</span></div><div class="font-bold text-[#2b2927] text-base mb-1">${item.english}</div><div class="text-xs font-semibold text-[#78829c] mb-2">${item.japanese}</div></div>`;
+                return `<div onclick="openDetailModal('${item.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition"><div class="flex justify-between items-start mb-1"><div class="flex items-center space-x-2 flex-wrap gap-1"><span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${tagClass}">${tagText}</span></div><span class="text-xs text-[#78829c] bg-[#f4efe8] px-2.5 py-1 rounded-lg border border-[#e5dfd7]">詳細 →</span></div><div class="font-bold text-[#2b2927] text-base mb-1">${item.english}</div><div class="text-xs font-semibold text-[#78829c] mb-2">${item.meaningRows?.length?renderMeaningRows(item,true):escapeHtml(item.japanese)}</div></div>`;
             }).join('');
         }
 
@@ -1990,6 +2005,7 @@
                     if (e && typeof e.example === 'string' && e.example.trim()) examples.push(e.example.trim());
                 }
             }
+            for (const e of item.tipExamples || []) if(e.example) examples.push(e.example);
             if (!examples.length && item.example) examples.push(item.example);
             return [...new Set(examples)];
         }
