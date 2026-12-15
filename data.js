@@ -3684,100 +3684,70 @@ const rawDatabase = [
     "id": "exp_daily_20261208_065",
     "type": "word",
     "partOfSpeech": [
-      "動詞句"
+      "動詞"
     ],
     "category": "日常動作",
-    "english": "make dinner",
-    "japanese": "夕食を作る",
+    "english": "make + 食べ物・飲み物",
+    "japanese": "〜を作る／〜を用意する",
     "senses": [
       {
-        "pos": "動詞句",
-        "meaning": "夕食を作る",
+        "pos": "動詞",
+        "meaning": "〜を作る／〜を用意する",
         "category": "日常動作"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "make dinner",
-        "example": "I'm making dinner.",
-        "exampleJa": "夕食を作ってる。",
-        "speechText": "I'm making dinner."
+        "formName": "例文",
+        "example": "I usually make coffee in the morning.",
+        "exampleJa": "普段は朝にコーヒーを淹れる。",
+        "speechText": "I usually make coffee in the morning.",
+        "examples": [
+          {
+            "example": "I usually make coffee in the morning.",
+            "exampleJa": "普段は朝にコーヒーを淹れる。"
+          },
+          {
+            "example": "She makes breakfast every morning.",
+            "exampleJa": "彼女は毎朝、朝ごはんを作る。"
+          },
+          {
+            "example": "I made some tacos yesterday.",
+            "exampleJa": "昨日タコスを作ったよ。"
+          },
+          {
+            "example": "I've already made lunch.",
+            "exampleJa": "もうお昼ごはんは作ったよ。"
+          },
+          {
+            "example": "I'm making dinner.",
+            "exampleJa": "夕食を作ってる。"
+          },
+          {
+            "example": "Can you make me some tea?",
+            "exampleJa": "紅茶を淹れてくれる？"
+          }
+        ]
       }
     ],
-    "changeType": "変化なし",
-    "example": "I'm making dinner.",
-    "exampleJa": "夕食を作ってる。",
+    "example": "I usually make coffee in the morning.",
+    "exampleJa": "普段は朝にコーヒーを淹れる。",
     "newDailyExpressions": true,
     "themes": [
       "日常生活"
-    ]
-  },
-  {
-    "id": "exp_daily_20261208_066",
-    "type": "word",
-    "partOfSpeech": [
-      "動詞句"
     ],
-    "category": "日常動作",
-    "english": "start work",
-    "japanese": "仕事を始める",
-    "senses": [
-      {
-        "pos": "動詞句",
-        "meaning": "仕事を始める",
-        "category": "日常動作"
-      }
+    "patternWord": true,
+    "inflections": [
+      "made",
+      "made",
+      "making"
     ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "start work",
-        "example": "I start work at nine.",
-        "exampleJa": "9時に仕事を始める。",
-        "speechText": "I start work at nine."
-      }
+    "beginnerTip": "makeは食べ物や飲み物を作る・用意すること全般を表す。cookは主に食材に火を通して調理することを表す。",
+    "relatedIds": [
+      "exp_daily_20261208_062"
     ],
-    "changeType": "変化なし",
-    "example": "I start work at nine.",
-    "exampleJa": "9時に仕事を始める。",
-    "newDailyExpressions": true,
-    "themes": [
-      "日常生活"
-    ]
-  },
-  {
-    "id": "exp_daily_20261208_067",
-    "type": "word",
-    "partOfSpeech": [
-      "動詞句"
-    ],
-    "category": "日常動作",
-    "english": "finish work",
-    "japanese": "仕事を終える",
-    "senses": [
-      {
-        "pos": "動詞句",
-        "meaning": "仕事を終える",
-        "category": "日常動作"
-      }
-    ],
-    "forms": [
-      {
-        "label": "例文",
-        "formName": "finish work",
-        "example": "I finished work early.",
-        "exampleJa": "早めに仕事が終わった。",
-        "speechText": "I finished work early."
-      }
-    ],
-    "changeType": "変化なし",
-    "example": "I finished work early.",
-    "exampleJa": "早めに仕事が終わった。",
-    "newDailyExpressions": true,
-    "themes": [
-      "日常生活"
-    ]
+    "splitReview": false
   },
   {
     "id": "exp_daily_20261208_068",
@@ -3786,31 +3756,101 @@ const rawDatabase = [
       "句動詞"
     ],
     "category": "日常動作",
-    "english": "pick it up",
-    "japanese": "それを拾う",
+    "english": "pick up",
+    "japanese": "拾う／迎えに行く／受け取る",
     "senses": [
       {
         "pos": "句動詞",
-        "meaning": "それを拾う",
+        "meaning": "拾う／迎えに行く／受け取る",
         "category": "日常動作"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "pick it up",
-        "example": "Can you pick it up?",
-        "exampleJa": "それを拾ってくれる？",
-        "speechText": "Can you pick it up?"
+        "label": "pick up（拾う）",
+        "formName": "pick up（拾う）",
+        "example": "I'll pick it up.",
+        "exampleJa": "拾うね。",
+        "speechText": "I'll pick it up.",
+        "examples": [
+          {
+            "example": "I'll pick it up.",
+            "exampleJa": "拾うね。"
+          },
+          {
+            "example": "I picked up my phone.",
+            "exampleJa": "スマホを拾った。"
+          },
+          {
+            "example": "Can you pick it up?",
+            "exampleJa": "それを拾ってくれる？"
+          }
+        ],
+        "reviewKey": "lift",
+        "reviewPattern": "pick up",
+        "reviewMeaning": "拾う"
+      },
+      {
+        "label": "pick up（迎えに行く）",
+        "formName": "pick up（迎えに行く）",
+        "example": "I'll pick you up at seven.",
+        "exampleJa": "7時に迎えに行くね。",
+        "speechText": "I'll pick you up at seven.",
+        "examples": [
+          {
+            "example": "I'll pick you up at seven.",
+            "exampleJa": "7時に迎えに行くね。"
+          },
+          {
+            "example": "She picks up her son every day.",
+            "exampleJa": "彼女は毎日息子を迎えに行く。"
+          }
+        ],
+        "reviewKey": "collect_person",
+        "reviewPattern": "pick up",
+        "reviewMeaning": "迎えに行く"
+      },
+      {
+        "label": "pick up（受け取る・取りに行く）",
+        "formName": "pick up（受け取る・取りに行く）",
+        "example": "I need to pick up my package.",
+        "exampleJa": "荷物を取りに行かなきゃ。",
+        "speechText": "I need to pick up my package.",
+        "examples": [
+          {
+            "example": "I need to pick up my package.",
+            "exampleJa": "荷物を取りに行かなきゃ。"
+          },
+          {
+            "example": "I've already picked it up.",
+            "exampleJa": "もう受け取ったよ。"
+          }
+        ],
+        "reviewKey": "collect_item",
+        "reviewPattern": "pick up",
+        "reviewMeaning": "受け取る・取りに行く"
       }
     ],
-    "changeType": "変化なし",
-    "example": "Can you pick it up?",
-    "exampleJa": "それを拾ってくれる？",
+    "example": "I'll pick it up.",
+    "exampleJa": "拾うね。",
     "newDailyExpressions": true,
     "themes": [
       "行動"
-    ]
+    ],
+    "patternWord": true,
+    "inflections": [
+      "picked up",
+      "picked up",
+      "picking up"
+    ],
+    "beginnerTip": "it・him・her・themなどの代名詞は、pickとupの間に置く。",
+    "relatedIds": [],
+    "splitReview": true,
+    "tipCorrectIncorrect": {
+      "correct": "pick it up",
+      "emphasis": "it",
+      "incorrect": "pick up it"
+    }
   },
   {
     "id": "exp_daily_20261208_069",
@@ -3853,30 +3893,65 @@ const rawDatabase = [
     ],
     "category": "日常動作",
     "english": "get started",
-    "japanese": "取りかかる",
+    "japanese": "取りかかる／始める",
     "senses": [
       {
         "pos": "動詞句",
-        "meaning": "取りかかる",
+        "meaning": "取りかかる／始める",
         "category": "日常動作"
       }
     ],
     "forms": [
       {
         "label": "例文",
-        "formName": "get started",
+        "formName": "例文",
         "example": "Let's get started.",
-        "exampleJa": "さあ、取りかかろう。",
-        "speechText": "Let's get started."
+        "exampleJa": "さあ、始めよう。",
+        "speechText": "Let's get started.",
+        "examples": [
+          {
+            "example": "Let's get started.",
+            "exampleJa": "さあ、始めよう。"
+          },
+          {
+            "example": "I need to get started.",
+            "exampleJa": "そろそろ取りかからなきゃ。"
+          },
+          {
+            "example": "We got started late.",
+            "exampleJa": "私たちは取りかかるのが遅かった。"
+          },
+          {
+            "example": "I'm just getting started.",
+            "exampleJa": "まだ始めたばかりだよ。"
+          },
+          {
+            "example": "Are you ready to get started?",
+            "exampleJa": "始める準備はできた？"
+          }
+        ]
       }
     ],
-    "changeType": "変化なし",
     "example": "Let's get started.",
-    "exampleJa": "さあ、取りかかろう。",
+    "exampleJa": "さあ、始めよう。",
     "newDailyExpressions": true,
     "themes": [
       "行動"
-    ]
+    ],
+    "patternWord": true,
+    "inflections": [
+      "got started",
+      "gotten started",
+      "getting started"
+    ],
+    "beginnerTip": "get startedは、何かに取りかかることや、実際に行動を始めることに重点を置いた表現。",
+    "relatedIds": [
+      "exp_daily_20261208_031",
+      "exp_daily_20261208_039",
+      "exp_daily_20261208_074",
+      "exp_daily_20261208_073"
+    ],
+    "splitReview": false
   },
   {
     "id": "exp_daily_20261208_071",
@@ -3886,30 +3961,94 @@ const rawDatabase = [
     ],
     "category": "日常動作",
     "english": "get ready",
-    "japanese": "準備する",
+    "japanese": "準備する／支度する",
     "senses": [
       {
         "pos": "動詞句",
-        "meaning": "準備する",
+        "meaning": "準備する／支度する",
         "category": "日常動作"
       }
     ],
     "forms": [
       {
-        "label": "例文",
-        "formName": "get ready",
+        "label": "get ready（準備する／支度する）",
+        "formName": "get ready（準備する／支度する）",
         "example": "I need to get ready.",
         "exampleJa": "準備しなきゃ。",
-        "speechText": "I need to get ready."
+        "speechText": "I need to get ready.",
+        "examples": [
+          {
+            "example": "I need to get ready.",
+            "exampleJa": "準備しなきゃ。"
+          },
+          {
+            "example": "I'm getting ready.",
+            "exampleJa": "今、準備してるところ。"
+          },
+          {
+            "example": "She gets ready in ten minutes.",
+            "exampleJa": "彼女は10分で支度する。"
+          }
+        ],
+        "reviewKey": "basic",
+        "reviewPattern": "get ready",
+        "reviewMeaning": "準備する／支度する"
+      },
+      {
+        "label": "get ready for + 名詞（〜に向けて準備する）",
+        "formName": "get ready for + 名詞（〜に向けて準備する）",
+        "example": "I'm getting ready for my trip.",
+        "exampleJa": "旅行の準備をしているところ。",
+        "speechText": "I'm getting ready for my trip.",
+        "examples": [
+          {
+            "example": "I'm getting ready for my trip.",
+            "exampleJa": "旅行の準備をしているところ。"
+          }
+        ],
+        "reviewKey": "for",
+        "reviewPattern": "get ready for + 名詞",
+        "reviewMeaning": "〜に向けて準備する"
+      },
+      {
+        "label": "get ready to + 動詞（〜する準備をする）",
+        "formName": "get ready to + 動詞（〜する準備をする）",
+        "example": "I'm getting ready to go out.",
+        "exampleJa": "出かける準備をしてるところ。",
+        "speechText": "I'm getting ready to go out.",
+        "examples": [
+          {
+            "example": "I'm getting ready to go out.",
+            "exampleJa": "出かける準備をしてるところ。"
+          },
+          {
+            "example": "Are you getting ready to leave?",
+            "exampleJa": "出発する準備をしてるの？"
+          }
+        ],
+        "reviewKey": "to",
+        "reviewPattern": "get ready to + 動詞",
+        "reviewMeaning": "〜する準備をする"
       }
     ],
-    "changeType": "変化なし",
     "example": "I need to get ready.",
     "exampleJa": "準備しなきゃ。",
     "newDailyExpressions": true,
     "themes": [
       "行動"
-    ]
+    ],
+    "patternWord": true,
+    "inflections": [
+      "got ready",
+      "gotten ready",
+      "getting ready"
+    ],
+    "beginnerTip": "get readyは準備をすること、be readyは準備ができている状態を表す。",
+    "relatedIds": [
+      "exp_daily_20261208_039",
+      "exp_daily_20261208_070"
+    ],
+    "splitReview": true
   },
   {
     "id": "exp_daily_20261208_072",

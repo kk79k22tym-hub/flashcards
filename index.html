@@ -291,7 +291,7 @@
     </div>
 
     <!-- DETAIL MODAL -->
-    <div id="detail-modal" class="fixed inset-0 bg-[#2b2927]/50 z-[60] hidden flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm">
+    <div id="detail-modal" onclick="if(event.target===this) dismissDetailModal()" class="fixed inset-0 bg-[#2b2927]/50 z-[60] hidden flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm">
         <div class="bg-[#faf8f5] text-[#2b2927] w-full max-w-md rounded-t-3xl sm:rounded-2xl max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col transform transition-transform border border-[#e5dfd7]">
             <div class="sticky top-0 bg-[#faf8f5]/95 backdrop-blur-sm px-5 py-4 border-b border-[#e5dfd7] flex justify-between items-center z-10">
                 <div class="flex items-center space-x-2 flex-wrap gap-1.5" id="modal-tags-container"></div>
@@ -483,6 +483,12 @@
                 return `<div class="${separator}">${posBand}${heading}<div class="rounded-lg px-1.5 py-0.5 ${i===selected?'bg-[#e3ebdf] border border-[#799b80]':'border border-transparent'}">${rows}${f.usageNote?`<div class="text-[#64748b]">${escapeHtml(f.usageNote)}</div>`:''}</div></div>`;
             }).join('');
             let tip=escapeHtml(item.beginnerTip||'').replace(/\n/g,'<br>'); for(const term of item.tipEmphasis||[]) tip=tip.replaceAll(escapeHtml(term),`<strong style="color:#a65d55">${escapeHtml(term)}</strong>`);
+            if(item.tipCorrectIncorrect) {
+                const pair=item.tipCorrectIncorrect;
+                const good=escapeHtml(pair.correct);
+                const emphasized=pair.emphasis ? good.replace(escapeHtml(pair.emphasis),`<strong>${escapeHtml(pair.emphasis)}</strong>`) : good;
+                tip+=`<div class="mt-2 flex items-center justify-start gap-5 flex-wrap"><span class="whitespace-nowrap"><span style="color:#48785B">○</span> ${emphasized}</span><span class="whitespace-nowrap"><span style="color:#A65D55">×</span> ${escapeHtml(pair.incorrect)}</span></div>`;
+            }
             if(item.tipTable) tip += `<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.5">${item.tipTable.map((r,i)=>`<tr>${r.map((v,j)=>`<${i?'td':'th'} style="padding:6px 3px;border-bottom:1px solid #ded8ce;overflow-wrap:anywhere;${j===0?'width:25%;font-weight:600':''}">${escapeHtml(v)}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`;
             if(item.tipExamples?.length) tip+=`<div class="mt-2 space-y-1">${item.tipExamples.map(e=>`<div class="flex items-start gap-2"><div class="flex-1 min-w-0"><div class="leading-relaxed" style="font-size:13px">${escapeHtml(e.example)}</div><div class="text-[#64748b] font-normal">（${escapeHtml(e.exampleJa)}）</div></div>${exampleSpeechButton(e.example)}</div>`).join('')}</div>`;
             if(item.quantityLayout) tip=quantityLegend()+tip;
@@ -1494,12 +1500,7 @@
                 let tagText = '未学習';
                 if (isMastered) { tagClass = 'tag-status-mastered'; tagText = '完全習得'; }
                 else if (st.status === 'learning') { tagClass = 'tag-status-learning'; tagText = '学習中'; }
-                const spoken = getFlashcardFrontSpeechText(w);
-                return `<div onclick="openDetailModal('${w.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition">
-                    <div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-2 min-w-0 flex-wrap"><div class="font-bold text-[#2b2927] text-base">${escapeHtml(w.english)}</div>${renderHeaderTags(w)}<span class="text-[10px] px-2 py-0.5 rounded-full font-medium shrink-0 ${tagClass}">${tagText}</span></div><button onclick="playSpeech(event, decodeURIComponent('${encodeSpeechArgument(spoken)}'))" class="w-8 h-8 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音"><svg class="w-4 h-4 text-[#78829c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg></button></div>
-                    <div class="text-xs font-semibold text-[#78829c] mb-2">${escapeHtml(w.japanese)}</div>
-                    
-                </div>`;
+                return renderBrowseCard(w, tagClass, tagText);
             }).join('');
 
             if (visible.length < filtered.length) {
@@ -1545,6 +1546,10 @@
 
         let selectedExprTheme="all";
         function setExprTheme(v) { selectedExprTheme=v; renderExpressionsTab(); }
+        function renderBrowseCard(item, tagClass, tagText) {
+            const meaning = item.meaningRows?.length ? (item.meaningRows.find(r=>r[0]==='肯定')||item.meaningRows[0])[1] : item.japanese;
+            return `<div onclick="openDetailModal('${item.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition"><div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-2 min-w-0 flex-wrap"><div class="font-bold text-[#2b2927] text-base break-words min-w-0">${escapeHtml(item.english)}</div>${renderHeaderTags({...item,partOfSpeech:[]})}<span class="text-[10px] px-2 py-0.5 rounded-full font-medium shrink-0 ${tagClass}">${tagText}</span></div><span class="text-xs text-[#78829c] bg-[#f4efe8] px-2.5 py-1 rounded-lg border border-[#e5dfd7] shrink-0 whitespace-nowrap">詳細 →</span></div><div class="text-xs font-semibold text-[#78829c] mb-2">${escapeHtml(meaning)}</div></div>`;
+        }
         function renderExpressionsTab() {
             const items = rawDatabase.filter(i => i.type === 'expression');
             document.getElementById('expr-count-label').innerText = `全${items.length}件`;
@@ -1570,7 +1575,7 @@
                     tagClass = 'tag-status-learning';
                     tagText = '学習中';
                 }
-                return `<div onclick="openDetailModal('${item.id}')" class="bg-[#faf8f5] p-4 rounded-2xl border border-[#e5dfd7] shadow-sm cursor-pointer hover:border-[#78829c] transition"><div class="flex justify-between items-start mb-1"><div class="flex items-center space-x-2 flex-wrap gap-1"><span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${tagClass}">${tagText}</span></div><span class="text-xs text-[#78829c] bg-[#f4efe8] px-2.5 py-1 rounded-lg border border-[#e5dfd7]">詳細 →</span></div><div class="font-bold text-[#2b2927] text-base mb-1">${escapeHtml(item.english)} ${renderHeaderTags(item)}</div><div class="text-xs font-semibold text-[#78829c] mb-2">${item.meaningRows?.length?escapeHtml((item.meaningRows.find(r=>r[0]==='肯定')||item.meaningRows[0])[1]):escapeHtml(item.japanese)}</div></div>`;
+                return renderBrowseCard(item, tagClass, tagText);
             }).join('');
         }
 
@@ -1685,6 +1690,11 @@
 
             document.getElementById('modal-body-content').innerHTML = html;
             document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function dismissDetailModal() {
+            detailModalHistory = [];
+            document.getElementById('detail-modal').classList.add('hidden');
         }
 
         function closeModal() {
