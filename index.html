@@ -64,6 +64,9 @@
             font-size: 16px !important;
         }
 
+        #detail-modal { overscroll-behavior: contain; touch-action: pan-y; }
+        #detail-modal .overflow-y-auto { overscroll-behavior: contain; }
+        #expr-theme-filter { -webkit-overflow-scrolling: touch; }
         /* Weak practice keeps the same action-bar footprint as regular practice. */
         #flashcard-modal.weak-practice-mode #flashcard-action-bar { visibility: hidden; pointer-events: none; }
     </style>
@@ -90,7 +93,7 @@
         <!-- ================= 1. PROGRESS TAB ================= -->
         <section id="tab-today" class="tab-content active fade-in">
             <div class="mb-5 bg-gradient-to-r from-[#eef2f7] to-[#e8edf4] rounded-2xl p-5 text-[#2b2927] shadow-sm border border-[#e5dfd7]">
-                <div class="text-xs font-bold text-[#6b625b] uppercase tracking-wider mb-1">【英語カードの学習進捗】</div>
+                <div class="text-xs font-bold text-[#6b625b] uppercase tracking-wider mb-1">【暗記カードの学習進捗】</div>
                 <div class="flex justify-between items-baseline mb-3">
                     <div class="text-3xl font-extrabold text-[#2b2927]" id="overall-mastered-fraction">0 / 0</div>
                     <div class="text-lg font-bold text-[#5c534c]" id="overall-mastered-percent">0.0%</div>
@@ -114,7 +117,7 @@
                     <label for="flashcard-auto-speech-toggle" class="flex items-center justify-between gap-3 cursor-pointer">
                         <span class="flex-1">
                             <span class="block text-sm font-bold text-[#2b2927]">カードの自動読み上げ</span>
-                            <span class="block mt-1 text-xs text-[#6b625b]">表面の英語と、裏面の英語例文を読み上げます。音が出ない場合は音声ボタンを押してください。</span>
+                            <span class="block mt-1 text-xs text-[#6b625b]">表面の英語のみ自動で読み上げます。裏面の例文は音声ボタンで聞けます。</span>
                         </span>
                         <input id="flashcard-auto-speech-toggle" type="checkbox" checked onchange="changeFlashcardAutoSpeech(this.checked)" class="w-5 h-5 shrink-0 accent-[#78829c]" aria-label="カードの自動読み上げをオン・オフ" />
                     </label>
@@ -131,6 +134,10 @@
                 <div>
                     <div class="flex justify-between items-center text-xs font-semibold text-[#5c534c] mb-1">
                         <span>【単語】</span>
+                        <span id="registered-words-count" class="font-normal text-[#64748b]">登録数：0枚</span>
+                    </div>
+                    <div class="flex justify-between items-center gap-2 text-xs font-semibold text-[#5c534c] mb-1">
+                        <span class="font-normal text-[#64748b]">暗記カード習得数</span>
                         <span id="breakdown-words-text">0 / 0 (0.0%)</span>
                     </div>
                     <div class="w-full bg-[#f0ece5] rounded-full h-2.5 overflow-hidden border border-[#e2dad1]">
@@ -141,6 +148,10 @@
                 <div>
                     <div class="flex justify-between items-center text-xs font-semibold text-[#5c534c] mb-1">
                         <span>【表現】</span>
+                        <span id="registered-expr-count" class="font-normal text-[#64748b]">登録数：0枚</span>
+                    </div>
+                    <div class="flex justify-between items-center gap-2 text-xs font-semibold text-[#5c534c] mb-1">
+                        <span class="font-normal text-[#64748b]">暗記カード習得数</span>
                         <span id="breakdown-expr-text">0 / 0 (0.0%)</span>
                     </div>
                     <div class="w-full bg-[#f0ece5] rounded-full h-2.5 overflow-hidden border border-[#e2dad1]">
@@ -208,7 +219,7 @@
                 </div>
             </div>
 
-            <div id="expr-theme-filter" class="flex flex-wrap gap-1.5 mb-3"></div>
+            <div id="expr-theme-filter" class="flex flex-nowrap gap-1.5 mb-3 overflow-x-auto pb-1"></div>
                 <div id="expressions-list-container" class="space-y-3"></div>
         </section>
 
@@ -293,10 +304,7 @@
     <!-- DETAIL MODAL -->
     <div id="detail-modal" onclick="if(event.target===this) dismissDetailModal()" class="fixed inset-0 bg-[#2b2927]/50 z-[60] hidden flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm">
         <div class="bg-[#faf8f5] text-[#2b2927] w-full max-w-md rounded-t-3xl sm:rounded-2xl max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col transform transition-transform border border-[#e5dfd7]">
-            <div class="sticky top-0 bg-[#faf8f5]/95 backdrop-blur-sm px-5 py-4 border-b border-[#e5dfd7] flex justify-between items-center z-10">
-                <div class="flex items-center space-x-2 flex-wrap gap-1.5" id="modal-tags-container"></div>
-                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#f4efe8] text-[#6b625b] flex items-center justify-center hover:bg-[#eae4dc] font-bold border border-[#e2dad1]">✕</button>
-            </div>
+            <button type="button" onclick="dismissDetailModal()" class="sr-only focus:not-sr-only" aria-label="詳細を閉じる">閉じる</button>
             <div class="p-5 space-y-5" id="modal-body-content"></div>
         </div>
     </div>
@@ -397,9 +405,9 @@
         function updateStudyModeCaption() {
             const cards = activeStudyCards();
             const captions = {
-                words: `単語のみ：${cards.length}枚（日常動作）`,
-                expressions: `表現のみ：${cards.length}枚（文の型とひと言）`,
-                both: `両方：${cards.length}枚（単語＋表現）`
+                words: `単語のみ：${cards.length}枚`,
+                expressions: `表現のみ：${cards.length}枚`,
+                both: `両方：${cards.length}枚`
             };
             const caption = document.getElementById('study-mode-caption');
             if (caption) caption.textContent = captions[studyMode];
@@ -736,23 +744,43 @@
             return shuffled;
         }
 
-        function avoidPreviousStartOrder(queue) {
-            if (queue.length < 2) return queue;
-            let previous = [];
-            try { previous = JSON.parse(sessionStorage.getItem('flashcards_last_start_order') || '[]'); } catch(e) {}
-            const prefixLength = Math.min(3, queue.length, previous.length);
-            let candidate = [...queue];
-            const samePrefix = arr => prefixLength > 0 && arr.slice(0, prefixLength).every((item, i) => item.id === previous[i]);
-
-            if (samePrefix(candidate)) {
-                for (let attempt = 0; attempt < 20 && samePrefix(candidate); attempt++) {
-                    candidate = shuffleItems(queue);
+        const reviewParentKey = item => item.parentId || item.id;
+        function spreadReviewOrder(items, previousKey = null) {
+            const remaining = shuffleItems(items);
+            const ordered = [];
+            while (remaining.length) {
+                const counts = new Map();
+                for (const item of remaining) {
+                    const key=reviewParentKey(item); counts.set(key,(counts.get(key)||0)+1);
                 }
-                if (samePrefix(candidate) && candidate.length > 1) {
-                    candidate = [...candidate.slice(1), candidate[0]];
-                }
+                const alternatives=remaining.map((item,i)=>i).filter(i=>reviewParentKey(remaining[i])!==previousKey);
+                const pool=alternatives.length?alternatives:remaining.map((item,i)=>i);
+                // Prefer choices that still allow the rest to alternate. Random tie/order comes from the initial shuffle.
+                const feasible=pool.filter(i=>{
+                    const key=reviewParentKey(remaining[i]); const n=remaining.length-1;
+                    for (const [k,c] of counts) {
+                        const rest=c-(k===key?1:0);
+                        if (rest>Math.floor((n+(k===key?0:1))/2)) return false;
+                    }
+                    return true;
+                });
+                const index=feasible.length?feasible[0]:pool.reduce((best,i)=>counts.get(reviewParentKey(remaining[i]))>counts.get(reviewParentKey(remaining[best]))?i:best,pool[0]);
+                const item=remaining.splice(index,1)[0]; ordered.push(item); previousKey=reviewParentKey(item);
             }
-            try { sessionStorage.setItem('flashcards_last_start_order', JSON.stringify(candidate.map(item => item.id))); } catch(e) {}
+            return ordered;
+        }
+        function orderStudyQueue(due, fresh=[]) {
+            let previous=[];
+            try { previous=JSON.parse(sessionStorage.getItem('flashcards_last_start_order')||'[]'); } catch (_) {}
+            let candidate=[];
+            const prefixLength=Math.min(3,due.length+fresh.length,previous.length);
+            for(let attempt=0;attempt<20;attempt++) {
+                const first=spreadReviewOrder(due);
+                const second=spreadReviewOrder(fresh,first.length?reviewParentKey(first[first.length-1]):null);
+                candidate=[...first,...second];
+                if(!prefixLength || !candidate.slice(0,prefixLength).every((item,i)=>item.id===previous[i])) break;
+            }
+            try { sessionStorage.setItem('flashcards_last_start_order',JSON.stringify(candidate.map(item=>item.id))); } catch (_) {}
             return candidate;
         }
 
@@ -895,7 +923,8 @@
             if (target) target.classList.add('active');
 
             updateNavStyles(tabId);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Reset synchronously, before the browser paints the new tab.
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
             if (tabId === 'today') {
                 renderProgressTab();
@@ -1004,6 +1033,8 @@
 
         function renderProgressTab() {
             const stats = calculateProgressStats();
+            document.getElementById('registered-words-count').textContent = `登録数：${rawDatabase.filter(x => x.type === 'word').length}枚`;
+            document.getElementById('registered-expr-count').textContent = `登録数：${rawDatabase.filter(x => x.type === 'expression').length}枚`;
             document.getElementById('header-total-mastered-badge').innerHTML = `
                 <svg class="w-3.5 h-3.5 text-indigo-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="8" r="6"></circle>
@@ -1052,7 +1083,7 @@
             const now = new Date();
 
             if (isWeakOnly) {
-                flashcardQueue = shuffleItems(activeStudyCards().filter(item => {
+                flashcardQueue = orderStudyQueue(activeStudyCards().filter(item => {
                     const st = appData.itemsState[item.id];
                     return st && st.weakRemaining > 0;
                 }));
@@ -1083,7 +1114,7 @@
                     }
                 }
                 const selectedNew = orderedNew.slice(0, remainingNew);
-                flashcardQueue = [...shuffleItems(dueItems), ...selectedNew];
+                flashcardQueue = orderStudyQueue(dueItems, selectedNew);
 
                 if (flashcardQueue.length === 0) {
                     if (!document.getElementById('flashcard-modal').classList.contains('hidden')) closeFlashcards();
@@ -1093,7 +1124,6 @@
                 }
             }
 
-            flashcardQueue = (!isWeakOnly && flashcardQueue.every(item => !appData.itemsState[item.id]?.lastStudied)) ? flashcardQueue : avoidPreviousStartOrder(flashcardQueue);
             currentCardIndex = 0;
             isCardFlipped = false;
             document.getElementById('flashcard-modal').classList.remove('hidden');
@@ -1189,11 +1219,12 @@
             let backHtml = `
                 <div class="relative w-full pb-6">
                     <div class="relative flex items-center justify-center mb-4 min-h-[2.5rem]">
-                        <div class="text-2xl font-bold text-[#2b2927] text-center px-12">${escapeHtml(item.english)} ${renderHeaderTags(item)}</div>
+                        <div class="text-2xl font-bold text-[#2b2927] text-center px-12">${escapeHtml(item.english)}</div>
                         <button ${item.type==='expression'?'style="display:none"':''} onclick="playSpeech(event, getFlashcardFrontSpeechText(flashcardQueue[currentCardIndex]))" class="absolute right-0 w-9 h-9 rounded-full bg-[#f0ece5] hover:bg-[#e5dfd7] text-[#4a4540] flex items-center justify-center transition border border-[#e2dad1] shadow-sm shrink-0" aria-label="発音">
                             <svg class="w-4 h-4 text-[#78829c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
                         </button>
                     </div>
+                    <div class="flex flex-wrap items-center justify-start gap-1.5 text-left mb-2">${renderTagsHtml(item)}</div>
                     <div class="mb-4">${renderSensesHtml(item)}${renderUsageTagsHtml(item)}</div>
                     <button type="button" onclick="playFlashcardBackExamples(event)" class="w-full mb-3 rounded-xl border border-[#cbd5e1] bg-[#f1f5f9] text-[#334155] font-bold text-sm py-2.5" aria-label="裏面の英語例文をまとめて読み上げる">▶ 英語例文を読む・もう一度聞く</button>
             `;
@@ -1252,8 +1283,8 @@
             backHtml += `</div>`;
             const flashcardBody = document.getElementById('flashcard-card-body');
             flashcardBody.innerHTML = backHtml;
-            // Flip happens on a direct tap, which can unlock iOS speech playback.
-            if (flashcardAutoSpeechEnabled) playFlashcardBackExamples(null);
+            // Stop any front audio; the answer side is manual only.
+            stopFlashcardSpeech();
             flashcardBody.scrollTop = 0;
             requestAnimationFrame(() => { if (isCardFlipped) flashcardBody.scrollTop = 0; });
 
@@ -1555,7 +1586,9 @@
             document.getElementById('expr-count-label').innerText = `全${items.length}件`;
             const query = normalizeSearch(document.getElementById('expr-search-input').value);
             const themeBox=document.getElementById('expr-theme-filter');
-            if(themeBox) themeBox.innerHTML=['all',...new Set(items.flatMap(x=>x.themes||[]))].map(v=>`<button onclick="setExprTheme('${v}')" class="text-xs px-2.5 py-1.5 rounded-lg whitespace-nowrap ${selectedExprTheme===v?'bg-[#78829c] text-white':'bg-[#f4efe8] text-[#5c534c] border border-[#e5dfd7]'}">${v==='all'?'すべて':escapeHtml(v)}</button>`).join('');
+            const themeScroll = themeBox ? themeBox.scrollLeft : 0;
+            if(themeBox) themeBox.innerHTML=['all',...new Set(items.flatMap(x=>x.themes||[]))].map(v=>`<button onclick="setExprTheme('${v}')" class="text-xs px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 ${selectedExprTheme===v?'bg-[#78829c] text-white':'bg-[#f4efe8] text-[#5c534c] border border-[#e5dfd7]'}">${v==='all'?'すべて':escapeHtml(v)}</button>`).join('');
+            if (themeBox) themeBox.scrollLeft = themeScroll;
             const filtered = items.filter(item => (selectedExprTheme==='all'||(item.themes||[]).includes(selectedExprTheme)) && (!query || searchText(item).includes(query)));
             const container = document.getElementById('expressions-list-container');
             
@@ -1616,7 +1649,6 @@
             if (!fromRelated) detailModalHistory = [];
             const item = rawDatabase.find(i => i.id === id);
             if (!item) return;
-            document.getElementById('modal-tags-container').innerHTML = '';
             const st = appData.itemsState[id];
             const isStudyTarget = true;
             const studyBadge = item.type === 'word' ? (isStudyTarget ? '<span class="text-[10px] px-2 py-1 rounded-md bg-[#e0ebdf] text-[#34533b]">暗記対象</span>' : '<span class="text-[10px] px-2 py-1 rounded-md bg-[#ece7df] text-[#615b53]">暗記対象</span>') : '';
@@ -1689,14 +1721,50 @@
             html += `<div class="pt-2 border-t border-[#e5dfd7] text-left"><div class="text-xs font-bold text-[#7c736c] uppercase mb-1">学習ステータス (次回復習: ${reviewTimeStr}${fsrsInfo})</div><div class="grid grid-cols-3 gap-2 mb-3"><button onclick="updateItemStatus('${id}', 'new')" class="py-2 text-xs font-bold rounded-xl border ${st.status === 'new' ? 'bg-[#eae4dc] text-[#2b2927] border-[#dcd6ce]' : 'bg-[#f4efe8] text-[#7c736c] border-[#e5dfd7]'}">未学習</button><button onclick="updateItemStatus('${id}', 'learning')" class="py-2 text-xs font-bold rounded-xl border ${st.status === 'learning' ? 'bg-[#fef3c7] text-[#92400e] border-[#f59e0b]' : 'bg-[#f4efe8] text-[#7c736c] border-[#e5dfd7]'}">学習中</button><button onclick="updateItemStatus('${id}', 'mastered')" class="py-2 text-xs font-bold rounded-xl border ${isMastered ? 'bg-[#78829c] text-white border-[#68728c]' : 'bg-[#f4efe8] text-[#7c736c] border-[#e5dfd7]'}">完全習得</button></div></div>`;
 
             document.getElementById('modal-body-content').innerHTML = html;
-            document.getElementById('detail-modal').classList.remove('hidden');
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            const pane = modal.querySelector('.overflow-y-auto');
+            if (pane) pane.scrollTop = 0;
         }
 
         function dismissDetailModal() {
+            stopFlashcardSpeech();
             detailModalHistory = [];
             document.getElementById('detail-modal').classList.add('hidden');
         }
 
+        // Edge swipe closes the detail sheet, not the entire app.
+        const detailOverlay = document.getElementById('detail-modal');
+        let detailSwipe = null;
+        detailOverlay.addEventListener('touchstart', e => {
+            const t = e.touches[0];
+            detailSwipe = e.touches.length === 1 && t.clientX <= 28
+                ? {x:t.clientX, y:t.clientY, id:t.identifier, horizontal:false} : null;
+        }, {passive:true});
+        detailOverlay.addEventListener('touchmove', e => {
+            if (!detailSwipe || e.touches.length !== 1) { detailSwipe = null; return; }
+            const t = e.touches[0];
+            if (t.identifier !== detailSwipe.id) { detailSwipe = null; return; }
+            const dx = t.clientX-detailSwipe.x, dy = Math.abs(t.clientY-detailSwipe.y);
+            if (!detailSwipe.horizontal && (dy > 16 && dy >= Math.abs(dx) || dx < -12)) { detailSwipe = null; return; }
+            if (dx > 14 && dx > dy*1.5) detailSwipe.horizontal = true;
+            if (detailSwipe.horizontal && e.cancelable) e.preventDefault();
+        }, {passive:false});
+        detailOverlay.addEventListener('touchend', e => {
+            const start = detailSwipe; detailSwipe = null;
+            if (!start) return;
+            const t = Array.from(e.changedTouches).find(x => x.identifier === start.id);
+            if (!t) return;
+            const dx=t.clientX-start.x, dy=Math.abs(t.clientY-start.y);
+            if (dx >= 70 && dx > dy*1.5) {
+                if (e.cancelable) e.preventDefault();
+                dismissDetailModal();
+            }
+        }, {passive:false});
+        detailOverlay.addEventListener('touchcancel', () => { detailSwipe = null; });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && !detailOverlay.classList.contains('hidden')) dismissDetailModal();
+        });
         function closeModal() {
             const prev = detailModalHistory.pop();
             if (prev) {
@@ -2027,13 +2095,13 @@
         function getFlashcardBackExamples(item) {
             const examples = [];
             if (!item) return examples;
-            for (const f of (item.forms || [])) {
-                const entries = Array.isArray(f.examples) && f.examples.length ? f.examples : (f.example ? [{example: f.example}] : []);
+            const forms = Number.isInteger(item.reviewIndex) ? [item.forms?.[item.reviewIndex]].filter(Boolean) : (item.forms || []);
+            for (const f of forms) {
+                const entries = Array.isArray(f.usageGroups) ? f.usageGroups.flatMap(g => g.examples || []) : (Array.isArray(f.examples) && f.examples.length ? f.examples : (f.example ? [{example: f.example}] : []));
                 for (const e of entries) {
                     if (e && typeof e.example === 'string' && e.example.trim()) examples.push(e.example.trim());
                 }
             }
-            for (const e of item.tipExamples || []) if(e.example) examples.push(e.example);
             if (!examples.length && item.example) examples.push(item.example);
             return [...new Set(examples)];
         }
