@@ -4239,5 +4239,811 @@ const rawDatabase = [
     "themes": [
       "反応"
     ]
+  },
+  {
+    "id": "daily_20261217_go_get",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "I'll go get + 名詞",
+    "japanese": "〜を取りに行くよ／〜を取ってくるね",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "〜を取りに行くよ／〜を取ってくるね",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "例文",
+        "formName": "例文",
+        "example": "I'll go get some water.",
+        "exampleJa": "水を取ってくるね。",
+        "speechText": "I'll go get some water.",
+        "examples": [
+          {
+            "example": "I'll go get some water.",
+            "exampleJa": "水を取ってくるね。"
+          },
+          {
+            "example": "I'll go get my phone.",
+            "exampleJa": "スマホを取ってくるね。"
+          },
+          {
+            "example": "I'll go get a towel.",
+            "exampleJa": "タオルを取ってくるね。"
+          }
+        ]
+      }
+    ],
+    "example": "I'll go get some water.",
+    "exampleJa": "水を取ってくるね。",
+    "newDailyExpressions": true,
+    "themes": [
+      "行動"
+    ],
+    "plainFormHeadings": true
+  },
+  {
+    "id": "daily_20261217_while",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "文 + while + 文",
+    "japanese": "…している間に〜する／…しながら〜する",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "…している間に〜する／…しながら〜する",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "現在形",
+        "formName": "現在形",
+        "example": "I listen to music while I cook.",
+        "exampleJa": "料理をしながら音楽を聴く。",
+        "speechText": "I listen to music while I cook.",
+        "examples": [
+          {
+            "example": "I listen to music while I cook.",
+            "exampleJa": "料理をしながら音楽を聴く。"
+          }
+        ],
+        "reviewKey": "form1",
+        "reviewPattern": "文 + while + 文",
+        "reviewMeaning": "…している間に〜する／…しながら〜する"
+      },
+      {
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "I fell asleep while I was watching TV.",
+        "exampleJa": "テレビを見ている間に寝落ちした。",
+        "speechText": "I fell asleep while I was watching TV.",
+        "examples": [
+          {
+            "example": "I fell asleep while I was watching TV.",
+            "exampleJa": "テレビを見ている間に寝落ちした。"
+          }
+        ],
+        "reviewKey": "form2",
+        "reviewPattern": "文 + while + 文",
+        "reviewMeaning": "…している間に〜する／…しながら〜する"
+      },
+      {
+        "label": "未来形",
+        "formName": "未来形",
+        "example": "I'll eat this while I'm waiting.",
+        "exampleJa": "待っている間にこれを食べよう。",
+        "speechText": "I'll eat this while I'm waiting.",
+        "examples": [
+          {
+            "example": "I'll eat this while I'm waiting.",
+            "exampleJa": "待っている間にこれを食べよう。"
+          },
+          {
+            "example": "I'll take a shower while you're sleeping.",
+            "exampleJa": "あなたが寝ている間にシャワーを浴びるね。"
+          }
+        ],
+        "reviewKey": "form3",
+        "reviewPattern": "文 + while + 文",
+        "reviewMeaning": "…している間に〜する／…しながら〜する"
+      }
+    ],
+    "example": "I listen to music while I cook.",
+    "exampleJa": "料理をしながら音楽を聴く。",
+    "newDailyExpressions": true,
+    "themes": [
+      "時間・頻度"
+    ],
+    "plainFormHeadings": true,
+    "beginnerTip": "while の前後で主語が異なっても使える。また、未来のことでも while の後ろは基本的に現在形を使う。",
+    "splitReview": true
+  },
+  {
+    "id": "daily_20261217_want_person",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "I want + 人 + to + 動詞",
+    "japanese": "人に〜してほしい",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "人に〜してほしい",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "現在形",
+        "formName": "現在形",
+        "example": "I want you to stay here.",
+        "exampleJa": "ここにいてほしい。",
+        "speechText": "I want you to stay here.",
+        "examples": [
+          {
+            "example": "I want you to stay here.",
+            "exampleJa": "ここにいてほしい。"
+          },
+          {
+            "example": "I want him to check my app.",
+            "exampleJa": "彼に私のアプリを確認してほしい。"
+          }
+        ]
+      },
+      {
+        "label": "三人称単数現在",
+        "formName": "三人称単数現在",
+        "example": "She wants me to go with her.",
+        "exampleJa": "彼女は私に一緒に来てほしいと思っている。",
+        "speechText": "She wants me to go with her.",
+        "examples": [
+          {
+            "example": "She wants me to go with her.",
+            "exampleJa": "彼女は私に一緒に来てほしいと思っている。"
+          }
+        ]
+      },
+      {
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "I wanted you to come.",
+        "exampleJa": "来てほしかった。",
+        "speechText": "I wanted you to come.",
+        "examples": [
+          {
+            "example": "I wanted you to come.",
+            "exampleJa": "来てほしかった。"
+          }
+        ]
+      },
+      {
+        "label": "否定形",
+        "formName": "否定形",
+        "example": "I don't want you to worry.",
+        "exampleJa": "心配してほしくない。",
+        "speechText": "I don't want you to worry.",
+        "examples": [
+          {
+            "example": "I don't want you to worry.",
+            "exampleJa": "心配してほしくない。"
+          }
+        ]
+      }
+    ],
+    "example": "I want you to stay here.",
+    "exampleJa": "ここにいてほしい。",
+    "newDailyExpressions": true,
+    "themes": [
+      "気持ち・感情"
+    ],
+    "plainFormHeadings": true,
+    "beginnerTip": "人を表す部分には me / you / him / her / us / them を使う。",
+    "meaningRows": [
+      [
+        "肯定",
+        "人に〜してほしい"
+      ],
+      [
+        "否定",
+        "人に〜してほしくない"
+      ]
+    ]
+  },
+  {
+    "id": "daily_20261217_be_done",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "be done",
+    "japanese": "終わった／済んだ",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "終わった／済んだ",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "現在形",
+        "formName": "現在形",
+        "example": "I'm done.",
+        "exampleJa": "終わったよ。",
+        "speechText": "I'm done.",
+        "examples": [
+          {
+            "example": "I'm done.",
+            "exampleJa": "終わったよ。"
+          },
+          {
+            "example": "I'm done for now.",
+            "exampleJa": "ひとまず終わりにしよう。"
+          },
+          {
+            "example": "Are you done?",
+            "exampleJa": "もう終わった？"
+          }
+        ],
+        "reviewKey": "form1",
+        "reviewPattern": "be done",
+        "reviewMeaning": "終わった／済んだ"
+      },
+      {
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "I was done by noon.",
+        "exampleJa": "お昼までには終わっていた。",
+        "speechText": "I was done by noon.",
+        "examples": [
+          {
+            "example": "I was done by noon.",
+            "exampleJa": "お昼までには終わっていた。"
+          }
+        ],
+        "reviewKey": "form2",
+        "reviewPattern": "be done",
+        "reviewMeaning": "終わった／済んだ"
+      }
+    ],
+    "example": "I'm done.",
+    "exampleJa": "終わったよ。",
+    "newDailyExpressions": true,
+    "themes": [
+      "行動"
+    ],
+    "plainFormHeadings": true,
+    "beginnerTip": "for now を付けると「とりあえず今は」という意味が加わる。",
+    "splitReview": true
+  },
+  {
+    "id": "daily_20261217_but_first",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "But first, ～",
+    "japanese": "でも、その前に〜／でも、まずは〜",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "でも、その前に〜／でも、まずは〜",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "例文",
+        "formName": "例文",
+        "example": "But first, I'll take a shower.",
+        "exampleJa": "でも、その前にシャワーを浴びよう。",
+        "speechText": "But first, I'll take a shower.",
+        "examples": [
+          {
+            "example": "But first, I'll take a shower.",
+            "exampleJa": "でも、その前にシャワーを浴びよう。"
+          },
+          {
+            "example": "But first, I need to eat something.",
+            "exampleJa": "でも、まずは何か食べなきゃ。"
+          },
+          {
+            "example": "But first, let's take a break.",
+            "exampleJa": "でも、その前に休憩しよう。"
+          }
+        ]
+      }
+    ],
+    "example": "But first, I'll take a shower.",
+    "exampleJa": "でも、その前にシャワーを浴びよう。",
+    "newDailyExpressions": true,
+    "themes": [
+      "時間・頻度"
+    ],
+    "plainFormHeadings": true
+  },
+  {
+    "id": "daily_20261217_best",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "do + 人(所有格) + best",
+    "japanese": "頑張る／最善を尽くす",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "頑張る／最善を尽くす",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "未来形",
+        "formName": "未来形",
+        "example": "I'll do my best.",
+        "exampleJa": "頑張るね。",
+        "speechText": "I'll do my best.",
+        "examples": [
+          {
+            "example": "I'll do my best.",
+            "exampleJa": "頑張るね。"
+          }
+        ]
+      },
+      {
+        "label": "現在形",
+        "formName": "現在形",
+        "example": "She always does her best.",
+        "exampleJa": "彼女はいつも精一杯頑張っている。",
+        "speechText": "She always does her best.",
+        "examples": [
+          {
+            "example": "She always does her best.",
+            "exampleJa": "彼女はいつも精一杯頑張っている。"
+          }
+        ]
+      },
+      {
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "I did my best.",
+        "exampleJa": "精一杯頑張ったよ。",
+        "speechText": "I did my best.",
+        "examples": [
+          {
+            "example": "I did my best.",
+            "exampleJa": "精一杯頑張ったよ。"
+          }
+        ]
+      },
+      {
+        "label": "ing形",
+        "formName": "ing形",
+        "example": "I'm doing my best.",
+        "exampleJa": "精一杯頑張っているよ。",
+        "speechText": "I'm doing my best.",
+        "examples": [
+          {
+            "example": "I'm doing my best.",
+            "exampleJa": "精一杯頑張っているよ。"
+          }
+        ]
+      }
+    ],
+    "example": "I'll do my best.",
+    "exampleJa": "頑張るね。",
+    "newDailyExpressions": true,
+    "themes": [
+      "行動"
+    ],
+    "plainFormHeadings": true,
+    "beginnerTip": "所有格の部分は主語に合わせて my / your / his / her / our / their に変える。"
+  },
+  {
+    "id": "daily_20261217_put_in",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "put A in B",
+    "japanese": "AをBの中に入れる",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "AをBの中に入れる",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "現在形",
+        "formName": "現在形",
+        "example": "I always put my keys in my bag.",
+        "exampleJa": "いつも鍵をバッグに入れている。",
+        "speechText": "I always put my keys in my bag.",
+        "examples": [
+          {
+            "example": "I always put my keys in my bag.",
+            "exampleJa": "いつも鍵をバッグに入れている。"
+          }
+        ]
+      },
+      {
+        "label": "三人称単数現在",
+        "formName": "三人称単数現在",
+        "example": "She puts her phone in her pocket.",
+        "exampleJa": "彼女はスマホをポケットに入れる。",
+        "speechText": "She puts her phone in her pocket.",
+        "examples": [
+          {
+            "example": "She puts her phone in her pocket.",
+            "exampleJa": "彼女はスマホをポケットに入れる。"
+          }
+        ]
+      },
+      {
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "I put the milk in the fridge.",
+        "exampleJa": "牛乳を冷蔵庫に入れた。",
+        "speechText": "I put the milk in the fridge.",
+        "examples": [
+          {
+            "example": "I put the milk in the fridge.",
+            "exampleJa": "牛乳を冷蔵庫に入れた。"
+          }
+        ]
+      },
+      {
+        "label": "過去分詞",
+        "formName": "過去分詞",
+        "example": "I've already put it in the drawer.",
+        "exampleJa": "もう引き出しに入れたよ。",
+        "speechText": "I've already put it in the drawer.",
+        "examples": [
+          {
+            "example": "I've already put it in the drawer.",
+            "exampleJa": "もう引き出しに入れたよ。"
+          }
+        ]
+      },
+      {
+        "label": "ing形",
+        "formName": "ing形",
+        "example": "I'm putting my clothes in the suitcase.",
+        "exampleJa": "服をスーツケースに入れているところ。",
+        "speechText": "I'm putting my clothes in the suitcase.",
+        "examples": [
+          {
+            "example": "I'm putting my clothes in the suitcase.",
+            "exampleJa": "服をスーツケースに入れているところ。"
+          }
+        ]
+      }
+    ],
+    "example": "I always put my keys in my bag.",
+    "exampleJa": "いつも鍵をバッグに入れている。",
+    "newDailyExpressions": true,
+    "themes": [
+      "行動"
+    ],
+    "plainFormHeadings": true,
+    "relatedIds": [
+      "daily_20261217_put"
+    ]
+  },
+  {
+    "id": "daily_20261217_put",
+    "type": "word",
+    "partOfSpeech": [
+      "動詞"
+    ],
+    "category": "日常動作",
+    "english": "put",
+    "japanese": "置く／入れる",
+    "senses": [
+      {
+        "pos": "動詞",
+        "meaning": "置く／入れる",
+        "category": "日常動作"
+      }
+    ],
+    "forms": [
+      {
+        "label": "原形・現在形",
+        "formName": "put",
+        "example": "I put my phone here every night.",
+        "exampleJa": "毎晩ここにスマホを置く。",
+        "speechText": "I put my phone here every night.",
+        "examples": [
+          {
+            "example": "I put my phone here every night.",
+            "exampleJa": "毎晩ここにスマホを置く。"
+          },
+          {
+            "example": "Where should I put this?",
+            "exampleJa": "これ、どこに置けばいい？"
+          }
+        ]
+      },
+      {
+        "label": "三人称単数現在（puts）",
+        "formName": "puts",
+        "example": "He always puts his keys here.",
+        "exampleJa": "彼はいつもここに鍵を置く。",
+        "speechText": "He always puts his keys here.",
+        "examples": [
+          {
+            "example": "He always puts his keys here.",
+            "exampleJa": "彼はいつもここに鍵を置く。"
+          }
+        ]
+      },
+      {
+        "label": "過去形（put）",
+        "formName": "put",
+        "example": "I put it on the table.",
+        "exampleJa": "テーブルの上に置いたよ。",
+        "speechText": "I put it on the table.",
+        "examples": [
+          {
+            "example": "I put it on the table.",
+            "exampleJa": "テーブルの上に置いたよ。"
+          }
+        ]
+      },
+      {
+        "label": "過去分詞（put）",
+        "formName": "put",
+        "example": "I've already put it away.",
+        "exampleJa": "もう片付けたよ。",
+        "speechText": "I've already put it away.",
+        "examples": [
+          {
+            "example": "I've already put it away.",
+            "exampleJa": "もう片付けたよ。"
+          }
+        ]
+      },
+      {
+        "label": "ing形（putting）",
+        "formName": "putting",
+        "example": "I'm putting everything back.",
+        "exampleJa": "全部元の場所に戻しているところ。",
+        "speechText": "I'm putting everything back.",
+        "examples": [
+          {
+            "example": "I'm putting everything back.",
+            "exampleJa": "全部元の場所に戻しているところ。"
+          }
+        ]
+      }
+    ],
+    "example": "I put my phone here every night.",
+    "exampleJa": "毎晩ここにスマホを置く。",
+    "newDailyExpressions": true,
+    "themes": [
+      "行動"
+    ],
+    "plainFormHeadings": true,
+    "patternWord": true,
+    "inflections": [
+      "put",
+      "put",
+      "putting"
+    ],
+    "relatedIds": [
+      "daily_20261217_put_in"
+    ]
+  },
+  {
+    "id": "daily_20261217_going_to",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "be going to + 動詞",
+    "japanese": "〜するつもり／これから〜する／〜する予定",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "〜するつもり／これから〜する／〜する予定",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "現在形",
+        "formName": "現在形",
+        "example": "I'm going to take a shower.",
+        "exampleJa": "これからシャワーを浴びるよ。",
+        "speechText": "I'm going to take a shower.",
+        "examples": [
+          {
+            "example": "I'm going to take a shower.",
+            "exampleJa": "これからシャワーを浴びるよ。"
+          },
+          {
+            "example": "I'm gonna go to bed.",
+            "exampleJa": "もう寝るね。"
+          },
+          {
+            "example": "Are you gonna eat that?",
+            "exampleJa": "それ食べるの？"
+          }
+        ],
+        "reviewKey": "form1",
+        "reviewPattern": "be going to + 動詞",
+        "reviewMeaning": "〜するつもり／これから〜する／〜する予定"
+      },
+      {
+        "label": "三人称単数現在",
+        "formName": "三人称単数現在",
+        "example": "She's gonna come over tomorrow.",
+        "exampleJa": "彼女は明日うちに来る予定だよ。",
+        "speechText": "She's gonna come over tomorrow.",
+        "examples": [
+          {
+            "example": "She's gonna come over tomorrow.",
+            "exampleJa": "彼女は明日うちに来る予定だよ。"
+          }
+        ],
+        "reviewKey": "form2",
+        "reviewPattern": "be going to + 動詞",
+        "reviewMeaning": "〜するつもり／これから〜する／〜する予定"
+      },
+      {
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "I was going to call you.",
+        "exampleJa": "電話するつもりだったんだ。",
+        "speechText": "I was going to call you.",
+        "examples": [
+          {
+            "example": "I was going to call you.",
+            "exampleJa": "電話するつもりだったんだ。"
+          }
+        ],
+        "reviewKey": "form3",
+        "reviewPattern": "be going to + 動詞",
+        "reviewMeaning": "〜するつもり／これから〜する／〜する予定"
+      },
+      {
+        "label": "否定形",
+        "formName": "否定形",
+        "example": "I'm not gonna go out today.",
+        "exampleJa": "今日は出かけないつもりだよ。",
+        "speechText": "I'm not gonna go out today.",
+        "examples": [
+          {
+            "example": "I'm not gonna go out today.",
+            "exampleJa": "今日は出かけないつもりだよ。"
+          }
+        ],
+        "reviewKey": "form4",
+        "reviewPattern": "be going to + 動詞",
+        "reviewMeaning": "〜するつもり／これから〜する／〜する予定"
+      }
+    ],
+    "example": "I'm going to take a shower.",
+    "exampleJa": "これからシャワーを浴びるよ。",
+    "newDailyExpressions": true,
+    "themes": [
+      "思考・判断"
+    ],
+    "plainFormHeadings": true,
+    "beginnerTip": "going to のくだけた話し言葉は gonna。以前から考えている予定や、これからしようとしている行動を表す。",
+    "splitReview": true,
+    "meaningRows": [
+      [
+        "肯定",
+        "〜するつもり／これから〜する／〜する予定"
+      ],
+      [
+        "否定",
+        "〜するつもりはない"
+      ]
+    ]
+  },
+  {
+    "id": "daily_20261217_hurt",
+    "type": "expression",
+    "partOfSpeech": [
+      "表現"
+    ],
+    "category": "文の型",
+    "english": "体の部位 + hurt(s)",
+    "japanese": "〜が痛い",
+    "senses": [
+      {
+        "pos": "表現",
+        "meaning": "〜が痛い",
+        "category": "文の型"
+      }
+    ],
+    "forms": [
+      {
+        "label": "現在形",
+        "formName": "現在形",
+        "example": "My stomach hurts.",
+        "exampleJa": "お腹が痛い。",
+        "speechText": "My stomach hurts.",
+        "examples": [
+          {
+            "example": "My stomach hurts.",
+            "exampleJa": "お腹が痛い。"
+          },
+          {
+            "example": "My ears hurt.",
+            "exampleJa": "耳が痛い。"
+          },
+          {
+            "example": "Does your head hurt?",
+            "exampleJa": "頭が痛いの？"
+          }
+        ],
+        "reviewKey": "form1",
+        "reviewPattern": "体の部位 + hurt(s)",
+        "reviewMeaning": "〜が痛い"
+      },
+      {
+        "label": "過去形",
+        "formName": "過去形",
+        "example": "My lower back hurt yesterday.",
+        "exampleJa": "昨日は腰が痛かった。",
+        "speechText": "My lower back hurt yesterday.",
+        "examples": [
+          {
+            "example": "My lower back hurt yesterday.",
+            "exampleJa": "昨日は腰が痛かった。"
+          }
+        ],
+        "reviewKey": "form2",
+        "reviewPattern": "体の部位 + hurt(s)",
+        "reviewMeaning": "〜が痛い"
+      },
+      {
+        "label": "ing形",
+        "formName": "ing形",
+        "example": "My neck is still hurting.",
+        "exampleJa": "まだ首が痛い。",
+        "speechText": "My neck is still hurting.",
+        "examples": [
+          {
+            "example": "My neck is still hurting.",
+            "exampleJa": "まだ首が痛い。"
+          }
+        ],
+        "reviewKey": "form3",
+        "reviewPattern": "体の部位 + hurt(s)",
+        "reviewMeaning": "〜が痛い"
+      }
+    ],
+    "example": "My stomach hurts.",
+    "exampleJa": "お腹が痛い。",
+    "newDailyExpressions": true,
+    "themes": [
+      "体調・状態"
+    ],
+    "plainFormHeadings": true,
+    "beginnerTip": "痛む部位が単数なら hurts、複数なら hurt を使う。過去形はどちらも hurt。",
+    "splitReview": true
   }
 ];
