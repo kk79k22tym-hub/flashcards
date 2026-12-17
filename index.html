@@ -70,8 +70,19 @@
         /* Weak practice keeps the same action-bar footprint as regular practice. */
         #flashcard-modal.weak-practice-mode #flashcard-action-bar { visibility: hidden; pointer-events: none; }
         #flashcard-modal.free-practice-mode #flashcard-card-body { touch-action: pan-y; }
-        .review-example-answer { background:#e3ebdf; border:1px solid #799b80; border-radius:8px; padding:5px 7px; }
-        .review-example-answer .review-example-english { font-weight:700; }
+        /* Paint the answer highlight behind its existing row without affecting layout,
+           font weight, line breaks, spacing, or the audio button position. */
+        .review-example-answer { position:relative; isolation:isolate; }
+        .review-example-answer::before {
+            content:"";
+            position:absolute;
+            inset:0 -5px;
+            border:1px solid #799b80;
+            border-radius:8px;
+            background:#e3ebdf;
+            pointer-events:none;
+            z-index:-1;
+        }
     </style>
 </head>
 <body class="min-h-screen pb-24">
@@ -773,39 +784,110 @@
         }
 
         const reviewParentKey = item => item.parentId || item.id;
-        function spreadReviewOrder(items, previousKey = null) {
-            const remaining = shuffleItems(items);
-            const ordered = [];
-            while (remaining.length) {
-                const counts = new Map();
-                for (const item of remaining) {
-                    const key=reviewParentKey(item); counts.set(key,(counts.get(key)||0)+1);
+        const REVIEW_PARENT_GAP = 3;
+        let recentStudyParents = [];
+        let initialStudyQueueLength = 0;
+
+        function rememberReviewParent(recent, key) {
+            recent.push(key);
+            if (recent.length > REVIEW_PARENT_GAP) recent.shift();
+        }
+
+        function groupReviewUnits(items) {
+            const groups = new Map();
+            for (const item of shuffleItems(items)) {
+                const key = reviewParentKey(item);
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(item);
+            }
+            return groups;
+        }
+
+        // Draw new units from different parent cards before adding another
+        // unit from a parent already selected. Each pass is independently shuffled.
+        function drawFreshReviewUnits(items, limit) {
+            const groups = groupReviewUnits(items);
+            const selected = [];
+            while (groups.size && selected.length < limit) {
+                for (const key of shuffleItems([...groups.keys()])) {
+                    const bucket = groups.get(key);
+                    selected.push(bucket.shift());
+                    if (!bucket.length) groups.delete(key);
+                    if (selected.length >= limit) break;
                 }
-                const alternatives=remaining.map((item,i)=>i).filter(i=>reviewParentKey(remaining[i])!==previousKey);
-                const pool=alternatives.length?alternatives:remaining.map((item,i)=>i);
-                // Prefer choices that still allow the rest to alternate. Random tie/order comes from the initial shuffle.
-                const feasible=pool.filter(i=>{
-                    const key=reviewParentKey(remaining[i]); const n=remaining.length-1;
-                    for (const [k,c] of counts) {
-                        const rest=c-(k===key?1:0);
-                        if (rest>Math.floor((n+(k===key?0:1))/2)) return false;
-                    }
-                    return true;
-                });
-                const index=feasible.length?feasible[0]:pool.reduce((best,i)=>counts.get(reviewParentKey(remaining[i]))>counts.get(reviewParentKey(remaining[best]))?i:best,pool[0]);
-                const item=remaining.splice(index,1)[0]; ordered.push(item); previousKey=reviewParentKey(item);
+            }
+            return selected;
+        }
+
+        function selectFreshReviewUnits(items, limit, mode) {
+            const count = Math.min(items.length, Math.max(0, limit));
+            if (mode !== 'both') return drawFreshReviewUnits(items, count);
+            const words = items.filter(item => item.type === 'word');
+            const expressions = items.filter(item => item.type === 'expression');
+            // Retain the existing balanced word/expression intake, not a fixed
+            // alternating display order. Fill unused places from the other type.
+            const expressionCount = Math.min(expressions.length, Math.max(Math.ceil(count / 2), count - words.length));
+            return [
+                ...drawFreshReviewUnits(expressions, expressionCount),
+                ...drawFreshReviewUnits(words, count - expressionCount)
+            ];
+        }
+
+        // Randomly select a parent group, avoiding the last three parents where
+        // the available units permit it. Relax the gap instead of stopping or
+        // adding a card which is not due. Preserve every input unit exactly once.
+        function spreadReviewOrder(items, previousKeys = [], preferredIds = null) {
+            const groups = groupReviewUnits(items);
+            const recent = previousKeys.slice(-REVIEW_PARENT_GAP);
+            const ordered = [];
+            let remaining = items.length;
+            while (remaining > 0) {
+                const keys = [...groups.keys()];
+                const previous = recent[recent.length - 1];
+                const alternatives = keys.filter(key => key !== previous);
+                let pool = alternatives.length ? alternatives : keys;
+                // When possible, avoid choices that would make adjacent repeats
+                // unavoidable later in the round.
+                const n = remaining - 1;
+                const feasible = pool.filter(key => keys.every(other => {
+                    const rest = groups.get(other).length - (other === key ? 1 : 0);
+                    return rest <= Math.floor((n + (other === key ? 0 : 1)) / 2);
+                }));
+                if (feasible.length) pool = feasible;
+                // Relax the recent-history window only as much as is necessary.
+                for (let gap = Math.min(REVIEW_PARENT_GAP, recent.length); gap > 0; gap--) {
+                    const distant = pool.filter(key => !recent.slice(-gap).includes(key));
+                    if (distant.length) { pool = distant; break; }
+                }
+                // Due reviews have priority among comparably spaced options.
+                // Eligible new units may fill a gap to prevent A-B-A-B runs.
+                if (preferredIds) {
+                    const duePool = pool.filter(key => groups.get(key).some(item => preferredIds.has(item.id)));
+                    if (duePool.length) pool = duePool;
+                }
+                const key = pool[randomIndex(pool.length)];
+                const bucket = groups.get(key);
+                const dueIndices = preferredIds ? bucket.map((item,i) => preferredIds.has(item.id) ? i : -1).filter(i => i >= 0) : [];
+                const index = dueIndices.length ? dueIndices[randomIndex(dueIndices.length)] : randomIndex(bucket.length);
+                const item = bucket.splice(index,1)[0];
+                if (!bucket.length) groups.delete(key);
+                ordered.push(item);
+                rememberReviewParent(recent,key);
+                remaining--;
             }
             return ordered;
         }
+
         function orderStudyQueue(due, fresh=[]) {
             let previous=[];
             try { previous=JSON.parse(sessionStorage.getItem('flashcards_last_start_order')||'[]'); } catch (_) {}
+            if (!Array.isArray(previous)) previous=[];
             let candidate=[];
-            const prefixLength=Math.min(3,due.length+fresh.length,previous.length);
+            const eligible = [...due, ...fresh];
+            const dueIds = new Set(due.map(item => item.id));
+            const prefixLength=Math.min(3,eligible.length,previous.length);
             for(let attempt=0;attempt<20;attempt++) {
-                const first=spreadReviewOrder(due);
-                const second=spreadReviewOrder(fresh,first.length?reviewParentKey(first[first.length-1]):null);
-                candidate=[...first,...second];
+                candidate=spreadReviewOrder(eligible,recentStudyParents,dueIds);
                 if(!prefixLength || !candidate.slice(0,prefixLength).every((item,i)=>item.id===previous[i])) break;
             }
             try { sessionStorage.setItem('flashcards_last_start_order',JSON.stringify(candidate.map(item=>item.id))); } catch (_) {}
@@ -1103,9 +1185,9 @@
         let isFreePractice=false;
         let freeQueue=[], freeIndex=0, freeRound=1, freeFlipped=false;
         let freeTouch=null, freeSuppressClickUntil=0;
-        function makeFreeRound(previous=null) {
+        function makeFreeRound(previousKeys=[]) {
             const units=activeStudyCards().filter(u=>collectReviewExamples(u).length);
-            const ordered=spreadReviewOrder(units,previous?reviewParentKey(previous):null);
+            const ordered=spreadReviewOrder(units,previousKeys);
             return ordered.map(unit=>({unit,prompt:chooseReviewExample(unit,false)}));
         }
         function startFreeFlashcards() {
@@ -1138,8 +1220,8 @@
             const index=freeIndex+delta;
             if(index<0) return;
             if(index>=freeQueue.length) {
-                const previous=freeQueue[freeIndex].unit;
-                freeQueue=makeFreeRound(previous); freeRound++; freeIndex=0;
+                const previousKeys=freeQueue.slice(-REVIEW_PARENT_GAP).map(entry=>reviewParentKey(entry.unit));
+                freeQueue=makeFreeRound(previousKeys); freeRound++; freeIndex=0;
             } else freeIndex=index;
             freeFlipped=false; renderFreeFlashcard();
         }
@@ -1193,18 +1275,7 @@
                 });
 
                 const remainingNew = Math.max(0, newCardsPerDay(now) - introducedTodayCount());
-                let orderedNew = newItems;
-                if (studyMode === 'both') {
-                    // In the combined mode, alternate across types rather than exhausting all patterns first.
-                    const wordNew = newItems.filter(item => item.type === 'word');
-                    const expressionNew = newItems.filter(item => item.type === 'expression');
-                    orderedNew = [];
-                    while (wordNew.length || expressionNew.length) {
-                        if (expressionNew.length) orderedNew.push(expressionNew.shift());
-                        if (wordNew.length) orderedNew.push(wordNew.shift());
-                    }
-                }
-                const selectedNew = orderedNew.slice(0, remainingNew);
+                const selectedNew = selectFreshReviewUnits(newItems, remainingNew, studyMode);
                 flashcardQueue = orderStudyQueue(dueItems, selectedNew);
 
                 if (flashcardQueue.length === 0) {
@@ -1216,6 +1287,7 @@
             }
 
             currentCardIndex = 0;
+            initialStudyQueueLength = flashcardQueue.length;
             isCardFlipped = false;
             document.getElementById('flashcard-modal').classList.remove('hidden');
             renderCurrentFlashcard();
@@ -1238,7 +1310,11 @@
         function handleCardBodyClick(e) {
             if (isFreePractice) {
                 if (Date.now()<freeSuppressClickUntil || e.target.closest('button')) return;
-                e.stopPropagation(); freeFlipped=!freeFlipped; renderFreeFlashcard(); return;
+                e.stopPropagation();
+                freeFlipped=!freeFlipped;
+                renderFreeFlashcard();
+                if (freeFlipped) playSpeechSequence([freeQueue[freeIndex].prompt.english]);
+                return;
             }
             if (isDedicatedWeakPractice && weakTapDragged) return;
             if (!isCardFlipped) flipFlashcard(e);
@@ -1258,8 +1334,15 @@
                 startFlashcards();
                 return;
             }
+            // Relearning units stay behind the initially scheduled cards, as
+            // before. Only their display order is spread among different parents.
+            if (currentCardIndex >= initialStudyQueueLength && currentCardIndex < flashcardQueue.length - 1) {
+                const tail = spreadReviewOrder(flashcardQueue.slice(currentCardIndex), recentStudyParents);
+                flashcardQueue.splice(currentCardIndex, tail.length, ...tail);
+            }
             isCardFlipped = false;
             const item = flashcardQueue[currentCardIndex];
+            rememberReviewParent(recentStudyParents,reviewParentKey(item));
             currentReviewExample=chooseReviewExample(item);
             const st = appData.itemsState[item.id];
             // A card becomes quiz-eligible as soon as it has actually appeared in flashcards.
@@ -1366,7 +1449,8 @@
             backHtml += `</div>`;
             const flashcardBody = document.getElementById('flashcard-card-body');
             flashcardBody.innerHTML = backHtml;
-            // Stop any front audio; the answer side is manual only.
+            // End any earlier playback. Only the prompted English example is
+            // spoken automatically, on the user's answer-reveal gesture.
             stopFlashcardSpeech();
             flashcardBody.scrollTop = 0;
             requestAnimationFrame(() => { if (isCardFlipped) flashcardBody.scrollTop = 0; });
@@ -1377,6 +1461,7 @@
                 <button onclick="handleFlashcardResult('unsure')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold py-3 rounded-2xl text-sm border border-amber-300 transition">Unsure</button>
                 <button onclick="handleFlashcardResult('got_it')" class="bg-[#e8f8f1] hover:bg-[#d1f5e6] text-[#065f46] font-bold py-3 rounded-2xl text-sm shadow-md transition col-span-2 border border-[#34d399]">Got it</button>
             `;
+            if (currentReviewExample?.english) playSpeechSequence([currentReviewExample.english]);
         }
 
         function handleWeakPracticeResult() {
